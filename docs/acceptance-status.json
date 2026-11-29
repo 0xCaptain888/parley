@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-11-29",
+  "scope": "Anonymous documentation summary of existing private evidence; not a new live verification.",
+  "functionalScenariosRecorded": 20,
+  "originalEvidenceFilesVerified": 50,
+  "supplementalEvidenceFilesVerified": 89,
+  "existingEvidenceArchived": true,
+  "allOriginalEvidenceObtained": false,
+  "formalOrderedValidatorPassed": false,
+  "participantOriginalsComplete": false,
+  "participantIdentityAndScreenshotPublicationAuthorized": false,
+  "privateEvidencePublished": false,
+  "newTransactions": 0,
+  "outOfCurrentScope": [
+    "random-packet-allocation",
+    "continuous-healthy-operations-acceptance",
+    "keyring-static-service-transition-and-reboot-recovery-acceptance"
+  ]
+}

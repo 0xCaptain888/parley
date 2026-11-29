@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-11-29",
+  "origin": "https://parley-staging.pages.dev",
+  "scope": "Recorded November 29 deployment, not a new deployment or uptime measurement.",
+  "releaseIndexSha256": "1f828c034b55e71cc97097138c053ae984b4b933d44cb480938fcbb865ebf3c2",
+  "frontendSourceSha256": "95d2cb49a2b324bdc771b86a1f943a4391e1807eca9d248735aa8bbb18ddab29",
+  "hostingChecksPassed": 39,
+  "languagesChecked": [
+    "zh",
+    "en"
+  ],
+  "desktopAndMobileChecked": true,
+  "statisticsPublicationTimerRestored": true,
+  "hostingMonitorTimerRestored": true,
+  "previousVersionBackupRetained": true,
+  "businessWarningsRetained": [
+    "BOARD_RECORDED_OPEN",
+    "PRICES_FRESH",
+    "PUBLIC_PACKET_TODAY",
+    "QUEUE_RESPONSE_SLA"
+  ],
+  "continuousHealthyAcceptancePassed": false,
+  "walletAccess": false,
+  "newTransactions": 0,
+  "dnsChanged": false
+}

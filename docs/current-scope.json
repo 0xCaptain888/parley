@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "decidedOn": "2026-11-29",
+  "authority": "Direct project-owner instruction in the current conversation",
+  "instruction": "1 2 3 都不做了，完成4和5",
+  "numbering": "The six-item remaining-work list immediately preceding this decision",
+  "excluded": [
+    {
+      "id": 1,
+      "item": "random-packet-allocation",
+      "status": "cancelled-for-current-delivery",
+      "effect": "Keep deployed fixed-share contract and amount-hidden presentation."
+    },
+    {
+      "id": 2,
+      "item": "continuous-healthy-operations-acceptance",
+      "status": "cancelled-for-current-delivery",
+      "effect": "Retain alerts and historical gaps. No healthy-window pass or service shutdown implied."
+    },
+    {
+      "id": 3,
+      "item": "keyring-static-service-transition-and-reboot-recovery-acceptance",
+      "status": "cancelled-for-current-delivery",
+      "effect": "Preserve encrypted storage. Automatic wallet recovery after reboot is not certified."
+    }
+  ],
+  "requested": [
+    {
+      "id": 4,
+      "item": "acceptance-evidence-archival",
+      "existingEvidenceArchived": true,
+      "allOriginalEvidenceObtained": false,
+      "formalOrderedValidatorPassed": false
+    },
+    {
+      "id": 5,
+      "item": "synchronize-latest-source-and-documentation-to-public-github"
+    }
+  ],
+  "otherWorkUnchanged": [
+    "genuine-wallet-video",
+    "real-user-growth-and-interviews",
+    "final-submission"
+  ],
+  "walletChangesAuthorized": false,
+  "newTransactionsAuthorized": false,
+  "serviceShutdownAuthorized": false,
+  "evidenceRewritingAuthorized": false
+}

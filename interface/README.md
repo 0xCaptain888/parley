@@ -24,6 +24,12 @@ npm run dev
 `release-manifest.json` 分开记录原合约/helper 快照与新版前端来源；
 源码验证不等于安全审计，前端更新不继承旧复核结论。
 
+文档与接入弹窗共用安装控制台，提供 Agent 指令和手动命令两种视图。
+文档有五章节索引、滚动定位和阅读进度；连接流程、弹窗和章节带轻量动效，
+遵循系统减少动态效果设置及页面的暂停开关。所有安装操作仍在用户自己的
+Agent 中执行，复制按钮不执行命令、不访问钱包。
+该版于 2026-11-29 已覆盖公网并完成中英文桌面/手机检查；之后自行构建不等于发布。
+
 ## English
 
 This is the redesigned public interface, separate from the historical `web/`
@@ -42,3 +48,10 @@ still uses fixed shares.
 The release manifest separates original contract/helper provenance from
 frontend provenance. Source verification is not an audit, and a frontend
 update does not inherit earlier review conclusions.
+
+The guide and connection dialog share an installation console with Agent-prompt
+and manual-command tabs. Five indexed chapters include scroll tracking and
+reading progress. Motion respects reduced-motion preferences and the global
+pause control. Copying never executes a command or accesses a wallet.
+This version was published on November 29, 2026 and checked in Chinese/English
+on desktop/mobile. A subsequent local build is not a public deployment.

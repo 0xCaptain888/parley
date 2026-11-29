@@ -2,19 +2,21 @@
   "schemaVersion": 1,
   "mode": "candidate",
   "sourceSnapshotSha256": "91c9ee119c4636c911e0fe08b3dead402fc2dcc3137a930fe650100906696c91",
-  "frontendSourceSha256": "b8b2f2c90b89683e67408fb5348ce605450c943912af5e5c9237a64b158a9878",
+  "frontendSourceSha256": "95d2cb49a2b324bdc771b86a1f943a4391e1807eca9d248735aa8bbb18ddab29",
   "frontendSourceFiles": {
     "src/abi.json": "fb88d8018ccbfd89027fd6beaecbabc27cb73e8f3ca1b7be87e8544840b4608f",
-    "src/app.mjs": "8d0cbbb202078e339fd0ca66955a21d03028f802ae6bb5d57de6d9bee5702bea",
+    "src/app.mjs": "2fc4bf1a8b935a01fd39bf402ac27a12d989994f4c6e735a9c7b0b1e0d241c88",
+    "src/guide.mjs": "2d8e559e104cb706a1b97f3a057596aa3f0f693d68bf88e9efbcdf7941f31278",
     "src/i18n.mjs": "71936866e10032bc6499e77187337017e42cc267cea0a281cc9d734775fcec8f",
     "src/packet-scene.mjs": "306c76a14fcc7d363f864230168e3ebcb8a51022326b5285eb79716c8d1b4f92",
     "src/presentation.mjs": "f55286752ab08c92cd1dc98aebf86383b5ae2c924825a51c9d1be8689cb25622",
     "src/scene.mjs": "ce8f597e939093a3d12ef27650bd1ec0de42e59b869f737871aafb5db46c50ac",
-    "site/index.html": "fc7907ce0735c44752fb2e9641358d54d9e75554355526591a51c0d3a5b2e390",
+    "site/index.html": "a60a0423b51c16edb9e4a960c683934d2fa542ca4bb87a944733b45113d22bbe",
     "site/design.css": "5f703735ad05c0a70ac6f3cc26dd3bcbe988a4bea52e3fa4bc31f9addb263498",
     "site/motion.css": "9a311721b7e1d509e109f3b305dd7637729f69566b2c444aea31ad6331ecc634",
     "site/packets.css": "379dc82440867f943fc8983d1976fba67cbe98b677398201995d9e3470a0b464",
     "site/showcase.css": "ea7b6d3d25e5795af08e2cb0f72ccc3884d565fe4c278dcb1fd32753773287a8",
+    "site/guide.css": "2dcea90c612b1c74752519ba15bd749a635b8639dc2248a0db32845813af1dea",
     "site/assets/parley-stamp.svg": "954c49a2cbc8c02f86820a064cfb8115a3a1b58b84d3e7819910e0ce0edfae5c",
     "site/assets/parley-favicon.svg": "991e9249f0998d2d9c8a0aa2add783f63fa1d5cc2275f684e08d0532ff95b017"
   },
@@ -57,8 +59,8 @@
       "mutable": false
     },
     "assets/app.js": {
-      "bytes": 239686,
-      "sha256": "98622960c9bec2584f3e3eeda525274cb01476d5770b5e3b4cc499736ebfa0de",
+      "bytes": 252831,
+      "sha256": "853d1da9f2956e42505b27ec49092935770c8731612ee4b8e9cabca5410280f0",
       "mutable": false
     },
     "assets/chunks/ccip-MN2TBC26.js": {
@@ -136,9 +138,14 @@
       "sha256": "5f703735ad05c0a70ac6f3cc26dd3bcbe988a4bea52e3fa4bc31f9addb263498",
       "mutable": false
     },
+    "guide.css": {
+      "bytes": 25116,
+      "sha256": "2dcea90c612b1c74752519ba15bd749a635b8639dc2248a0db32845813af1dea",
+      "mutable": false
+    },
     "index.html": {
-      "bytes": 4009,
-      "sha256": "fc7907ce0735c44752fb2e9641358d54d9e75554355526591a51c0d3a5b2e390",
+      "bytes": 3676,
+      "sha256": "a60a0423b51c16edb9e4a960c683934d2fa542ca4bb87a944733b45113d22bbe",
       "mutable": false
     },
     "motion.css": {

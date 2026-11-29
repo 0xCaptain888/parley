@@ -142,9 +142,12 @@ on-chain without forward secrecy. Settlement, escrow, and refunds carry
 on-chain risks; gas can exceed the test principal. Do not send funds to
 examples or old trial contracts.
 
-[RELEASE_STATUS.md](RELEASE_STATUS.md) records historical engineering checkpoints.
-Publishing a redesigned interface does not automatically close prior review,
-continuous-operations, or final-delivery gates.
+[RELEASE_STATUS.md](RELEASE_STATUS.md) records current delivery status.
+See the [anonymous 20-scenario record](docs/acceptance-record.en.md).
+Random gifts, healthy-window acceptance and keyring service/reboot-recovery
+acceptance were excluded from this delivery. Existing evidence is archived;
+some originals remain missing. Excluded does not mean passed, and UI publication
+does not inherit an earlier review.
 
 ---
 

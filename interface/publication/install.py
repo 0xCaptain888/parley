@@ -57,14 +57,24 @@ process.stdout.write(Buffer.concat(chunks));
 
 
 def main():
+    global STAGE, PREVIOUS_SITE
     assert os.getuid() == 0
-    assert len(sys.argv) == 4 and sys.argv[1] == "--install-authorized-ui"
+    assert len(sys.argv) == 4
+    local = sys.argv[1] == "--install-authorized-ui-directory"
+    assert local or sys.argv[1] == "--install-authorized-ui"
     commit, expected = sys.argv[2:]
-    assert re.fullmatch(r"[a-f0-9]{40}", commit)
     assert re.fullmatch(r"[a-f0-9]{64}", expected)
+    if local:
+        directory = Path(commit)
+        assert directory.is_absolute() and directory.is_dir() and not directory.is_symlink()
+        STAGE = Path("/opt/parley-interface-stage-" + expected[:16])
+        PREVIOUS_SITE = ROOT / ("site-before-ui-" + expected[:16])
+        raw = (directory / "release.json").read_bytes()
+    else:
+        assert re.fullmatch(r"[a-f0-9]{40}", commit)
+        base = "https://raw.githubusercontent.com/0xCaptain888/parley/" + commit + "/interface/"
+        raw = download(base + "publication/release.json", 131072)
     assert not STAGE.exists(), "Exclusive staging directory required"
-    base = "https://raw.githubusercontent.com/0xCaptain888/parley/" + commit + "/interface/"
-    raw = download(base + "publication/release.json", 131072)
     assert sha(raw) == expected, "Release index mismatch"
     release = json.loads(raw)
     assert release["origin"] == ORIGIN and release["project"] == "parley-staging"
@@ -76,8 +86,14 @@ def main():
     for name, digest in release["files"].items():
         assert re.fullmatch(r"[A-Za-z0-9_./-]+", name)
         assert not name.startswith("/") and all(p not in ["", ".", ".."] for p in name.split("/"))
-        source = "publication/" + name if name in ["publisher.mjs", "formal-monitor.mjs"] else name
-        data = download(base + source)
+        if local:
+            source = directory / name
+            assert all(not part.is_symlink() for part in [source, *source.parents])
+            assert source.is_file() and source.stat().st_size <= 20 * 1024 * 1024
+            data = source.read_bytes()
+        else:
+            source = "publication/" + name if name in ["publisher.mjs", "formal-monitor.mjs"] else name
+            data = download(base + source)
         assert sha(data) == digest, "Artifact mismatch: " + name
         file = staged / name
         file.parent.mkdir(parents=True, exist_ok=True)
@@ -127,12 +143,12 @@ def main():
         result = command("systemctl", "start", "parley-stats-publication.service", check=False)
         assert result.returncode == 0, "Publication blocked; timer remains stopped for reconciliation"
         assert not (STATE / "pending.json").exists(), "Uncertain publication; do not retry"
-        public = json.loads(download(ORIGIN + "/release-manifest.json?ui=" + commit, 131072))
+        public = json.loads(download(ORIGIN + "/release-manifest.json?ui=" + expected, 131072))
         assert public["frontendSourceSha256"] == manifest["frontendSourceSha256"]
         for name, metadata in manifest["files"].items():
             if name != "stats.json":
                 assert public["files"][name] == metadata, "Public static mismatch"
-        assert sha(download(ORIGIN + "/?ui=" + commit)) == manifest["files"]["index.html"]["sha256"]
+        assert sha(download(ORIGIN + "/?ui=" + expected)) == manifest["files"]["index.html"]["sha256"]
         command("systemctl", "start", "parley-monitor.service", check=False)
         monitor = json.loads(Path("/var/lib/parley-monitor/formal-latest.json").read_bytes())
         assert monitor["hosting"]["status"] == "passed", "New UI hosting check failed"
@@ -141,7 +157,8 @@ def main():
                 command("systemctl", "start", unit)
         report = {
             "status": "published-ui-and-restored-statistics-timer",
-            "commit": commit,
+            "commit": None if local else commit,
+            "releaseIndexSha256": expected,
             "frontendSourceSha256": manifest["frontendSourceSha256"],
             "observedAt": int(time.time()),
             "timers": {unit: active(unit) for unit in timers},

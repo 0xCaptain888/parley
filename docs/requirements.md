@@ -1,5 +1,12 @@
 # Development and Acceptance Matrix
 
+> Historical baseline below, last amended November 23. Current deployment,
+> completed functional records and the November 29 scope decision supersede
+> its progress statements: see [Release Status](../RELEASE_STATUS.md) and
+> [Acceptance Record](acceptance-record.en.md). The original requirements and
+> historical evidence are retained; no current mainnet deployment blocker is
+> inferred solely from the old matrix.
+
 Source: Parley v1.0, 78 pages, supplied 2026-11-22. The reference ZIP is the contract baseline.
 Statuses are evidence-based. A local test is not a mainnet/wallet test.
 

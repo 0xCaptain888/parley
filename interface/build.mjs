@@ -46,7 +46,7 @@ function inventory(directory, ignore = []) {
 }
 const sourceFiles = {
   ...Object.fromEntries(Object.entries(inventory(path.join(root, "src"))).map(([name, value]) => ["src/" + name, value.sha256])),
-  ...Object.fromEntries(["site/index.html", "site/design.css", "site/motion.css", "site/packets.css", "site/showcase.css",
+  ...Object.fromEntries(["site/index.html", "site/design.css", "site/motion.css", "site/packets.css", "site/showcase.css", "site/guide.css",
     "site/assets/parley-stamp.svg", "site/assets/parley-favicon.svg"].map(name => [name, hash(fs.readFileSync(path.join(root, name)))])),
 };
 const files = inventory(site, ["release-manifest.json"]);

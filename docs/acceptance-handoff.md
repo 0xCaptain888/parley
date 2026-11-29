@@ -1,5 +1,11 @@
 # Real Acceptance and Submission Handoff
 
+> Historical preparation checklist. For recorded completion of the 20 functional
+> scenarios and remaining evidence limitations, see the
+> [Acceptance Record](acceptance-record.en.md) and [Release Status](../RELEASE_STATUS.md).
+> Do not replay completed transactions because this old checklist says pending.
+> Recording, interviews and final submission remain separate work.
+
 2026-11-23. Preparation only: no participants contacted, interviews performed, real-wallet steps passed, video recorded, public repository created or form submitted. This checklist paraphrases Parley v1.0 sections 11.4 and 14 (PDF pages 42-43, 48-49); the original remains the requirements baseline, not authorization to spend or publish.
 
 ## Before Recording

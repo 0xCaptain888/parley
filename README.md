@@ -136,8 +136,10 @@ npm run test:operations
 密文公开上链且没有前向保密性；成交、托管和退款都存在链上风险，Gas 可能高于测试本金。
 不要向示例地址或旧试验合约发送资产。
 
-历史工程检查点见 [RELEASE_STATUS.md](RELEASE_STATUS.md)。
-新版界面发布不会把旧复核、持续运营或正式交付状态自动改为通过。
+当前交付状态见 [RELEASE_STATUS.md](RELEASE_STATUS.md)，
+20 场景匿名记录见[功能验收档案](docs/acceptance-record.zh.md)。
+随机红包、持续健康验收及钥匙环服务切换/重启恢复验收已取消本期实施；
+现有材料已归档，部分原始证据仍缺失。取消不等于通过，界面发布也不继承旧复核结论。
 
 ---
 

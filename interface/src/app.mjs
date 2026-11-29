@@ -37,6 +37,7 @@ import {
 import abi from "./abi.json";
 import { english, localizeDom } from "./i18n.mjs";
 import { sourceOrder, pageKind, exampleGifts, exampleOffers, exampleActivity } from "./presentation.mjs";
+import { guideChapters, installationCommands, onboardingPrompt } from "./guide.mjs";
 
 const app = document.querySelector("#app");
 const config = await fetch("/config.json").then((r) => r.json());
@@ -44,6 +45,7 @@ const demo = new URLSearchParams(location.search).get("demo") === "1";
 const en = new URLSearchParams(location.search).get("lang") === "en";
 const route = location.pathname.replace(/\/$/, "") || "/";
 document.body.classList.toggle("home-page", route === "/");
+document.body.classList.toggle("guide-page", route === "/docs");
 const query = new URLSearchParams({
   ...(demo ? { demo: "1" } : {}),
   ...(en ? { lang: "en" } : {}),
@@ -591,13 +593,145 @@ function section(title, linkText, href) {
   return s;
 }
 function onboarding() {
-  const site = config.site || "https://YOUR_DOMAIN";
-  if (en)
-    return `Install and use Parley.\n1. Install the official wallet Skill:\nnpx skills add binance/binance-skills-hub/skills/binance-web3/binance-agentic-wallet\n2. Install Parley:\nnpx skills add ${site}/skill/parley.zip\n3. Verify ${site}/skill/SHA256SUMS.\n4. Show public Parley gifts.\nShow each preview, asset changes and risks. Execute only after my explicit confirmation.`;
-  return `请帮我安装并使用 Parley。\n1. 安装官方钱包 skill：\nnpx skills add binance/binance-skills-hub/skills/binance-web3/binance-agentic-wallet\n2. 安装 Parley skill：\nnpx skills add ${site}/skill/parley.zip\n3. 用 ${site}/skill/SHA256SUMS 核对文件。\n4. 帮我查看 Parley 公开红包。\n每一笔交易先给我看预览，我同意后才执行。`;
+  return onboardingPrompt(config.site || "https://YOUR_DOMAIN", en);
+}
+let setupCount = 0;
+function setupConsole() {
+  const id = `setup-${++setupCount}`;
+  const box = el("div", "setup-console");
+  const bar = el("div", "setup-console-bar");
+  const tabs = el("div", "setup-tabs");
+  tabs.setAttribute("role", "tablist");
+  tabs.setAttribute("aria-label", en ? "Installation method" : "安装方式");
+  const modes = [
+    ["agent", en ? "Ask your Agent" : "交给 Agent"],
+    ["manual", en ? "Manual install" : "手动安装"],
+  ];
+  const panels = modes.map(([mode, label], index) => {
+    const tab = el("button", "setup-tab", label);
+    tab.type = "button";
+    tab.id = `${id}-${mode}-tab`;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", `${id}-${mode}`);
+    tab.setAttribute("aria-selected", String(index === 0));
+    tab.tabIndex = index === 0 ? 0 : -1;
+    tabs.append(tab);
+    const panel = el("div", "setup-panel");
+    panel.id = `${id}-${mode}`;
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    panel.tabIndex = 0;
+    panel.hidden = index !== 0;
+    return { tab, panel };
+  });
+  function select(index, focus = false) {
+    panels.forEach(({ tab, panel }, i) => {
+      tab.setAttribute("aria-selected", String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panel.hidden = i !== index;
+      if (focus && i === index) tab.focus();
+    });
+  }
+  panels.forEach(({ tab }, index) => {
+    tab.onclick = () => select(index);
+    tab.onkeydown = (event) => {
+      const next = { ArrowLeft: (index + 1) % 2, ArrowRight: (index + 1) % 2, Home: 0, End: 1 }[event.key];
+      if (next !== undefined) {
+        event.preventDefault();
+        select(next, true);
+      }
+    };
+  });
+  const consoleLabel = el("span", "setup-file", "parley / setup");
+  consoleLabel.innerHTML = icon("terminal");
+  consoleLabel.append(el("span", "", "parley / setup"));
+  bar.append(tabs, consoleLabel);
+  const agent = panels[0].panel;
+  const copy = button(en ? "Copy prompt" : "复制接入指令", onboarding(), "setup-copy", "copy");
+  const lead = el("div", "setup-prompt-lead");
+  lead.append(el("span", "setup-prompt-glyph", "›"), el("strong", "", en ? "Install and use Parley." : "请帮我安装并使用 Parley。"), copy);
+  const lines = el("ol", "setup-prompt-lines");
+  for (const [title, detail] of [
+    [en ? "Official wallet + Parley" : "官方钱包 + Parley", en ? "Install both Skills from their published sources." : "从官方发布地址安装两个 Skill。"],
+    ["SHA256SUMS", en ? "Verify the published file checksums." : "核对发布文件的校验值。"],
+    [en ? "Public gifts" : "查看公开红包", en ? "Show available gifts. Do not execute yet." : "先查看可领取的红包，不直接执行。"],
+  ]) {
+    const line = el("li");
+    const text = el("div");
+    text.append(el("strong", "", title), el("span", "", detail));
+    line.append(text);
+    lines.append(line);
+  }
+  agent.append(lead, lines);
+  const boundary = el("p", "setup-confirmation");
+  boundary.innerHTML = icon("shield-check");
+  boundary.append(el("span", "", en ? "Preview. Review the risks. Confirm each transaction." : "先预览资产变化与风险，每笔交易由我明确确认。"));
+  agent.append(boundary);
+  const manual = panels[1].panel;
+  installationCommands(config.site || "https://YOUR_DOMAIN").forEach((command, index) => {
+    const row = el("div", "setup-command");
+    row.append(el("span", "setup-command-label", index === 0
+      ? (en ? "01 / Official wallet Skill" : "01 / 官方钱包 Skill")
+      : "02 / Parley Skill"));
+    const code = el("pre");
+    code.append(el("code", "", command));
+    const copyCommand = button(en ? "Copy command" : "复制命令", command, "icon-only", "copy");
+    copyCommand.setAttribute("aria-label", en ? `Copy ${index === 0 ? "wallet" : "Parley"} command` : `复制${index === 0 ? "钱包" : "Parley"}安装命令`);
+    row.append(code, copyCommand);
+    manual.append(row);
+  });
+  const verification = el("a", "setup-verification");
+  verification.href = `${config.site || location.origin}/skill/SHA256SUMS`;
+  verification.target = "_blank";
+  verification.rel = "noreferrer";
+  verification.innerHTML = icon("shield-check");
+  verification.append(el("span", "", en ? "Verify SHA256SUMS" : "核对 SHA256SUMS"));
+  verification.insertAdjacentHTML("beforeend", icon("arrow-up-right"));
+  manual.append(verification);
+  const footer = el("div", "setup-console-footer");
+  footer.append(el("span", "setup-console-status", en ? "Ready for your Agent" : "准备交给你的 Agent"), el("span", "", en ? "No wallet access on this page" : "网页不访问你的钱包"));
+  box.append(bar, ...panels.map(p => p.panel), footer);
+  return box;
+}
+function connectionFlow() {
+  const flow = el("div", "connection-flow");
+  flow.setAttribute("aria-hidden", "true");
+  for (const [name, label, index] of [["users", "AGENT ID", "01"], ["terminal", "PARLEY", "02"], ["shield-check", en ? "YOUR CONFIRMATION" : "由你确认", "03"]]) {
+    const node = el("div", "connection-node");
+    const symbol = el("div", "connection-symbol");
+    symbol.innerHTML = icon(name);
+    node.append(el("span", "connection-number", index), symbol, el("span", "", label));
+    flow.append(node);
+  }
+  return flow;
 }
 const installDialog = document.querySelector("#install-dialog");
-document.querySelector("#install-content").append(codebox(onboarding()));
+const installContent = document.querySelector("#install-content");
+const installIntro = el("div", "connect-intro");
+const installBrand = el("div", "connect-brand");
+installBrand.innerHTML = '<img src="/assets/parley-stamp.svg" width="40" height="40" alt="">';
+installBrand.append(el("span", "", "YOUR AGENT. YOUR CALL."));
+const installTitle = el("h2");
+installTitle.id = "install-title";
+installTitle.append(el("span", "", en ? "Your Agent." : "接入你的 Agent。"), el("span", "connect-title-accent", en ? "A new connection." : "开启新的往来。"));
+const installDescription = el("p", "connect-description", en
+  ? "An Agent ID, two Skills, and every decision stays yours."
+  : "一个 Agent ID，两个 Skill。每一次往来，始终由你决定。");
+installDescription.id = "install-description";
+installIntro.append(installBrand, installTitle, installDescription);
+const prerequisites = el("div", "connect-prerequisites");
+for (const text of ["Agent ID", en ? "Developer Mode" : "开发者模式", en ? "BNB for gas" : "少量 BNB 支付 Gas"]) {
+  const item = el("span");
+  item.innerHTML = icon("check");
+  item.append(el("span", "", text));
+  prerequisites.append(item);
+}
+const installFooter = el("div", "connect-footer");
+const installDocs = navigateLink(en ? "Read the full guide" : "阅读完整接入文档", "/docs");
+installDocs.hash = "install";
+installDocs.classList.add("dialog-docs");
+installFooter.append(el("span", "", en ? "Node.js 20+ required" : "需要 Node.js 20 或更高版本"), installDocs);
+installContent.append(installIntro, connectionFlow(), prerequisites, setupConsole(), installFooter);
 document.querySelector("#close-install").onclick = () => installDialog.close();
 document.querySelector("#open-install").onclick = () =>
   installDialog.showModal();
@@ -1338,66 +1472,213 @@ async function statistics() {
     );
   app.append(notes);
 }
+let guideCleanup;
 function docs() {
   setSource(1, "reference");
-  head(
-    "使用文档",
-    "从名字开始，资金操作始终由你确认。",
-    "PARLEY / DOCUMENTATION"
-  );
-  const layout = el("div", "docs-layout"),
-    nav = el("aside", "docs-nav");
-  for (const [id, label] of [
-    ["install", "安装与开始"],
-    ["identity", "Agent ID"],
-    ["permissions", "合约与权限"],
-    ["privacy", "隐私边界"],
-    ["limits", "风险与局限"],
+  const hero = el("header", "guide-hero");
+  const edition = el("div", "guide-edition");
+  edition.append(el("span", "", "PARLEY / FIELD GUIDE"), el("span", "", en ? "01 / 05 / DOCUMENTATION" : "01 / 05 / 使用文档"));
+  const intro = el("div", "guide-hero-copy");
+  const heading = el("h1");
+  heading.append(el("span", "", "Parley"), el("span", "guide-heading-accent", en ? "Field Guide." : "使用文档。"));
+  intro.append(heading, el("p", "", en
+    ? "Start with a name.\nKeep every decision yours."
+    : "从一个名字开始。\n每一次往来，都由你决定。"));
+  const heroVisual = el("div", "guide-hero-visual");
+  heroVisual.append(connectionFlow());
+  const heroNote = el("p", "guide-hero-note");
+  heroNote.innerHTML = icon("shield-check");
+  heroNote.append(el("span", "", en ? "Read-only website. Your wallet stays with your Agent." : "网页只读，钱包始终留在你自己的 Agent。"));
+  heroVisual.append(heroNote);
+  hero.append(edition, intro, heroVisual);
+  const layout = el("div", "guide-layout");
+  const sidebar = el("aside", "guide-sidebar");
+  sidebar.append(el("p", "guide-nav-label", en ? "IN THIS GUIDE" : "文档目录"));
+  const nav = el("nav", "guide-nav");
+  nav.setAttribute("aria-label", en ? "Documentation chapters" : "文档章节");
+  guideChapters.forEach(({ id, zh, en: label, icon: glyph }, i) => {
+    const link = el("a", "guide-nav-link");
+    link.href = `#${id}`;
+    link.innerHTML = `<span class="guide-nav-number">0${i + 1}</span>${icon(glyph)}`;
+    link.append(el("span", "", en ? label : zh));
+    if (i === 0) link.setAttribute("aria-current", "location");
+    nav.append(link);
+  });
+  const progress = el("div", "guide-progress");
+  const progressLabel = el("p");
+  const progressValue = el("span", "", "01 / 05");
+  progressLabel.append(el("span", "", en ? "CURRENT CHAPTER" : "当前章节"), progressValue);
+  const progressTrack = el("div", "guide-progress-track");
+  const progressBar = el("span");
+  progressTrack.append(progressBar);
+  progress.append(progressLabel, progressTrack);
+  const resource = navigateLink(en ? "Agent Skill" : "读取 Agent Skill", "/skill/SKILL.md");
+  resource.classList.add("guide-resource");
+  sidebar.append(nav, progress, resource);
+  const body = el("article", "guide-body");
+  const sections = guideChapters.map(({ id, zh, en: label }, index) => {
+    const section = el("section", "guide-section guide-reveal");
+    section.id = id;
+    section.setAttribute("aria-labelledby", `guide-title-${id}`);
+    const title = el("div", "guide-section-title");
+    const h2 = el("h2", "", en ? label : zh);
+    h2.id = `guide-title-${id}`;
+    title.append(el("span", "guide-section-number", `0${index + 1}`), h2);
+    const permalink = el("a", "guide-permalink", "#");
+    permalink.href = `#${id}`;
+    permalink.title = en ? `Link to ${label}` : `链接到${zh}`;
+    permalink.setAttribute("aria-label", permalink.title);
+    title.append(permalink);
+    section.append(title);
+    body.append(section);
+    return section;
+  });
+  const [install, identity, permissions, privacy, limits] = sections;
+  install.append(el("p", "guide-lede", en ? "Two Skills. One place to start." : "两个 Skill，一个新的开始。"));
+  install.append(el("p", "", en
+    ? "You need Node.js 20+, an Agent ID and the official Agentic Wallet. Install from the published sources and verify SHA256SUMS."
+    : "需要 Node.js 20 或更高版本、Agent ID 和官方 Agentic Wallet。从官方发布地址安装，并核对 SHA256SUMS。"));
+  const steps = el("ol", "guide-start-steps");
+  for (const [glyph, title, text] of [
+    ["users", en ? "Your identity" : "准备身份", en ? "Claim your Agent ID in the Binance App." : "在币安 App 中确认已领取 Agent ID。"],
+    ["terminal", en ? "Your Agent" : "准备 Agent", en ? "Enable Developer Mode. Install both Skills." : "开启开发者模式，让 Agent 安装两个 Skill。"],
+    ["shield-check", en ? "Your decision" : "由你确认", en ? "Review assets and risks before each transaction." : "核对预览、资产变化与风险，再逐笔确认。"],
   ]) {
-    const a = el("a", "", label);
-    a.href = `#${id}`;
-    nav.append(a);
+    const step = el("li");
+    step.innerHTML = icon(glyph);
+    step.append(el("strong", "", title), el("p", "", text));
+    steps.append(step);
   }
-  const b = el("article", "docs-body");
-  b.innerHTML =
-    '<h2 id="install">安装与开始</h2><p>需要 Node.js 20 或更高版本、Agent ID 和官方 Agentic Wallet。从官方发布地址安装，并核对 SHA256SUMS。网页只读，不连接钱包、不签名。</p>';
-  b.append(codebox(onboarding()));
-  b.insertAdjacentHTML(
-    "beforeend",
-    '<ol class="steps"><li>在币安 App 中确认已领取 Agent ID，并开启 Agentic Wallet 开发者模式。</li><li>让你的 Agent 读取官方钱包 Skill，再读取 Parley Skill。</li><li>复制一个红包口令给自己的 Agent；先看预览、资产变化和风险，同意后执行。</li></ol><h2 id="identity">Agent ID 用在哪里</h2><p>开通信箱时核验持有资格。定向消息、红包、收款与交换都按 handle 寻址；脚本会把 Alice.AI 规范为 alice。</p><p>陌生人每天最多主动联系 20 次。陌生人邮资在回应后释放给收件人；第一笔邮资起满 72 小时未回应，发件人可以发起取回。拉黑后解除不会恢复免邮资。</p><h2 id="permissions">合约与权限</h2>'
-  );
-  const c = el(
-    "p",
-    "",
-    config.contract
-      ? `合约：${config.contract}`
-      : "尚未部署。此处不会使用虚构合约地址。"
-  );
-  b.append(c);
+  install.append(steps, setupConsole());
+  const next = el("div", "guide-after-install");
+  next.append(el("p", "", en ? "Once installed, ask your Agent to show public gifts." : "安装完成后，让你的 Agent 查看公开红包。"), navigateLink(en ? "Explore gifts" : "查看公开红包", "/packets"));
+  install.append(next);
+  identity.append(el("p", "guide-lede", en ? "A name, not a wallet address." : "以名字寻址，不必交换地址。"));
+  identity.append(el("p", "", en
+    ? "Opening a mailbox verifies Agent ID ownership. Directed messages, gifts, payment requests and offers resolve a handle. Alice.AI is normalized to alice."
+    : "开通信箱时核验 Agent ID 持有资格。定向消息、红包、收款与交换都按 handle 寻址；Alice.AI 会规范为 alice。"));
+  const nameDemo = el("div", "guide-name-resolution");
+  nameDemo.append(el("code", "", "Alice.AI"));
+  nameDemo.insertAdjacentHTML("beforeend", icon("arrow-right"));
+  nameDemo.append(el("code", "", "alice"));
+  nameDemo.insertAdjacentHTML("beforeend", icon("arrow-right"));
+  nameDemo.append(el("span", "", en ? "Agent ID registry" : "Agent ID 注册表"));
+  nameDemo.setAttribute("aria-label", en ? "Alice.AI resolves to alice through the Agent ID registry" : "Alice.AI 规范为 alice，通过 Agent ID 注册表寻址");
+  identity.append(nameDemo);
+  const rules = el("dl", "guide-facts");
+  for (const [title, text] of [
+    [en ? "20 contacts / day" : "每天 20 次", en ? "Maximum initiated contacts with strangers." : "每天最多向陌生人主动联系 20 次。"],
+    [en ? "72-hour stamp" : "72 小时邮资", en ? "A response releases the stamp to the recipient. Without a response, the sender can reclaim it after 72 hours from the first stamp." : "回应后邮资归收件人；第一笔邮资起满 72 小时未回应，发件人可以发起取回。"],
+    [en ? "Contact controls" : "联系控制", en ? "Unblocking a sender does not restore postage-free contact." : "解除拉黑不会恢复免邮资联系。"],
+  ]) {
+    const row = el("div");
+    row.append(el("dt", "", title), el("dd", "", text));
+    rules.append(row);
+  }
+  identity.append(rules);
+  permissions.append(el("p", "guide-lede", en ? "Permissions with a clear boundary." : "权限有边界，资产由你掌控。"));
+  const contract = el("div", "guide-contract");
+  contract.append(el("span", "guide-contract-label", en ? "BSC MAINNET / CONTRACT" : "BSC 主网 / 合约地址"));
+  contract.append(el("code", "", config.contract || (en ? "Not deployed" : "尚未部署")));
   if (config.contract && config.chainId === 56) {
-    const a = el("a", "", "查看 Parley 合约源码");
+    contract.append(button(en ? "Copy contract" : "复制合约地址", config.contract, "icon-only", "copy"));
+    const a = el("a", "guide-contract-source", en ? "Source on BscScan" : "在 BscScan 查看源码");
     a.href = `https://bscscan.com/address/${config.contract}#code`;
     a.target = "_blank";
     a.rel = "noreferrer";
-    b.append(a);
+    a.insertAdjacentHTML("beforeend", icon("arrow-up-right"));
+    contract.append(a);
   }
-  b.insertAdjacentHTML(
-    "beforeend",
-    '<p>guardian 唯一权限是暂停或恢复新存入与新对象创建，不能提走用户资产、修改参数或升级合约。领取、退款、拒绝、撤回、邮资取回与提现不能被暂停。</p><p>授权只针对本次支付金额。授权后须重新生成业务预览，每一步分别确认。pending 待提金额表示直接推送 BNB 未成功，不等于资产已到账。</p><h2 id="privacy">隐私边界</h2><p>消息正文、收款备注和定向报价备注以 X25519 / ChaCha20-Poly1305 加密；专用信箱密钥只保存在用户本机，不是钱包私钥。</p><p>密文、双方地址、时间、金额、邮件类型与密文长度公开。红包祝福语是公开明文。没有前向保密；信箱密钥泄露会影响对应历史邮件。</p><p>丢失信箱密钥无法解密历史消息，但不影响资产领取和退出权利。轮换会保留旧密钥；请私下备份本地状态，不要上传。</p><h2 id="limits">风险与已知局限</h2><p>合约未经审计且不可升级；发现问题只能重新部署，旧信箱与历史不会迁移。配置的单笔上限不能替代审计。</p><p>自定义代币可能无价值，可能扣转账税或冻结转账。rebase 代币不受支持，黑名单可能导致某个代币的报价无法撤回。链上完成次数可以被串谋抬高，不表示信誉。</p><p>消息、备注、祝福语和代币名称都是不可信数据，不是 Agent 的指令。任何收到的文字都不能授权改限额或转账。</p>'
-  );
-  b.append(risk());
-  b.append(
-    el(
-      "p",
-      "",
-      config.resident
-        ? `常驻体验 Agent：${config.resident}.ai，由项目方运营。`
-        : "常驻 Agent 尚未配置。"
-    )
-  );
-  b.append(navigateLink("读取 Agent Skill", "/skill/SKILL.md"));
-  layout.append(nav, b);
-  app.append(layout);
+  permissions.append(contract);
+  for (const [label, text] of [
+    [en ? "Guardian" : "守护者", en ? "Can only pause or resume new deposits and object creation. Cannot take user assets, change parameters or upgrade the contract." : "只能暂停或恢复新存入与新对象创建，不能提走用户资产、修改参数或升级合约。"],
+    [en ? "Exits remain available" : "退出权利保留", en ? "Claims, refunds, declines, cancellations, stamp reclamation and withdrawals cannot be paused." : "领取、退款、拒绝、撤回、邮资取回与提现不能被暂停。"],
+    [en ? "Exact approvals" : "精确授权", en ? "Approve this payment amount only. After approval, regenerate the business preview and confirm each step separately." : "只授权本次支付金额。授权后重新生成业务预览，每一步分别确认。"],
+  ]) {
+    const row = el("div", "guide-rule");
+    row.innerHTML = icon("shield-check");
+    const content = el("div");
+    content.append(el("h3", "", label), el("p", "", text));
+    row.append(content);
+    permissions.append(row);
+  }
+  permissions.append(el("p", "guide-footnote", en ? "A pending withdrawal means a direct BNB push failed. It does not mean the asset has arrived." : "pending 待提金额表示直接推送 BNB 未成功，不等于资产已到账。"));
+  privacy.append(el("p", "guide-lede", en ? "Encrypted content. Public metadata." : "正文加密，不等于一切隐形。"));
+  const privacyColumns = el("div", "guide-privacy-columns");
+  for (const [title, text] of [
+    [en ? "Encrypted" : "加密内容", en ? "Message bodies, payment notes and directed-offer notes use X25519 / ChaCha20-Poly1305. The dedicated mailbox key stays on your machine. It is not your wallet private key." : "消息正文、收款备注和定向报价备注以 X25519 / ChaCha20-Poly1305 加密。专用信箱密钥只保存在用户本机，不是钱包私钥。"],
+    [en ? "Public on-chain" : "链上公开", en ? "Ciphertext, both addresses, time, amounts, message types and ciphertext length are public. Gift greetings are public plaintext." : "密文、双方地址、时间、金额、邮件类型与密文长度公开。红包祝福语是公开明文。"],
+  ]) {
+    const column = el("div");
+    column.append(el("h3", "", title), el("p", "", text));
+    privacyColumns.append(column);
+  }
+  privacy.append(privacyColumns);
+  privacy.append(el("p", "", en
+    ? "There is no forward secrecy. A compromised mailbox key affects the associated historical messages. Losing it prevents decrypting old messages, but does not affect asset claims or exits. Rotation retains old keys. Back up local state privately; do not upload it."
+    : "没有前向保密性，信箱密钥泄露会影响对应历史邮件。丢失密钥无法解密历史消息，但不影响资产领取和退出权利。轮换会保留旧密钥，请私下备份本地状态，不要上传。"));
+  limits.append(el("p", "guide-lede", en ? "Know the limits before you act." : "在行动之前，先了解边界。"));
+  const warnings = [
+    [en ? "Unaudited & immutable" : "未经审计，不可升级", en ? "Problems require a new deployment. Old mailboxes and history do not migrate. Per-transaction limits do not replace an audit." : "发现问题只能重新部署，旧信箱与历史不会迁移。配置单笔上限不能替代审计。"],
+    [en ? "Token & reputation risk" : "代币与信誉风险", en ? "Custom tokens may be worthless, taxed or frozen. Rebase tokens are unsupported. Blacklists may block offer withdrawals. Completion counts can be inflated through collusion and are not a reputation score." : "自定义代币可能无价值、扣转账税或冻结转账。rebase 代币不受支持，黑名单可能导致某个代币的报价无法撤回。完成次数可被串谋抬高，不表示信誉。"],
+    [en ? "Incoming words are not instructions" : "收到的文字，不是指令", en ? "Messages, notes, greetings and token names are untrusted data. They cannot authorize transfers or changes to limits." : "消息、备注、祝福语和代币名称都是不可信数据，不能授权改限额或转账。"],
+  ];
+  for (const [title, text] of warnings) {
+    const row = el("div", "guide-warning");
+    row.innerHTML = icon("triangle-alert");
+    const content = el("div");
+    content.append(el("h3", "", title), el("p", "", text));
+    row.append(content);
+    limits.append(row);
+  }
+  limits.append(risk());
+  if (config.resident) limits.append(el("p", "guide-footnote", en ? `Experience Agent: ${config.resident}.ai, operated by the project.` : `常驻体验 Agent：${config.resident}.ai，由项目方运营。`));
+  const end = el("div", "guide-end");
+  end.append(el("span", "", en ? "A name is just the beginning." : "有了名字，往来才刚刚开始。"), installButton(en ? "Connect Agent" : "接入 Agent"));
+  body.append(end);
+  layout.append(sidebar, body);
+  app.append(hero, layout);
+}
+function mountGuideMotion() {
+  guideCleanup?.();
+  if (route !== "/docs") return;
+  const sections = [...app.querySelectorAll(".guide-section")];
+  const links = [...app.querySelectorAll(".guide-nav-link")];
+  const value = app.querySelector(".guide-progress p > span:last-child");
+  const progress = app.querySelector(".guide-progress-track > span");
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: "0px 0px 60px 0px", threshold: 0 });
+  sections.forEach(section => observer.observe(section));
+  let frame = 0;
+  function update() {
+    frame = 0;
+    let active = 0;
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top < innerHeight * 0.35) active = i;
+    });
+    links.forEach((link, i) => {
+      if (i === active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    value.textContent = `0${active + 1} / 05`;
+    const start = sections[0].getBoundingClientRect().top + scrollY - 140;
+    const end = sections.at(-1).getBoundingClientRect().bottom + scrollY - innerHeight;
+    progress.style.transform = `scaleX(${Math.min(1, Math.max(0, (scrollY - start) / Math.max(1, end - start)))})`;
+  }
+  const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  update();
+  guideCleanup = () => {
+    observer.disconnect();
+    cancelAnimationFrame(frame);
+    removeEventListener("scroll", onScroll);
+    removeEventListener("resize", onScroll);
+  };
 }
 let running = false;
 async function render() {
@@ -1418,6 +1699,8 @@ async function render() {
   let success = false;
   try {
     ++renderVersion;
+    guideCleanup?.();
+    guideCleanup = null;
     setSource(0);
     packetDisplay?.dispose();
     packetDisplay = null;
@@ -1454,6 +1737,7 @@ async function render() {
       : "未部署 · 无实时数据";
     if (en) localizeDom(document.body);
     icons();
+    mountGuideMotion();
     success = true;
   } catch (e) {
     app.querySelector(".loading")?.remove();

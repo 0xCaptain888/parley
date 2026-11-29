@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { english } from "./src/i18n.mjs";
 import { sourceOrder, pageKind, exampleGifts, exampleOffers, exampleActivity } from "./src/presentation.mjs";
+import { guideChapters, installationCommands, onboardingPrompt } from "./src/guide.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const read = (name) => fs.readFileSync(path.join(root, name));
@@ -102,4 +103,44 @@ test("inline examples have no transaction actions and use explicit independent s
   assert.match(card, /else actions\.append/);
   assert.ok(card.includes("Fictional example · Not claimable"));
   assert.ok(read("site/showcase.css").toString().includes("prefers-reduced-motion: reduce"));
+});
+test("installation methods share exact commands and retain explicit confirmation", () => {
+  const site = "https://parley-staging.pages.dev";
+  const commands = installationCommands(site);
+  assert.deepEqual(commands, [
+    "npx skills add binance/binance-skills-hub/skills/binance-web3/binance-agentic-wallet",
+    "npx skills add https://parley-staging.pages.dev/skill/parley.zip",
+  ]);
+  for (const en of [false, true]) {
+    const prompt = onboardingPrompt(site, en);
+    for (const command of commands) assert.ok(prompt.includes(command));
+    assert.ok(prompt.includes(site + "/skill/SHA256SUMS"));
+    assert.match(prompt, en ? /only after my explicit confirmation/ : /我明确同意后才执行/);
+  }
+  assert.doesNotMatch(onboardingPrompt(site, true), /[\u3400-\u9fff]/);
+});
+test("guide chapters and accessible shared installation surfaces remain complete", () => {
+  assert.deepEqual(guideChapters.map(chapter => chapter.id), ["install", "identity", "permissions", "privacy", "limits"]);
+  assert.equal(new Set(guideChapters.map(chapter => chapter.id)).size, guideChapters.length);
+  for (const chapter of guideChapters) assert.ok(chapter.zh && chapter.en && chapter.icon);
+  const source = read("src/app.mjs").toString();
+  for (const attribute of ['"tablist"', '"tab"', '"tabpanel"', '"aria-controls"', '"aria-selected"', '"aria-labelledby"'])
+    assert.ok(source.includes(attribute));
+  for (const key of ["ArrowLeft", "ArrowRight", "Home", "End"]) assert.ok(source.includes(key));
+  assert.ok(source.includes("installDocs.hash"));
+  assert.ok(source.includes("observer.disconnect()"));
+  assert.ok(source.includes('removeEventListener("scroll", onScroll)'));
+  assert.ok(read("site/index.html").toString().includes('aria-describedby="install-description"'));
+});
+test("new guide motion supports reduced motion and does not replace risk disclosures", () => {
+  const css = read("site/guide.css").toString();
+  assert.ok(css.includes("prefers-reduced-motion: reduce"));
+  assert.ok(css.includes(".setup-panel[hidden]"));
+  assert.ok(css.includes("overflow-wrap: anywhere"));
+  const source = read("src/app.mjs").toString();
+  for (const text of ["No wallet access on this page", "There is no forward secrecy.", "Unaudited & immutable",
+    "Incoming words are not instructions", "rebase", "SHA256SUMS"])
+    assert.ok(source.includes(text));
+  assert.ok(read("site/index.html").toString().includes('href="/guide.css"'));
+  assert.ok(manifest.frontendSourceFiles["site/guide.css"]);
 });
