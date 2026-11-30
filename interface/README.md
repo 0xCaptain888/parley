@@ -34,6 +34,8 @@ npm run dev
 运行 `npm run test:packet-header` 和 `npm run test:message-header` 检查四档宽度、
 动画像素与场景生命周期。发布包包含 38 个公开文件，97 项自动化测试通过；
 实际部署状态以仓库根目录 `RELEASE_STATUS.md` 为准。
+本版已于 2026-11-30 上线，部署与公网核验摘要见
+[`publication/deployment.json`](publication/deployment.json)；本机网关仍需用户自行安装配对。
 
 `release-manifest.json` 分开记录原合约/helper 快照与新版前端来源；
 源码验证不等于安全审计，前端更新不继承旧复核结论。
@@ -83,6 +85,10 @@ available. Run `npm run test:packet-header` and `npm run test:message-header`
 for four-width pixel and lifecycle checks. The release includes 38 public files
 and passes 97 automated tests. See the root `RELEASE_STATUS.md` for actual
 deployment status.
+This version was published on November 30, 2026. See
+[`publication/deployment.json`](publication/deployment.json) for the deployment
+and public verification summary. The private local gateway still requires
+user installation and pairing.
 
 The release manifest separates original contract/helper provenance from
 frontend provenance. Source verification is not an audit, and a frontend

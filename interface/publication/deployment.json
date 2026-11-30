@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "status": "published-and-public-readback-verified",
+  "project": "parley-staging",
+  "origin": "https://parley-staging.pages.dev",
+  "sourceCommit": "c1f6182d2443b5eb8550c7ce4e8444717a08b24d",
+  "deploymentId": "89b3d140-7a1f-443e-8e81-9c9cedc54b4c",
+  "deploymentCreatedOn": "2026-11-30T00:42:16.447352Z",
+  "releaseIndexSha256": "2c01cfedbbd50a57392fabd9bebb35e08ee582ff84fc86b0a9e359f73b603a28",
+  "frontendSourceSha256": "d52c22e87bae25aa571e8bfab9c08a09ff372ddec5d8d5fa1c2d079d4997890f",
+  "publicFileCount": 38,
+  "verification": {
+    "unitTests": 97,
+    "publisherTests": 6,
+    "hostingChecks": 39,
+    "immutableFilesFetched": 35,
+    "routesFetched": 8,
+    "privatePathsReturned404": 5,
+    "statisticsAgeSecondsAtReadback": 60,
+    "statisticsBlockAtReadback": 136520251,
+    "browserChecks": [
+      "Desktop Chinese packet and message scenes render visible assets",
+      "Scene screenshot pixel hashes change during animation",
+      "Global pause freezes scene screenshot pixels",
+      "390x844 Chinese messages and English packets render without horizontal overflow",
+      "No browser error logs observed",
+      "Recorded music returns HTTP 200 and audio/mpeg"
+    ]
+  },
+  "statisticsAndMonitorTimersActive": true,
+  "pendingPublication": false,
+  "sourceNote": "Deployment ID and timer state transcribed from authenticated provider/installer observations; public file, route and browser checks independently performed from the local workstation.",
+  "scope": "Static frontend and matching statistics/hosting baseline only. Private gateway installation, contracts, wallet access, signing, transactions, DNS and business policy are unchanged.",
+  "continuousHealthyAcceptancePassed": false
+}

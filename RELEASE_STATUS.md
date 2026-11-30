@@ -12,9 +12,12 @@ the November 22-27 preparation documents. It does not rewrite their evidence.
   期限和原协作钱包均需核对。导入不写入历史、不恢复钱包授权，只能填入草稿。
 - 红包与私信顶部动态展示、录制背景音乐和独立音效已纳入 38 文件发布包。
 - 97 项本地自动化测试和 6 项发布器测试通过；隔离虚构数据下，桌面中文和手机英文续接流程通过。
-- 本轮正在更新公网及匹配的统计发布基线，完成记录另行补充；不代表真实钱包验收。正式合约和固定 helper 未改。
+- 已于 2026-11-30 覆盖公网及匹配的统计发布基线，39 项托管检查通过，统计与监控定时器已恢复。
+- 公网 35 个不可变文件和 8 个路由回读一致；5 个私密路径返回 404。桌面中文与手机页面已检查，红包与私信动画像素变化、暂停控制和音乐资源类型核验通过。
+- 本轮未访问钱包、签名、广播或修改 DNS；正式合约和固定 helper 未改。公网界面上线不表示私密网关已在云端安装。
 
-接入说明见 [Agent Workflow v1](interface/AGENT_WORKFLOW.md)。此节不修改下方
+发布摘要见 [部署记录](interface/publication/deployment.json)，接入说明见
+[Agent Workflow v1](interface/AGENT_WORKFLOW.md)。此节不修改下方
 既有功能验收、缺件或本期范围决定。
 
 ### 已完成
@@ -56,9 +59,14 @@ intents and receipt summaries. Imported packages are checked against current
 local evidence and can only populate a draft, never restore authority. Dynamic
 packet/message headers, recorded music and separate cues are included in the
 38-file release. All 97 local tests, six publisher tests and synthetic
-desktop-Chinese/mobile-English browser flows passed. Public deployment and its
-statistics baseline are being updated; final evidence will follow. This is not
-real-wallet acceptance and changes no contract or pinned helper.
+desktop-Chinese/mobile-English browser flows passed. The public site and matching
+statistics baseline were published on November 30. All 39 hosting checks passed;
+statistics/monitor timers were restored with no unresolved publication.
+Public readback verified 35 immutable files, eight routes and five private-path
+404 responses. Desktop/mobile scenes, animated pixels, pause controls and audio
+MIME were checked. See the [deployment record](interface/publication/deployment.json).
+This is not real-wallet acceptance, installs no cloud private gateway and changes
+no contract, pinned helper, wallet policy or DNS.
 
 ### Delivered
 
@@ -97,7 +105,7 @@ Genuine wallet video, growth/interviews and final submission remain separate.
 - Actual deployment fee: `0.00033493863092976 BNB`.
 - Compiler: `v0.8.24+commit.e11b9ed9`, optimizer 200, EVM Paris.
 - Application source snapshot: `91c9ee119c4636c911e0fe08b3dead402fc2dcc3137a930fe650100906696c91`.
-- Published frontend snapshot: `95d2cb49a2b324bdc771b86a1f943a4391e1807eca9d248735aa8bbb18ddab29`.
+- Published frontend snapshot: `d52c22e87bae25aa571e8bfab9c08a09ff372ddec5d8d5fa1c2d079d4997890f`.
 
 The contract/helper source inputs were not changed for this documentation
 closeout. Frontend provenance is separate. BscScan exact-match verification is
