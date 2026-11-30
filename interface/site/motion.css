@@ -99,6 +99,51 @@ body {
 .topbar-actions {
   gap: 17px;
 }
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--ink);
+  border-radius: 2px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.social-link:hover {
+  background: #dce3d5;
+}
+.social-link .icon {
+  width: 17px;
+  height: 17px;
+}
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.footer-links a .icon {
+  width: 12px;
+  height: 12px;
+}
+@media (max-width: 760px) {
+  .topbar .topbar-actions { gap: 6px; }
+  .topbar .social-link { width: 28px; height: 32px; }
+  .topbar #open-install span { display: none; }
+  .topbar #open-install { padding: 7px 10px; }
+}
+@media (max-width: 360px) {
+  .topbar .topbar-actions { gap: 4px; }
+  .topbar .social-links { gap: 0; }
+  .topbar .social-link { width: 24px; }
+  .topbar-actions .tool-button { width: 28px; min-width: 28px; padding: 4px; }
+}
 .topbar .network {
   font-size: 9px;
   color: #7a8475;

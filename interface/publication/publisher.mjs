@@ -23,10 +23,10 @@ var release_manifest_default = {
   schemaVersion: 1,
   mode: "candidate",
   sourceSnapshotSha256: "91c9ee119c4636c911e0fe08b3dead402fc2dcc3137a930fe650100906696c91",
-  frontendSourceSha256: "d52c22e87bae25aa571e8bfab9c08a09ff372ddec5d8d5fa1c2d079d4997890f",
+  frontendSourceSha256: "1752fbb00952c45f7df376c3345bdbf89a5babed223e74b7d0d66ffc0ac5389e",
   frontendSourceFiles: {
     "src/abi.json": "fb88d8018ccbfd89027fd6beaecbabc27cb73e8f3ca1b7be87e8544840b4608f",
-    "src/app.mjs": "f658484ad0476a04f343042546eb389aada374724cb3869ba2126260a784a862",
+    "src/app.mjs": "2a9ddb291f93cee308d23ca8b39f82d544e99cfd123c003f5fa2b9f33f9e0463",
     "src/chat-model.mjs": "ebdb9571b18a973fd4c5698c1d5e3c01bd04d97802f347c29aa67fc89a23c59d",
     "src/chat-workspace.mjs": "48b17c1f01bfe0a6e313c2dcf2f5d3cfb32aae6354764225de6329296a8c53b0",
     "src/chat.mjs": "2ead1d067e2f2636c47b3a846cba9bf735bddf31b42d91ba7a9b184bf670320d",
@@ -42,9 +42,9 @@ var release_manifest_default = {
     "src/sound.mjs": "3b081319d9f2a8f2c8b7f1e486c327f71f5781fa6674a779b2d604496d468567",
     "src/surfaces.mjs": "1c9b86c415af580a7ee4346de79221e4b37a624b8757c9ba3700639fbe1be589",
     "src/workflow.mjs": "6b6bb7f5d356580a45d50acf4b23848ea7803898810a68349f4344209a02febb",
-    "site/index.html": "d606020ccbc4a8caba54f89c6b646486e094e96f3acc6a2f25d5f1d9a52c8665",
+    "site/index.html": "dffd42ffd227b519eb5393398fc1ff64e398abd06f442cbd3ba10bba59b92d26",
     "site/design.css": "5f703735ad05c0a70ac6f3cc26dd3bcbe988a4bea52e3fa4bc31f9addb263498",
-    "site/motion.css": "9a311721b7e1d509e109f3b305dd7637729f69566b2c444aea31ad6331ecc634",
+    "site/motion.css": "1dc9eec98f22d372edf13a404c7ac558f29168bd033d54cdfa20da3d63c76ee0",
     "site/packets.css": "62b4ab2edb7ac2a28ced4568dd3510ca50de11a7ae35ab61baf1b033779cc216",
     "site/showcase.css": "ea7b6d3d25e5795af08e2cb0f72ccc3884d565fe4c278dcb1fd32753773287a8",
     "site/guide.css": "2dcea90c612b1c74752519ba15bd749a635b8639dc2248a0db32845813af1dea",
@@ -95,8 +95,8 @@ var release_manifest_default = {
       mutable: false
     },
     "assets/app.js": {
-      bytes: 361392,
-      sha256: "24b80d4e5608348d64ea1c645036db858b986cd8c9748f4413e96a03ca4cd0e6",
+      bytes: 361755,
+      sha256: "9d7232417d53a10da31fd1d85f9119853b3212877767c6fa8ba9eb015c9d8bd7",
       mutable: false
     },
     "assets/chunks/ccip-H6WBHFJY.js": {
@@ -210,13 +210,13 @@ var release_manifest_default = {
       mutable: false
     },
     "index.html": {
-      bytes: 3876,
-      sha256: "d606020ccbc4a8caba54f89c6b646486e094e96f3acc6a2f25d5f1d9a52c8665",
+      bytes: 4720,
+      sha256: "dffd42ffd227b519eb5393398fc1ff64e398abd06f442cbd3ba10bba59b92d26",
       mutable: false
     },
     "motion.css": {
-      bytes: 26323,
-      sha256: "9a311721b7e1d509e109f3b305dd7637729f69566b2c444aea31ad6331ecc634",
+      bytes: 27291,
+      sha256: "1dc9eec98f22d372edf13a404c7ac558f29168bd033d54cdfa20da3d63c76ee0",
       mutable: false
     },
     "packets.css": {

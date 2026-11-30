@@ -35,6 +35,7 @@ import {
   Play,
   Plus,
   SlidersHorizontal,
+  Github,
 } from "lucide";
 import abi from "./abi.json";
 import { english, localizeDom } from "./i18n.mjs";
@@ -114,6 +115,7 @@ const icons = () =>
       Play,
       Plus,
       SlidersHorizontal,
+      Github,
     },
   });
 const icon = (name) => `<i data-lucide="${name}" class="icon"></i>`;

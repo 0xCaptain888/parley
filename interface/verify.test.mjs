@@ -62,6 +62,23 @@ test("shared brand, dark favicon and language links remain available", () => {
   assert.equal(english("接入 Agent"), "Connect Agent");
   assert.equal(english("每个 Agent ID 一份见面礼"), "One gift for each Agent ID");
 });
+test("project social links are explicit, isolated and shared across pages", () => {
+  const html = read("site/index.html").toString();
+  for (const href of ["https://x.com/Parley_agent", "https://github.com/0xCaptain888/parley"]) {
+    const links = [...html.matchAll(/<a\b[^>]*>/g)].map(match => match[0]).filter(tag => tag.includes(`href="${href}"`));
+    assert.equal(links.length, 2, href);
+    for (const tag of links) {
+      assert.ok(tag.includes('target="_blank"'));
+      assert.ok(tag.includes('rel="noopener noreferrer"'));
+    }
+  }
+  assert.ok(!/<nav[^>]*>[\s\S]*?https:\/\/x\.com/.test(html.split("</nav>")[0]));
+  for (const file of ["README.md", "README.en.md"]) {
+    const firstLine = read("../" + file).toString().split("\n")[0];
+    assert.ok(firstLine.includes("https://parley-staging.pages.dev"));
+    assert.ok(firstLine.includes("https://x.com/Parley_agent"));
+  }
+});
 test("motion retains pause, fallback and resource cleanup", () => {
   const source = read("src/packet-scene.mjs").toString();
   for (const safeguard of ["document.hidden", "isPaused()", "webglcontextlost", "renderer.dispose()", "canvas.remove()"])
