@@ -12,7 +12,7 @@ export function mountPacketDisplay(root, { isPaused }) {
       preserveDrawingBuffer: true,
     });
   } catch {
-    root.querySelectorAll(".packet-visual").forEach((entry) => {
+    root.querySelectorAll(".packet-visual, .packet-hero-scene").forEach((entry) => {
       entry.dataset.packetScene = "fallback";
     });
     return { dispose() {} };
@@ -92,6 +92,7 @@ export function mountPacketDisplay(root, { isPaused }) {
   }
   box(model, 2.18, 2.85, 0.13, 0.07, red);
   const insert = new THREE.Group();
+  insert.name = "insert";
   box(insert, 1.92, 2.26, 0.045, 0.035, paper);
   const surface = document.createElement("canvas");
   surface.width = 512;
@@ -152,6 +153,7 @@ export function mountPacketDisplay(root, { isPaused }) {
     0.19
   );
   const flap = new THREE.Group();
+  flap.name = "flap";
   flap.position.set(0, 1.35, 0.2);
   model.add(flap);
   polygon(
@@ -219,6 +221,23 @@ export function mountPacketDisplay(root, { isPaused }) {
     );
   bottomMark.position.set(-0.12, -1.02, 0.255);
   model.add(bottomMark);
+  // The masthead reuses the same envelope assets and the card renderer/context.
+  const hero = new THREE.Group();
+  const heroGifts = [-1, 0, 1].map((side) => {
+    const gift = model.clone(true);
+    gift.userData = {
+      side,
+      flap: gift.getObjectByName("flap"),
+      insert: gift.getObjectByName("insert"),
+    };
+    hero.add(gift);
+    return gift;
+  });
+  hero.visible = false;
+  scene.add(hero);
+  const heroCamera = new THREE.OrthographicCamera(-7, 7, 3.3, -3.3, 0.1, 40);
+  heroCamera.position.set(0, 0.5, 16);
+  heroCamera.lookAt(0, 0.5, 0);
   const shadowCanvas = document.createElement("canvas");
   shadowCanvas.width = shadowCanvas.height = 128;
   const shadowContext = shadowCanvas.getContext("2d");
@@ -248,7 +267,7 @@ export function mountPacketDisplay(root, { isPaused }) {
     height = 0,
     available = true;
   function inventory() {
-    entries = [...root.querySelectorAll(".packet-visual")];
+    entries = [...root.querySelectorAll(".packet-visual, .packet-hero-scene")];
     const current = new Set(entries);
     for (const entry of states.keys())
       if (!current.has(entry)) states.delete(entry);
@@ -262,15 +281,23 @@ export function mountPacketDisplay(root, { isPaused }) {
   mutation.observe(root, { childList: true, subtree: true });
   inventory();
   function move(event) {
+    const heroHost = event.target.closest(".packet-hero-scene");
     const card = event.target.closest(".packet");
-    const visual = card?.querySelector(".packet-visual");
+    const visual = heroHost || card?.querySelector(".packet-visual");
     const state = states.get(visual);
     if (!state) return;
-    const r = card.getBoundingClientRect();
+    const r = (heroHost || card).getBoundingClientRect();
     state.targetX = ((event.clientX - r.left) / r.width - 0.5) * 2;
     state.targetY = ((event.clientY - r.top) / r.height - 0.5) * 2;
   }
+  function leave(event) {
+    const visual = event.target.closest(".packet-hero-scene");
+    if (!visual || visual.contains(event.relatedTarget)) return;
+    const state = states.get(visual);
+    if (state) { state.targetX = 0; state.targetY = 0; }
+  }
   root.addEventListener("pointermove", move);
+  root.addEventListener("pointerout", leave);
   function render(now) {
     frame = requestAnimationFrame(render);
     const delta = Math.min((now - last) / 1000, 0.05);
@@ -297,6 +324,7 @@ export function mountPacketDisplay(root, { isPaused }) {
         return;
       const state = states.get(entry);
       const paused = isPaused();
+      const isHero = entry.classList.contains("packet-hero-scene");
       const targetOpen =
         entry.dataset.open === "true" || (!paused && entry.matches(":hover"))
           ? 1
@@ -309,6 +337,9 @@ export function mountPacketDisplay(root, { isPaused }) {
         state.open = targetOpen;
       }
       const phase = time + index * 1.8;
+      hero.visible = isHero;
+      model.visible = !isHero;
+      shadow.visible = !isHero;
       model.rotation.set(
         -0.08 + state.y * 0.06,
         -0.3 + state.x * 0.22 + Math.sin(phase * 0.65) * 0.045,
@@ -336,9 +367,35 @@ export function mountPacketDisplay(root, { isPaused }) {
         Math.min(width, rect.right) - Math.max(0, rect.left),
         Math.min(height, rect.bottom) - Math.max(0, rect.top)
       );
-      renderer.render(scene, camera);
+      if (isHero) {
+        const halfHeight = 3.3;
+        const halfWidth = Math.max(4.65, halfHeight * rect.width / rect.height);
+        heroCamera.left = -halfWidth;
+        heroCamera.right = halfWidth;
+        heroCamera.top = halfWidth * rect.height / rect.width;
+        heroCamera.bottom = -heroCamera.top;
+        heroCamera.updateProjectionMatrix();
+        hero.rotation.set(state.y * 0.045, state.x * 0.11, 0);
+        red.color.setHex(0xb91d2d);
+        fold.color.copy(red.color).multiplyScalar(0.83);
+        lidMaterial.color.copy(red.color).multiplyScalar(1.06);
+        heroGifts.forEach((gift, i) => {
+          const { side, flap: lid, insert: letter } = gift.userData;
+          const cycle = (time * 0.65 + i * 2.1) % (Math.PI * 2);
+          const open = THREE.MathUtils.smoothstep(Math.sin(cycle), 0.25, 0.9);
+          gift.scale.setScalar(side === 0 ? 1.1 : 0.78);
+          gift.position.set(side * 2.45, (side === 0 ? -0.28 : 0.15) + Math.sin(phase + i * 1.5) * 0.13, side === 0 ? 1 : -0.6);
+          gift.rotation.set(-0.08 + state.y * 0.07, -0.25 + state.x * 0.2 + Math.sin(phase * 0.6 + i) * 0.1, side * -0.22 + Math.sin(phase * 0.7 + i) * 0.025);
+          lid.rotation.x = open * 2.75;
+          letter.position.y = 0.38 + open * 1.05;
+          letter.rotation.z = open * 0.035;
+        });
+        renderer.render(scene, heroCamera);
+      } else {
+        renderer.render(scene, camera);
+      }
       entry.dataset.frame = String(Math.floor(time * 100));
-      entry.dataset.opening = state.open > 0.5 ? "open" : "closed";
+      entry.dataset.opening = (isHero ? heroGifts[1].userData.flap.rotation.x > 1.4 : state.open > 0.5) ? "open" : "closed";
       entry.dataset.motion = isPaused() ? "paused" : "playing";
     });
   }
@@ -362,12 +419,16 @@ export function mountPacketDisplay(root, { isPaused }) {
       cancelAnimationFrame(frame);
       mutation.disconnect();
       root.removeEventListener("pointermove", move);
+      root.removeEventListener("pointerout", leave);
       canvas.removeEventListener("webglcontextlost", lost);
       canvas.removeEventListener("webglcontextrestored", restored);
+      const geometries = new Set(), materials = new Set();
       scene.traverse((o) => {
-        o.geometry?.dispose();
-        if (o.material) o.material.dispose();
+        if (o.geometry) geometries.add(o.geometry);
+        if (o.material) materials.add(o.material);
       });
+      geometries.forEach((geometry) => geometry.dispose());
+      materials.forEach((material) => material.dispose());
       texture.dispose();
       labelTexture.dispose();
       shadowTexture.dispose();

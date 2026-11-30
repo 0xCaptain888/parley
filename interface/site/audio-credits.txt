@@ -1,0 +1,18 @@
+PARLEY / MUSIC CREDIT
+
+Track: Wednesday Night [Funk Fusion]
+Author: Zane Little Music
+Source: https://opengameart.org/content/wednesday-night-funk-fusion
+Source file: https://opengameart.org/sites/default/files/wednesday_night_0.mp3
+License displayed on the source publication: CC0 1.0 Universal
+License: https://creativecommons.org/publicdomain/zero/1.0/
+Artist: https://ko-fi.com/zanelittle
+Retrieved: 2026-11-30
+Original download SHA-256: 6187f62385f94db5feda3360da6309d90664c5410dda1351f837f978df2c5861
+
+Local asset: /assets/parley-bgm-wednesday-night.mp3
+Local asset SHA-256: c96fe929d5a848574a4bd65ec56a37053d4bd9e7b16d0986e0c659523fd7464f
+Changes: transcoded to 128 kbps MP3, loudness normalized to -20 LUFS
+with a -2 dBTP ceiling; original composition and arrangement retained.
+This track is by the credited artist, not an original Parley composition.
+Gift-opening and incoming-message cues are generated separately in code.

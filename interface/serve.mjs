@@ -1,7 +1,7 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "site");
 const port = Number(process.env.PORT || 4186);
 const types = {
@@ -13,10 +13,15 @@ const types = {
   ".zip": "application/zip",
   ".svg": "image/svg+xml",
   ".webm": "video/webm",
+  ".mp3": "audio/mpeg",
+  ".txt": "text/plain; charset=utf-8",
   ".png": "image/png",
 };
-http
-  .createServer((req, res) => {
+export function staticHandler(req, res) {
+    if (!["GET", "HEAD"].includes(req.method)) {
+      res.writeHead(405, { Allow: "GET, HEAD" }).end();
+      return;
+    }
     let pathname;
     try {
       pathname = decodeURIComponent(
@@ -31,9 +36,9 @@ http
       file.startsWith(root + path.sep) &&
       !pathname.split("/").some((x) => x.startsWith("."));
     const isFile =
-      permitted && fs.existsSync(file) && fs.statSync(file).isFile();
+      permitted && fs.existsSync(file) && fs.realpathSync(file).startsWith(root + path.sep) && fs.lstatSync(file).isFile();
     const route =
-      ["/", "/packets", "/board", "/stats", "/docs"].includes(pathname) ||
+      ["/", "/packets", "/board", "/stats", "/docs", "/messages"].includes(pathname) ||
       /^\/p\/[1-9]\d*$/.test(pathname);
     const target = isFile
       ? file
@@ -46,8 +51,11 @@ http
       "Content-Security-Policy":
         "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
     });
-    fs.createReadStream(target).pipe(res);
-  })
+    if (req.method === "HEAD") res.end();
+    else fs.createReadStream(target).pipe(res);
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) http
+  .createServer(staticHandler)
   .listen(port, "127.0.0.1", () =>
     console.log(`Parley design preview: http://127.0.0.1:${port}`)
   );

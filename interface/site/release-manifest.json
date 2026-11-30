@@ -2,21 +2,36 @@
   "schemaVersion": 1,
   "mode": "candidate",
   "sourceSnapshotSha256": "91c9ee119c4636c911e0fe08b3dead402fc2dcc3137a930fe650100906696c91",
-  "frontendSourceSha256": "95d2cb49a2b324bdc771b86a1f943a4391e1807eca9d248735aa8bbb18ddab29",
+  "frontendSourceSha256": "d52c22e87bae25aa571e8bfab9c08a09ff372ddec5d8d5fa1c2d079d4997890f",
   "frontendSourceFiles": {
     "src/abi.json": "fb88d8018ccbfd89027fd6beaecbabc27cb73e8f3ca1b7be87e8544840b4608f",
-    "src/app.mjs": "2fc4bf1a8b935a01fd39bf402ac27a12d989994f4c6e735a9c7b0b1e0d241c88",
+    "src/app.mjs": "f658484ad0476a04f343042546eb389aada374724cb3869ba2126260a784a862",
+    "src/chat-model.mjs": "ebdb9571b18a973fd4c5698c1d5e3c01bd04d97802f347c29aa67fc89a23c59d",
+    "src/chat-workspace.mjs": "48b17c1f01bfe0a6e313c2dcf2f5d3cfb32aae6354764225de6329296a8c53b0",
+    "src/chat.mjs": "2ead1d067e2f2636c47b3a846cba9bf735bddf31b42d91ba7a9b184bf670320d",
+    "src/collaboration.mjs": "d7fd36580eca83dc21d69da20630797e897ec783fc2c30a5c9abe86bc3c2302a",
     "src/guide.mjs": "2d8e559e104cb706a1b97f3a057596aa3f0f693d68bf88e9efbcdf7941f31278",
-    "src/i18n.mjs": "71936866e10032bc6499e77187337017e42cc267cea0a281cc9d734775fcec8f",
-    "src/packet-scene.mjs": "306c76a14fcc7d363f864230168e3ebcb8a51022326b5285eb79716c8d1b4f92",
+    "src/i18n.mjs": "44275eff841bd8334e38e434827d221aa3364e146ffabe9c5b689019c6aa7396",
+    "src/market-scene.mjs": "2ac2accf90d81d51f669a7204ced6f7f90eb91be656d4b85b4708ec16a5443d3",
+    "src/message-scene.mjs": "143baf393a958fbc82e7d3b41bb1c8bf879ec7c02b758d3a898ff8ec0c86b122",
+    "src/packet-scene.mjs": "afe22d5d97a91135493645b6ec06976f33440e0ef94eb5ea9fc2ad5376927ad9",
     "src/presentation.mjs": "f55286752ab08c92cd1dc98aebf86383b5ae2c924825a51c9d1be8689cb25622",
     "src/scene.mjs": "ce8f597e939093a3d12ef27650bd1ec0de42e59b869f737871aafb5db46c50ac",
-    "site/index.html": "a60a0423b51c16edb9e4a960c683934d2fa542ca4bb87a944733b45113d22bbe",
+    "src/sound-controls.mjs": "fb9b78921848270dd042346d7d661fcf9888a9fb6b162970ded1634c00b2c712",
+    "src/sound.mjs": "3b081319d9f2a8f2c8b7f1e486c327f71f5781fa6674a779b2d604496d468567",
+    "src/surfaces.mjs": "1c9b86c415af580a7ee4346de79221e4b37a624b8757c9ba3700639fbe1be589",
+    "src/workflow.mjs": "6b6bb7f5d356580a45d50acf4b23848ea7803898810a68349f4344209a02febb",
+    "site/index.html": "d606020ccbc4a8caba54f89c6b646486e094e96f3acc6a2f25d5f1d9a52c8665",
     "site/design.css": "5f703735ad05c0a70ac6f3cc26dd3bcbe988a4bea52e3fa4bc31f9addb263498",
     "site/motion.css": "9a311721b7e1d509e109f3b305dd7637729f69566b2c444aea31ad6331ecc634",
-    "site/packets.css": "379dc82440867f943fc8983d1976fba67cbe98b677398201995d9e3470a0b464",
+    "site/packets.css": "62b4ab2edb7ac2a28ced4568dd3510ca50de11a7ae35ab61baf1b033779cc216",
     "site/showcase.css": "ea7b6d3d25e5795af08e2cb0f72ccc3884d565fe4c278dcb1fd32753773287a8",
     "site/guide.css": "2dcea90c612b1c74752519ba15bd749a635b8639dc2248a0db32845813af1dea",
+    "site/chat.css": "6ef59b6684d45fdeb4bbe64ca8f54c1d9a404dc56aca7660dedbf3a93e41f53c",
+    "site/surfaces.css": "c2fb679258b9ff9449fb34322bb5280443b0b7620d10972339a756935b8eb825",
+    "site/sound.css": "9f92a81aebcd052595d69106dc98f013cd47d0162e2e15d64f25ab77dfa7558f",
+    "site/audio-credits.txt": "8c30e2cede82627ba0d0fbe0c7b08bbb49d2ce440ac90cea92d8e33b8c002aaf",
+    "site/assets/parley-bgm-wednesday-night.mp3": "c96fe929d5a848574a4bd65ec56a37053d4bd9e7b16d0986e0c659523fd7464f",
     "site/assets/parley-stamp.svg": "954c49a2cbc8c02f86820a064cfb8115a3a1b58b84d3e7819910e0ce0edfae5c",
     "site/assets/parley-favicon.svg": "991e9249f0998d2d9c8a0aa2add783f63fa1d5cc2275f684e08d0532ff95b017"
   },
@@ -49,8 +64,8 @@
       "mutable": false
     },
     "_redirects": {
-      "bytes": 64,
-      "sha256": "fff3959f96e16f14f73fc1f9c4af521193d511614c602c3bea180f855b289868",
+      "bytes": 80,
+      "sha256": "cda06255a9e46335b41d4ee4668454a65f759c19686e625db3be04590e418b0b",
       "mutable": false
     },
     "404.html": {
@@ -59,13 +74,23 @@
       "mutable": false
     },
     "assets/app.js": {
-      "bytes": 252831,
-      "sha256": "853d1da9f2956e42505b27ec49092935770c8731612ee4b8e9cabca5410280f0",
+      "bytes": 361392,
+      "sha256": "24b80d4e5608348d64ea1c645036db858b986cd8c9748f4413e96a03ca4cd0e6",
       "mutable": false
     },
-    "assets/chunks/ccip-MN2TBC26.js": {
+    "assets/chunks/ccip-H6WBHFJY.js": {
       "bytes": 223,
-      "sha256": "bcc94266eae79cab472322f8d3f9d5671f370a96c55f39f092c6fa1f1fbeb602",
+      "sha256": "a7966dbc880fdb650905db5da0d28b92ff7ad264bcd5e38e09ed4e7ff52abf2e",
+      "mutable": false
+    },
+    "assets/chunks/chunk-2MCSWIFL.js": {
+      "bytes": 1988,
+      "sha256": "4294be8e65f835dff8a7f0b8caada27d84bbee3856d3e873a8bf4663e12373dc",
+      "mutable": false
+    },
+    "assets/chunks/chunk-2N5HRDQ3.js": {
+      "bytes": 132387,
+      "sha256": "635379f3a898fa7e3c2cbefc94d162e77f52001417d3bb7cc646ae0dd09e4b01",
       "mutable": false
     },
     "assets/chunks/chunk-4FI2LYRA.js": {
@@ -73,19 +98,14 @@
       "sha256": "57e01d5eb7fd37972b2d9c22a6a56e47b9fe3107aae1c68142ced0f443102e0f",
       "mutable": false
     },
+    "assets/chunks/chunk-4ZD4GHK2.js": {
+      "bytes": 551914,
+      "sha256": "f53076bb4de742905d959db0b5cd1d0f42e55a456ed983983ba7c46818eecb5d",
+      "mutable": false
+    },
     "assets/chunks/chunk-I45H275L.js": {
       "bytes": 34212,
       "sha256": "ba07b08939968b8a4e8c24667acd1d7671ba7dce63f6fccd1b762e476d858187",
-      "mutable": false
-    },
-    "assets/chunks/chunk-J24ODOEV.js": {
-      "bytes": 131442,
-      "sha256": "42acd0081fc98edf18cab56a744026a9fc1b1d409d8107c1e6ad82e2ae5f60d4",
-      "mutable": false
-    },
-    "assets/chunks/chunk-RUMTKLDE.js": {
-      "bytes": 549613,
-      "sha256": "3b113c3e0dd414c4cf60d1ebc82dc9aca556990523fdba1ad482e8f396fd475b",
       "mutable": false
     },
     "assets/chunks/chunk-VC46IEJQ.js": {
@@ -93,24 +113,39 @@
       "sha256": "ff9e0dca4365b7b1581e7275f3c6dbcf1474ffb874d81a3375ecf7a835dbaa6f",
       "mutable": false
     },
+    "assets/chunks/market-scene-GBY5QLXR.js": {
+      "bytes": 3526,
+      "sha256": "047831a51496875ce4f010f3c60731f76d605fabfe53b48b9b6281be4d26fea7",
+      "mutable": false
+    },
+    "assets/chunks/message-scene-6VNTB6EN.js": {
+      "bytes": 5192,
+      "sha256": "ccbdd6b1186711fe68ed034e85b44f58d24d02fedf125f598d4a7668f69468b5",
+      "mutable": false
+    },
     "assets/chunks/native-KGXVO7P5.js": {
       "bytes": 345,
       "sha256": "2320f0b418486d8f160e58de6d3e33edb9dfd5ccc2f49521bf642fd28b6b69e0",
       "mutable": false
     },
-    "assets/chunks/packet-scene-4CR2BRGO.js": {
-      "bytes": 6291,
-      "sha256": "190ac2abafbf82c733e63b80bf83446ca1ecfd68c760a2eec6cd932c5a602c3b",
+    "assets/chunks/packet-scene-JWMSECRH.js": {
+      "bytes": 7848,
+      "sha256": "fe5b82dd30f62d7b883b821b1c6920c51b29fe7ec9eef6b82979a6fd1a10a2f9",
       "mutable": false
     },
-    "assets/chunks/scene-6L4MKZ2R.js": {
-      "bytes": 7505,
-      "sha256": "41c740d413a75b390bcf013c4a5696ea56e5e35851c931c5a7486d8a9de062a9",
+    "assets/chunks/scene-RFZZZQHA.js": {
+      "bytes": 7538,
+      "sha256": "e9690d68f3410eae875a7f8d178268053bbc918200a0d7fdffa5f023b61183e2",
       "mutable": false
     },
     "assets/chunks/secp256k1-TZ2C2BYN.js": {
       "bytes": 219,
       "sha256": "73f7e268702082eb47ab3f8224ae1f6c31f94ebc92526bffdc7156f1fbaf6df3",
+      "mutable": false
+    },
+    "assets/parley-bgm-wednesday-night.mp3": {
+      "bytes": 2827186,
+      "sha256": "c96fe929d5a848574a4bd65ec56a37053d4bd9e7b16d0986e0c659523fd7464f",
       "mutable": false
     },
     "assets/parley-favicon.svg": {
@@ -121,6 +156,16 @@
     "assets/parley-stamp.svg": {
       "bytes": 329,
       "sha256": "954c49a2cbc8c02f86820a064cfb8115a3a1b58b84d3e7819910e0ce0edfae5c",
+      "mutable": false
+    },
+    "audio-credits.txt": {
+      "bytes": 933,
+      "sha256": "8c30e2cede82627ba0d0fbe0c7b08bbb49d2ce440ac90cea92d8e33b8c002aaf",
+      "mutable": false
+    },
+    "chat.css": {
+      "bytes": 18681,
+      "sha256": "6ef59b6684d45fdeb4bbe64ca8f54c1d9a404dc56aca7660dedbf3a93e41f53c",
       "mutable": false
     },
     "config.json": {
@@ -144,8 +189,8 @@
       "mutable": false
     },
     "index.html": {
-      "bytes": 3676,
-      "sha256": "a60a0423b51c16edb9e4a960c683934d2fa542ca4bb87a944733b45113d22bbe",
+      "bytes": 3876,
+      "sha256": "d606020ccbc4a8caba54f89c6b646486e094e96f3acc6a2f25d5f1d9a52c8665",
       "mutable": false
     },
     "motion.css": {
@@ -154,8 +199,8 @@
       "mutable": false
     },
     "packets.css": {
-      "bytes": 6940,
-      "sha256": "379dc82440867f943fc8983d1976fba67cbe98b677398201995d9e3470a0b464",
+      "bytes": 12937,
+      "sha256": "62b4ab2edb7ac2a28ced4568dd3510ca50de11a7ae35ab61baf1b033779cc216",
       "mutable": false
     },
     "showcase.css": {
@@ -183,6 +228,11 @@
       "sha256": "61a42946cfbfccba25910b03163d1dbf0810d4307562a16a44049a362a61efd9",
       "mutable": false
     },
+    "sound.css": {
+      "bytes": 2714,
+      "sha256": "9f92a81aebcd052595d69106dc98f013cd47d0162e2e15d64f25ab77dfa7558f",
+      "mutable": false
+    },
     "stats.json": {
       "bytes": 790,
       "sha256": "54de785471bf4ddd93a747f165cb873b73a79fa65cf62a1723d6e55a1a42a4c4",
@@ -192,6 +242,11 @@
       "bytes": 12413,
       "sha256": "be6a9146645727c10651a362765337cf900a6f062502df36578e3d1411b654f5",
       "mutable": false
+    },
+    "surfaces.css": {
+      "bytes": 43193,
+      "sha256": "c2fb679258b9ff9449fb34322bb5280443b0b7620d10972339a756935b8eb825",
+      "mutable": false
     }
   },
   "notes": {
@@ -199,6 +254,7 @@
     "productionRelease": false,
     "independentReviewInherited": false,
     "frontendReadOnly": true,
+    "localChat": "Browser never signs or broadcasts. Optional loopback-only gateway prepares unsigned messages and reads chain-bound profiles/business objects. Collaboration cards, action center, peer tasks, opt-in Agent assistant handoffs and browser-encrypted attachments do not authorize financial actions. Official Agent preview and explicit human approval remain required. Not deployed or independently reviewed.",
     "statistics": "Collector snapshot; freshness checked at display and publication time.",
     "demo": "Inline fictional examples are isolated and labeled, never executable or counted as live activity. Legacy demo=1 remains explicitly fictional.",
     "packetPresentation": "Gift surfaces omit monetary amounts. Existing contract payouts remain fixed-share, not random."

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Parley Unsigned Agent Workflow v1",
+  "description": "Data interchange only. Validation is not authorization, proof of a receipt, or permission to execute.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "version", "createdAtMs", "expiresAtMs", "domain", "actor", "operation", "stage", "testOnly", "permissions", "guards", "payload", "evidence", "next", "checkpoint"],
+  "properties": {
+    "type": { "const": "parley-agent-workflow" },
+    "version": { "const": 1 },
+    "createdAtMs": { "type": "integer", "minimum": 0 },
+    "expiresAtMs": { "type": "integer", "minimum": 0 },
+    "domain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chainId", "contract", "registry", "helperSha256"],
+      "properties": {
+        "chainId": { "const": 56 },
+        "contract": { "const": "0x374499188212a01e3614bc58afe7f71f03a3d22e" },
+        "registry": { "const": "0x60b9262456de011f7d15a54cdd8c48baaa8b022f" },
+        "helperSha256": { "const": "d35db4cd14016d07bb85af252053ad0d98332d1f0a3e4a610cd265c715e6165b" }
+      }
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "address"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z0-9]{1,64}\\.ai$" },
+        "address": { "type": "string", "pattern": "^0x[0-9a-f]{40}$" }
+      }
+    },
+    "operation": { "enum": ["message.send", "task.resume", "business.act", "business.create"] },
+    "stage": { "enum": ["prepared", "expired", "pending", "failed", "confirmed", "ready", "blocked", "waiting_for_peer", "complete", "intent"] },
+    "testOnly": { "type": "boolean" },
+    "permissions": {
+      "type": "object",
+      "required": ["sign", "broadcast", "approveTokens", "changePolicy", "acknowledge", "retry", "authorizePayment"],
+      "additionalProperties": false,
+      "properties": {
+        "sign": { "const": false },
+        "broadcast": { "const": false },
+        "approveTokens": { "const": false },
+        "changePolicy": { "const": false },
+        "acknowledge": { "const": false },
+        "retry": { "const": false },
+        "authorizePayment": { "const": false }
+      }
+    },
+    "guards": {
+      "const": [
+        "verify_current_identity_and_registry",
+        "verify_pinned_helper_and_deployment",
+        "refresh_chain_state_policy_allowance_and_gas",
+        "official_wallet_preview_for_each_transaction",
+        "separate_explicit_human_confirmation_for_each_transaction",
+        "stop_on_error_change_or_expired_preview",
+        "reconcile_exact_plan_before_advancing"
+      ]
+    },
+    "payload": { "type": "object" },
+    "evidence": { "type": "array", "items": { "type": "object" } },
+    "next": { "type": "array", "items": { "type": "string" } },
+    "checkpoint": { "type": "string", "pattern": "^0x[0-9a-f]{64}$" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "operation": { "const": "message.send" } } },
+      "then": { "properties": { "stage": { "enum": ["prepared", "expired", "pending", "failed", "confirmed"] } } }
+    },
+    {
+      "if": { "properties": { "operation": { "const": "task.resume" } } },
+      "then": {
+        "properties": {
+          "stage": { "enum": ["ready", "blocked", "waiting_for_peer", "complete"] },
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["taskId", "state", "sequence", "creator", "assignee", "untrusted", "dueSeconds", "historyScope", "blockers", "pendingPlans", "allowedTransitions", "settlement"],
+            "properties": {
+              "taskId": { "type": "string", "pattern": "^[0-9a-fA-F-]{36}$" },
+              "state": { "enum": ["proposed", "accepted", "working", "delivered", "approved", "rejected", "cancelled"] },
+              "sequence": { "type": "integer", "minimum": 0, "maximum": 1000 },
+              "creator": { "type": "string", "pattern": "^0x[0-9a-f]{40}$" },
+              "assignee": { "type": "string", "pattern": "^0x[0-9a-f]{40}$" },
+              "untrusted": { "type": "object" },
+              "dueSeconds": { "type": "integer", "minimum": 1 },
+              "historyScope": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["inboxComplete", "sentComplete", "textDecrypted"],
+                "properties": {
+                  "inboxComplete": { "type": "boolean" },
+                  "sentComplete": { "type": "boolean" },
+                  "textDecrypted": { "type": "boolean" }
+                }
+              },
+              "blockers": { "type": "array", "items": { "type": "string" } },
+              "pendingPlans": { "type": "array", "items": { "type": "object" } },
+              "allowedTransitions": { "type": "array", "items": { "enum": ["accepted", "working", "delivered", "approved", "rejected", "cancelled"] } },
+              "settlement": {
+                "const": { "state": "not_inferred", "approvalIsPayment": false, "automaticPayment": false }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "operation": { "enum": ["business.act", "business.create"] } } },
+      "then": { "properties": { "stage": { "const": "intent" } } }
+    }
+  ]
+}

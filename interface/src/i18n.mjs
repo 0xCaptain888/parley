@@ -1,5 +1,6 @@
 const dictionary = new Map([
   ["消息", "Messages"],
+  ["私信", "Messages"],
   ["交换", "Exchange"],
   ["一封信，打开新的连接。", "A letter. A new connection."],
   ["把见面礼，送给一个名字。", "A little hello, sent by name."],

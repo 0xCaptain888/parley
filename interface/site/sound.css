@@ -1,0 +1,47 @@
+.sound-control { position: relative; flex: none; }
+.sound-toggle { position: relative; }
+.sound-toggle[data-playing="true"] { color: #376947; }
+.sound-toggle[data-playing="true"]:after {
+  content: ""; width: 4px; height: 4px; border-radius: 50%; background: #4b9864;
+  position: absolute; right: 4px; top: 3px;
+}
+.sound-panel[hidden] { display: none; }
+.sound-panel {
+  position: absolute; top: calc(100% + 16px); right: 0; z-index: 100;
+  width: 304px; max-width: calc(100vw - 32px); padding: 22px;
+  border: 1px solid #cad5c8; border-radius: 6px; background: #fafcf8;
+  box-shadow: 0 18px 60px #21352b24; color: #2a4033;
+}
+.sound-heading { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; margin-bottom: 20px; }
+.sound-heading small { color: #8d7960; font: 8px ui-monospace, monospace; }
+.sound-heading h2 { margin: 7px 0 0; font-size: 18px; line-height: 1.5; font-weight: 500; }
+.sound-row { min-height: 45px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; cursor: pointer; }
+.sound-row > span { display: flex; gap: 9px; align-items: center; }
+.sound-row .icon { width: 15px; height: 15px; color: #778b75; }
+.sound-row input {
+  appearance: none; flex: none; width: 30px; height: 18px; border-radius: 12px;
+  background: #d3dbd1; border: 1px solid #c4d0c2; position: relative; cursor: pointer;
+}
+.sound-row input:before { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+.sound-row input:checked { background: #41674c; border-color: #41674c; }
+.sound-row input:checked:before { transform: translateX(12px); }
+.sound-row input:focus-visible { outline: 2px solid #a26a45; outline-offset: 3px; }
+.sound-master { border-bottom: 1px solid #dce4d8; margin-bottom: 8px; padding-bottom: 10px; }
+.sound-volume { display: flex; justify-content: space-between; font-size: 11px; margin: 16px 0 8px; }
+#sound-volume { width: 100%; accent-color: #41674c; height: 20px; cursor: pointer; }
+.sound-status { margin: 12px 0 0; font-size: 10px; color: #788675; }
+.sound-credit { display: block; border-top: 1px solid #dce4d8; padding-top: 12px; margin-top: 14px; color: #7e8b79; font-size: 9px; line-height: 1.8; text-decoration: none; }
+.sound-credit:hover { color: #41674c; }
+@media (max-width: 600px) {
+  .sound-panel { position: fixed; top: 68px; right: 16px; }
+}
+@media (max-width: 400px) {
+  .topbar-actions { gap: 8px; }
+}
+@media (max-width: 360px) {
+  .topbar #open-install span { display: none; }
+  .topbar #open-install { padding: 7px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sound-row input:before { transition: none; }
+}

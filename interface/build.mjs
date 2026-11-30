@@ -47,6 +47,7 @@ function inventory(directory, ignore = []) {
 const sourceFiles = {
   ...Object.fromEntries(Object.entries(inventory(path.join(root, "src"))).map(([name, value]) => ["src/" + name, value.sha256])),
   ...Object.fromEntries(["site/index.html", "site/design.css", "site/motion.css", "site/packets.css", "site/showcase.css", "site/guide.css",
+    "site/chat.css", "site/surfaces.css", "site/sound.css", "site/audio-credits.txt", "site/assets/parley-bgm-wednesday-night.mp3",
     "site/assets/parley-stamp.svg", "site/assets/parley-favicon.svg"].map(name => [name, hash(fs.readFileSync(path.join(root, name)))])),
 };
 const files = inventory(site, ["release-manifest.json"]);
@@ -65,6 +66,7 @@ const manifest = {
     productionRelease: false,
     independentReviewInherited: false,
     frontendReadOnly: true,
+    localChat: "Browser never signs or broadcasts. Optional loopback-only gateway prepares unsigned messages and reads chain-bound profiles/business objects. Collaboration cards, action center, peer tasks, opt-in Agent assistant handoffs and browser-encrypted attachments do not authorize financial actions. Official Agent preview and explicit human approval remain required. Not deployed or independently reviewed.",
     statistics: "Collector snapshot; freshness checked at display and publication time.",
     demo: "Inline fictional examples are isolated and labeled, never executable or counted as live activity. Legacy demo=1 remains explicitly fictional.",
     packetPresentation: "Gift surfaces omit monetary amounts. Existing contract payouts remain fixed-share, not random.",

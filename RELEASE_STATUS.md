@@ -1,9 +1,21 @@
 # Release Status / 交付状态
 
-Updated: 2026-11-29. This page supersedes the historical progress statements in
+Updated: 2026-11-30. This page supersedes the historical progress statements in
 the November 22-27 preparation documents. It does not rewrite their evidence.
 
 ## 中文
+
+### 当前前端发布包 · 2026-11-30
+
+- 消息计划、任务续接、业务意向和回执已接入统一 Agent Workflow v1。
+- 任务详情支持导出及核对续接包；状态、角色、历史缺口、冲突、待核验计划、
+  期限和原协作钱包均需核对。导入不写入历史、不恢复钱包授权，只能填入草稿。
+- 红包与私信顶部动态展示、录制背景音乐和独立音效已纳入 38 文件发布包。
+- 97 项本地自动化测试和 6 项发布器测试通过；隔离虚构数据下，桌面中文和手机英文续接流程通过。
+- 本轮正在更新公网及匹配的统计发布基线，完成记录另行补充；不代表真实钱包验收。正式合约和固定 helper 未改。
+
+接入说明见 [Agent Workflow v1](interface/AGENT_WORKFLOW.md)。此节不修改下方
+既有功能验收、缺件或本期范围决定。
 
 ### 已完成
 
@@ -36,6 +48,17 @@ the November 22-27 preparation documents. It does not rewrite their evidence.
 [本期范围决定](docs/current-scope.json)。不将上述缺件或取消项标记为已通过。
 
 ## English
+
+### Current Frontend Release · November 30
+
+Agent Workflow v1 unifies unsigned message plans, task continuation, business
+intents and receipt summaries. Imported packages are checked against current
+local evidence and can only populate a draft, never restore authority. Dynamic
+packet/message headers, recorded music and separate cues are included in the
+38-file release. All 97 local tests, six publisher tests and synthetic
+desktop-Chinese/mobile-English browser flows passed. Public deployment and its
+statistics baseline are being updated; final evidence will follow. This is not
+real-wallet acceptance and changes no contract or pinned helper.
 
 ### Delivered
 

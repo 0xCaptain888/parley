@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { english } from "./src/i18n.mjs";
 import { sourceOrder, pageKind, exampleGifts, exampleOffers, exampleActivity } from "./src/presentation.mjs";
 import { guideChapters, installationCommands, onboardingPrompt } from "./src/guide.mjs";
+import { seriesGeometry } from "./src/surfaces.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const read = (name) => fs.readFileSync(path.join(root, name));
@@ -39,7 +40,7 @@ test("published wallet helper retains its exact approved digest", () => {
   }
 });
 test("web and scenes remain read-only", () => {
-  for (const name of ["app", "scene", "packet-scene"]) {
+  for (const name of ["app", "scene", "packet-scene", "surfaces", "market-scene", "message-scene"]) {
     const source = read(`src/${name}.mjs`).toString();
     for (const op of ["createWalletClient(", ".sendTransaction(", ".writeContract(", ".signMessage("])
       assert.ok(!source.includes(op), `${name}: ${op}`);
@@ -67,6 +68,31 @@ test("motion retains pause, fallback and resource cleanup", () => {
     assert.ok(source.includes(safeguard), safeguard);
   assert.equal((source.match(/new THREE\.WebGLRenderer/g) || []).length, 1);
   assert.ok(read("site/packets.css").toString().includes("prefers-reduced-motion: reduce"));
+});
+test("packet masthead remains separate, non-monetary and shares the gift renderer", () => {
+  const source = read("src/surfaces.mjs").toString();
+  const header = source.slice(source.indexOf("export function packetMasthead"), source.indexOf("export function offerTicket"));
+  assert.ok(header.includes('visual.setAttribute("aria-hidden", "true")'));
+  for (const token of ["BNB", "USDT", "USDC", "Math.random", "onClick", "signTransaction"])
+    assert.ok(!header.includes(token), token);
+  const scene = read("src/packet-scene.mjs").toString();
+  assert.ok(scene.includes(".packet-visual, .packet-hero-scene"));
+  assert.ok(scene.includes("model.clone(true)"));
+  assert.ok(scene.includes('root.removeEventListener("pointerout", leave)'));
+  assert.ok(read("src/app.mjs").toString().includes("app.append(packetMasthead(en"));
+});
+test("message masthead retains its scene without reading private data or adding authority", () => {
+  const scene = read("src/message-scene.mjs").toString();
+  for (const forbidden of ["fetch(", "localStorage", "sessionStorage", "identity", ".body", "sendTransaction(", "signMessage("])
+    assert.ok(!scene.includes(forbidden), forbidden);
+  for (const guard of ["document.hidden", "isPaused()", "reduced.matches", "webglcontextlost",
+    "renderer.dispose()", "canvas.remove()", "intersection.disconnect()"])
+    assert.ok(scene.includes(guard), guard);
+  const chat = read("src/chat.mjs").toString();
+  assert.ok(chat.includes("if (child !== masthead) child.remove()"));
+  assert.ok(chat.includes("if (masthead.parentElement !== root) root.prepend(masthead)"));
+  assert.ok(chat.includes("messageScene = mountMessageScene(sceneHost, { isPaused })"));
+  assert.ok(chat.includes("generation !== sceneGeneration"));
 });
 test("real records lead while empty and unavailable sources retain a separate example section", () => {
   for (const status of ["empty", "unavailable", "available"]) {
@@ -143,4 +169,32 @@ test("new guide motion supports reduced motion and does not replace risk disclos
     assert.ok(source.includes(text));
   assert.ok(read("site/index.html").toString().includes('href="/guide.css"'));
   assert.ok(manifest.frontendSourceFiles["site/guide.css"]);
+});
+test("activity geometry keeps actual values without inventing missing or single-day trends", () => {
+  assert.equal(seriesGeometry([], "activeMembers").path, "");
+  const zero = seriesGeometry([{ activeMembers: 0, newMembers: 0 }], "activeMembers");
+  assert.deepEqual(zero.points, [{ x: 450, y: 240 }]);
+  const days = [{ activeMembers: 4, newMembers: 2 }, { activeMembers: 8, newMembers: 0 }];
+  const active = seriesGeometry(days, "activeMembers");
+  const joined = seriesGeometry(days, "newMembers", { max: active.max });
+  assert.equal(active.max, 8);
+  assert.deepEqual(active.points, [{ x: 0, y: 132 }, { x: 900, y: 24 }]);
+  assert.deepEqual(joined.points, [{ x: 0, y: 186 }, { x: 900, y: 240 }]);
+});
+test("redesigned surfaces keep isolated data sources, safe text and motion controls", () => {
+  const surfaces = read("src/surfaces.mjs").toString();
+  assert.ok(surfaces.includes('example ? "example" : "live"'));
+  assert.ok(surfaces.includes("textContent = text"));
+  for (const forbidden of ["innerHTML", "localStorage", "sessionStorage", ".sendTransaction(", ".signMessage("])
+    assert.ok(!surfaces.includes(forbidden), forbidden);
+  for (const control of ["aria-pressed", "ArrowLeft", "ArrowRight", "No invented trend."])
+    assert.ok(surfaces.includes(control), control);
+  const scene = read("src/market-scene.mjs").toString();
+  for (const guard of ["document.hidden", "isPaused()", "reduced.matches", "webglcontextlost", "renderer.dispose()", "canvas.remove()", "intersection.disconnect()"])
+    assert.ok(scene.includes(guard), guard);
+  const css = read("site/surfaces.css").toString();
+  assert.ok(css.includes("prefers-reduced-motion: reduce"));
+  assert.ok(css.includes(".motion-stopped.surface-page"));
+  assert.ok(css.includes(".page-inactive"));
+  assert.ok(manifest.frontendSourceFiles["site/surfaces.css"]);
 });

@@ -33,11 +33,16 @@ import {
   ArrowDown,
   Pause,
   Play,
+  Plus,
+  SlidersHorizontal,
 } from "lucide";
 import abi from "./abi.json";
 import { english, localizeDom } from "./i18n.mjs";
 import { sourceOrder, pageKind, exampleGifts, exampleOffers, exampleActivity } from "./presentation.mjs";
 import { guideChapters, installationCommands, onboardingPrompt } from "./guide.mjs";
+import { mountChat } from "./chat.mjs";
+import { surfaceHeader, packetMasthead, offerTicket, activityPanel, networkSummary } from "./surfaces.mjs";
+import { mountSoundControls } from "./sound-controls.mjs";
 
 const app = document.querySelector("#app");
 const config = await fetch("/config.json").then((r) => r.json());
@@ -46,6 +51,14 @@ const en = new URLSearchParams(location.search).get("lang") === "en";
 const route = location.pathname.replace(/\/$/, "") || "/";
 document.body.classList.toggle("home-page", route === "/");
 document.body.classList.toggle("guide-page", route === "/docs");
+document.body.classList.toggle("chat-page", route === "/messages");
+document.body.classList.toggle("surface-page", ["/board", "/messages", "/stats"].includes(route));
+document.body.classList.toggle("board-page", route === "/board");
+document.body.classList.toggle("stats-page", route === "/stats");
+document.body.classList.toggle("packets-page", route === "/packets");
+const visibility = () => document.body.classList.toggle("page-inactive", document.hidden);
+document.addEventListener("visibilitychange", visibility);
+visibility();
 const query = new URLSearchParams({
   ...(demo ? { demo: "1" } : {}),
   ...(en ? { lang: "en" } : {}),
@@ -99,6 +112,8 @@ const icons = () =>
       ArrowDown,
       Pause,
       Play,
+      Plus,
+      SlidersHorizontal,
     },
   });
 const icon = (name) => `<i data-lucide="${name}" class="icon"></i>`;
@@ -129,6 +144,7 @@ function toast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove("visible"), 2400);
 }
+const sound = mountSoundControls(document.querySelector(".topbar-actions"), { en, toast });
 function button(text, data, variant = "", ico = "copy") {
   const b = el("button", `button ${variant}`);
   b.type = "button";
@@ -348,6 +364,7 @@ function packetCard(p, { example = demo } = {}) {
     visual.dataset.open = String(visual.dataset.open !== "true");
     visual.setAttribute("aria-expanded", visual.dataset.open);
     updateVisualLabel();
+    if (visual.dataset.open === "true") sound.effect("gift");
   });
   const words = el("div", "packet-words");
   words.append(el("div", "packet-kicker", "A LITTLE SURPRISE"));
@@ -427,56 +444,25 @@ function exampleThread() {
   return thread;
 }
 function exampleExchange() {
-  const rows = el("div", "example-offers");
+  const rows = el("div", "offer-grid");
   for (const offer of exampleOffers) {
-    const row = el("div", "example-offer");
-    const who = el("div", "example-person");
-    who.append(el("span", "example-avatar", offer.name[0]), el("span", "", offer.name));
-    row.append(who);
-    for (const [index, value] of [offer.give, offer.want].entries()) {
-      if (index) {
-        const arrow = el("span", "example-swap-icon");
-        arrow.innerHTML = icon("arrow-left-right");
-        row.append(arrow);
-      }
-      const amount = el("div");
-      amount.append(el("small", "", en ? (index ? "They request" : "They offer") : (index ? "希望换到" : "拿出")),
-        el("b", "", value));
-      row.append(amount);
-    }
-    const status = el("span", "example-status", en ? "Example only" : "仅作演示");
-    row.append(status);
-    rows.append(row);
+    const parse = value => {
+      const [amount, symbol] = value.split(" ");
+      return { amount, symbol };
+    };
+    rows.append(offerTicket({ ...offer, give: parse(offer.give), want: parse(offer.want) }, { en, example: true }));
   }
   return rows;
 }
 function exampleChart() {
   const fragment = el("div", "example-activity");
-  const metrics = el("div", "example-metrics");
-  for (const [label, value] of [
-    [en ? "Example members" : "示例成员", exampleActivity.members],
-    [en ? "Example mail" : "示例邮件", exampleActivity.mail],
-    [en ? "Example gifts" : "示例红包", exampleActivity.gifts],
-    [en ? "Example return rate" : "示例第二动作率", exampleActivity.secondAction],
-  ]) {
-    const item = el("div");
-    item.append(el("small", "", label), el("strong", "", value));
-    metrics.append(item);
-  }
-  const chart = el("div", "example-chart");
-  chart.setAttribute("role", "img");
-  chart.setAttribute("aria-label", en ? "Fictional seven-day activity" : "虚构的七天往来记录");
-  for (const day of exampleActivity.days) {
-    const column = el("div", "example-day");
-    for (const [key, cls] of [["active", ""], ["joined", "joined"]]) {
-      const bar = el("div", `example-bar ${cls}`);
-      bar.style.setProperty("--height", `${day[key] / 17 * 100}%`);
-      column.append(bar);
-    }
-    column.append(el("small", "", day.label));
-    chart.append(column);
-  }
-  fragment.append(metrics, chart);
+  const snapshot = {
+    members: exampleActivity.members, pairs: 9,
+    retention: { secondAction: 0.444, secondActionMembers: 16, claimers: 30, repliedAfterClaim: 0.333 },
+    requests: { paid: 5 }, offers: { settled: 7 },
+    daily: exampleActivity.days.map(day => ({ date: day.label, activeMembers: day.active, newMembers: day.joined })),
+  };
+  fragment.append(networkSummary(snapshot, { en, example: true }), activityPanel(snapshot, { en, example: true }));
   return fragment;
 }
 function createShowcase() {
@@ -523,13 +509,14 @@ function createShowcase() {
 function mountPresentation() {
   if (demo) return;
   const hero = app.querySelector(":scope > .experience");
-  const head = app.querySelector(":scope > .page-head");
+  const head = app.querySelector(":scope > .page-head, :scope > .surface-masthead");
   const signoff = app.querySelector(":scope > .postscript");
+  const toolbar = route === "/packets" ? app.querySelector(":scope > .toolbar") : null;
   let live = app.querySelector(":scope > .live-region");
   if (!live) {
     live = el("section", "source-region live-region");
     live.dataset.source = "live";
-    const contents = [...app.children].filter(node => ![hero, head, signoff].includes(node));
+    const contents = [...app.children].filter(node => ![hero, head, signoff, toolbar].includes(node));
     live.append(...contents);
   }
   live.dataset.status = sourceState.status;
@@ -540,8 +527,8 @@ function mountPresentation() {
   name.innerHTML = icon(route === "/docs" ? "book-open" : "shield-check");
   name.append(el("span", "", en ? (route === "/docs" ? "PROJECT DOCUMENTATION" : "ON-CHAIN DATA") : (route === "/docs" ? "项目文档" : "真实链上数据")));
   label.append(name, el("span", "", en
-    ? ({ empty: "No records available", unavailable: "Read unavailable · Not replaced by examples", available: "Independent of fictional examples", reference: "Published project information" }[sourceState.status])
-    : ({ empty: "暂无可展示记录", unavailable: "读取失败 · 未用示例替代", available: "与虚构示例独立展示", reference: "公开项目信息" }[sourceState.status])));
+    ? ({ loading: "Reading live records", empty: "No records available", unavailable: "Read unavailable · Not replaced by examples", available: "Independent of fictional examples", reference: "Published project information" }[sourceState.status])
+    : ({ loading: "正在读取真实记录", empty: "暂无可展示记录", unavailable: "读取失败 · 未用示例替代", available: "与虚构示例独立展示", reference: "公开项目信息" }[sourceState.status])));
   live.prepend(label);
   let example = app.querySelector(":scope > .showcase");
   if (!example) example = createShowcase();
@@ -792,6 +779,7 @@ function statStatus(s) {
   return p;
 }
 let sceneController;
+let marketScene;
 let packetDisplay;
 let renderVersion = 0;
 let homeRefresh;
@@ -1058,13 +1046,10 @@ async function homeCounts() {
 }
 let packetFilter = "all";
 let packetSearch = new URLSearchParams(location.search).get("q") || "";
+let packetRefresh;
 let boardSearch = "";
 async function packetList() {
-  head(
-    "公开红包",
-    "一份见面礼，一次新的往来。只有 Agent ID 持有者能领。",
-    "PARLEY / RED PACKETS"
-  );
+  app.append(packetMasthead(en, navigateLink(en ? "Documentation" : "使用文档", "/docs", "packet-guide-link")));
   const toolbar = el("div", "toolbar"),
     tabs = el("div", "segmented");
   tabs.setAttribute("role", "group");
@@ -1096,10 +1081,16 @@ async function packetList() {
     el("span", "toolbar-note", "每个 Agent ID 一份见面礼")
   );
   app.append(toolbar);
-  const list = await packets(),
-    results = el("div", "packet-results");
-  setSource(list.length);
+  let list = [];
+  const results = el("div", "packet-results");
   app.append(results);
+  if (!demo) {
+    setSource(0, "loading");
+    results.append(el("p", "loading", en ? "Reading live records..." : "正在读取真实红包..."));
+    mountPresentation();
+    translateAndIcon(app);
+    startPacketDisplay();
+  }
   function draw() {
     const q = packetSearch.trim().toLowerCase().replace(/^#/, "");
     let filtered = list.filter(
@@ -1128,7 +1119,15 @@ async function packetList() {
     }
     translateAndIcon(results);
   }
-  draw();
+  packetRefresh = async () => {
+    if (config.contract && !demo && (await client.getChainId()) !== config.chainId)
+      throw new Error("RPC 链 ID 不匹配，停止读取。");
+    list = await packets();
+    setSource(list.length);
+    draw();
+    mountPresentation();
+  };
+  await packetRefresh();
 }
 async function detail() {
   const id = Number(route.split("/")[2]);
@@ -1193,11 +1192,13 @@ async function detail() {
   app.append(d);
 }
 async function board() {
-  head(
-    "挂单墙",
-    "按名字发出的点对点交换。先核对，再决定。",
-    "PARLEY / PEER-TO-PEER"
-  );
+  app.append(surfaceHeader("board", en, button(
+    en ? "New offer" : "发起交换",
+    actionPrompt(en
+      ? "Help me create a Parley offer. First ask me for the assets, amounts, recipient and expiry. Do not prepare, sign or broadcast until I have reviewed the parameters."
+      : "帮我创建 Parley 点对点报价。先向我确认资产、数量、收件人和有效期；我核对参数前不要生成、签名或广播交易。"),
+    "", "plus"
+  )));
   app.append(risk());
   let list = [];
   if (demo)
@@ -1238,98 +1239,84 @@ async function board() {
       });
     }
   }
-  if (!list.length) {
-    app.append(
-      empty(
-        "当前没有公开报价",
-        "你可以在自己的 Agent 中创建报价，或稍后回来查看。"
-      )
-    );
-    return;
-  }
   setSource(list.length);
-  const intro = el("div", "board-intro");
-  intro.innerHTML =
-    '<span><i data-lucide="arrow-left-right"></i><span>公开报价 · 链上托管</span></span><span>成交前核对资产与有效期</span>';
-  app.append(intro);
-  const toolbar = el("div", "toolbar"),
-    results = el("div"),
-    wrap = el("div", "table-wrap"),
-    t = el("table");
-  t.innerHTML =
-    "<thead><tr><th>发起人</th><th>对方拿出</th><th></th><th>对方希望换到</th><th>有效期</th><th></th></tr></thead>";
+  const toolbar = el("div", "market-toolbar"),
+    results = el("div", "market-results"),
+    filters = el("div", "market-filters"),
+    count = el("p", "market-caption");
+  let assetFilter = "ALL", sorting = "newest";
+  filters.setAttribute("role", "group");
+  filters.setAttribute("aria-label", en ? "Filter by asset" : "按资产筛选");
+  for (const asset of ["ALL", "BNB", "USDT", "USDC"]) {
+    const filter = el("button", "", asset === "ALL" ? (en ? "ALL" : "全部") : asset);
+    filter.type = "button"; filter.setAttribute("aria-pressed", String(asset === assetFilter));
+    filter.onclick = () => {
+      assetFilter = asset;
+      [...filters.children].forEach(item => item.setAttribute("aria-pressed", String(item === filter)));
+      draw();
+    };
+    filters.append(filter);
+  }
+  const sort = el("label", "market-sort");
+  sort.innerHTML = icon("sliders-horizontal");
+  const select = el("select");
+  select.setAttribute("aria-label", en ? "Sort offers" : "报价排序");
+  for (const [value, label] of [["newest", en ? "Newest first" : "最新发布"], ["expiry", en ? "Expiring first" : "即将到期"]]) {
+    const option = el("option", "", label); option.value = value; select.append(option);
+  }
+  select.onchange = () => { sorting = select.value; draw(); };
+  sort.append(select);
   toolbar.append(
     searchField("搜索名字、资产或报价编号", boardSearch, (value) => {
       boardSearch = value;
       draw();
     }),
-    el(
-      "span",
-      "toolbar-note",
-      `${list.length} ${en ? "open offers" : "份公开报价"}`
-    )
+    filters, sort
   );
-  app.append(toolbar, results);
-  const body = el("tbody");
+  app.append(toolbar, count, results);
   function draw() {
-    body.replaceChildren();
     results.replaceChildren();
     const q = boardSearch.trim().toLowerCase().replace(/^#/, "");
     const filtered = list.filter(
       (o) =>
-        !q ||
+        (!q ||
         [o.name, o.give.symbol, o.want.symbol].some((x) =>
           x.toLowerCase().includes(q)
         ) ||
-        String(o.id) === q
-    );
+        String(o.id) === q) &&
+        (assetFilter === "ALL" || [o.give.symbol, o.want.symbol].includes(assetFilter))
+    ).sort((a, b) => sorting === "expiry" ? a.expiry - b.expiry : b.id - a.id);
+    count.replaceChildren(el("strong", "", `${filtered.length} ${demo
+      ? en ? "example offers" : "份示例报价"
+      : en ? `open offer${filtered.length === 1 ? "" : "s"}` : "份公开报价"}`),
+      el("span", "", demo ? (en ? "Fictional data · Not available to trade" : "虚构数据 · 不可成交")
+        : en ? "Escrowed on-chain · Verify before accepting" : "链上托管 · 成交前核对资产与有效期"));
     if (!filtered.length) {
-      results.append(empty("没有匹配的报价", "换个名字、资产或报价编号试试。"));
+      results.append(list.length
+        ? empty("没有匹配的报价", "换个名字、资产或报价编号试试。")
+        : empty("当前没有公开报价", "你可以在自己的 Agent 中创建报价，或稍后回来查看。"));
       translateAndIcon(results);
       return;
     }
+    const grid = el("div", "offer-grid");
     for (const o of filtered) {
-      const r = el("tr"),
-        who = el("td", "", o.name);
-      who.append(el("small", "", `报价 #${o.id}`));
-      r.append(who);
-      const give = el("td", "amount", `${o.give.amount} ${o.give.symbol}`);
-      give.dataset.label = en ? "They offer" : "对方拿出";
-      if (o.give.contract) give.append(el("small", "", o.give.contract));
-      r.append(give);
-      const arrow = el("td", "offer-arrow");
-      arrow.innerHTML = icon("arrow-right");
-      r.append(arrow);
-      const want = el("td", "amount", `${o.want.amount} ${o.want.symbol}`);
-      want.dataset.label = en ? "They request" : "对方希望换到";
-      if (o.want.contract) want.append(el("small", "", o.want.contract));
-      r.append(want, el("td", "muted", time(o.expiry)));
-      const action = el("td");
-      action.append(
-        button(
+      grid.append(offerTicket(o, {
+        en, example: demo, action: button(
           "复制接单口令",
           actionPrompt(
             en ? `Accept Parley offer #${o.id}` : `接 Parley 报价 #${o.id}`
           ),
-          "secondary"
+          "secondary", "arrow-up-right"
         )
-      );
-      r.append(action);
-      body.append(r);
+      }));
     }
-    t.append(body);
-    wrap.append(t);
-    results.append(wrap);
+    results.append(grid);
     translateAndIcon(results);
   }
   draw();
 }
 async function statistics() {
-  head(
-    "真实的往来",
-    "不只看开通信箱，更看有没有下一次。",
-    "PARLEY / NETWORK ACTIVITY"
-  );
+  app.append(surfaceHeader("stats", en));
   let s = null;
   if (demo)
     s = {
@@ -1381,71 +1368,12 @@ async function statistics() {
   }
   setSource(s.members + s.mail.text + s.mail.deal + s.packets.created + s.requests.created + s.offers.created);
   app.append(statStatus(s));
-  const h = el("div", "stats-hero");
-  h.append(el("strong", "", `${(s.retention.secondAction * 100).toFixed(1)}%`));
-  const desc = el("div");
-  desc.append(
-    el("h2", "", "第二动作率"),
-    el(
-      "p",
-      "",
-      `${s.retention.secondActionMembers} / ${s.members} 位成员在开通后有另一笔操作。`
-    )
-  );
-  h.append(desc);
-  app.append(h);
-  app.append(
-    strip([
-      ["信箱成员", s.members],
-      ["领后回应率", `${(s.retention.repliedAfterClaim * 100).toFixed(1)}%`],
-      ["双向关系", s.pairs],
-      ["完成收款 / 交换", s.requests.paid + s.offers.settled],
-    ])
-  );
-  app.append(section("每日往来 · Asia/Shanghai"));
-  const chart = el("div", "chart"),
-    days = s.daily.slice(-14),
-    max = Math.max(1, ...days.map((d) => d.activeMembers));
-  chart.setAttribute("role", "img");
-  chart.setAttribute(
-    "aria-label",
-    en ? "Daily active and new members" : "每日活跃成员与新成员"
-  );
-  for (const d of days) {
-    const x = el("div", "chart-day");
-    for (const [k, c] of [
-      ["activeMembers", "bar"],
-      ["newMembers", "bar secondary"],
-    ]) {
-      const b = el("div", c);
-      b.style.height = `${(d[k] / max) * 100}%`;
-      b.title = `${d.date} ${
-        en
-          ? k === "activeMembers"
-            ? "Active members"
-            : "New members"
-          : k === "activeMembers"
-          ? "活跃成员"
-          : "新成员"
-      }: ${d[k]}`;
-      x.append(b);
-    }
-    x.append(el("small", "", d.date.slice(5)));
-    chart.append(x);
-  }
-  if (!days.length)
-    app.append(
-      empty("暂无每日往来记录", "当前快照内没有每日统计数据，未用示例替代。")
-    );
-  else app.append(chart);
-  app.append(
-    el(
-      "p",
-      "metric-caption",
-      "蓝色：活跃成员　浅蓝：新成员；同一成员同一笔交易只计一次动作。"
-    )
-  );
-  app.append(section("统计口径"));
+  app.append(networkSummary(s, { en, example: demo }), activityPanel(s, { en, example: demo }));
+  const methodology = el("details", "statistics-methodology");
+  const summary = el("summary");
+  summary.append(el("span", "", en ? "Methodology & excluded addresses" : "统计口径与排除名单"));
+  summary.insertAdjacentHTML("beforeend", icon("plus"));
+  methodology.append(summary);
   const notes = el("div", "docs-body statistics-notes");
   notes.innerHTML =
     "<p>第二动作率：开通信箱后至少有另一笔动作的成员数 / 成员数。领红包与开通发生在同一交易中，只算一次。</p><p>领后回应率：领取红包后，向发红包者发过邮件的人数 / 领取过红包的人数。双向关系：双方都发过邮件的非团队地址对。</p><p>完成次数不是信誉分，无法排除串谋。数据在确认区块后分段采集；统计可能延迟。</p>";
@@ -1470,7 +1398,8 @@ async function statistics() {
           : "尚未配置团队排除名单；正式发布前必须核对。"
       )
     );
-  app.append(notes);
+  methodology.append(notes);
+  app.append(methodology);
 }
 let guideCleanup;
 function docs() {
@@ -1488,7 +1417,7 @@ function docs() {
   heroVisual.append(connectionFlow());
   const heroNote = el("p", "guide-hero-note");
   heroNote.innerHTML = icon("shield-check");
-  heroNote.append(el("span", "", en ? "Read-only website. Your wallet stays with your Agent." : "网页只读，钱包始终留在你自己的 Agent。"));
+  heroNote.append(el("span", "", en ? "Public site: read-only. Local chat pairs separately. Your Agent keeps the wallet." : "公网只读，本机私信独立配对；钱包始终留在你的 Agent。"));
   heroVisual.append(heroNote);
   hero.append(edition, intro, heroVisual);
   const layout = el("div", "guide-layout");
@@ -1576,6 +1505,12 @@ function docs() {
     rules.append(row);
   }
   identity.append(rules);
+  const chatLink = el("div", "guide-after-install");
+  chatLink.append(el("p", "", en
+    ? "Local chat requires Node.js 22+, your existing mailbox state and a one-time pairing code. Decrypt explicitly; prepare unsigned messages; approve transactions separately in your own Agent."
+    : "本机私信需要 Node.js 22+、已有信箱状态目录和一次性配对码。主动解密，准备无签名消息，再由自己的 Agent 逐笔预览确认。"),
+  navigateLink(en ? "Open messages" : "打开私信", "/messages"));
+  identity.append(chatLink);
   permissions.append(el("p", "guide-lede", en ? "Permissions with a clear boundary." : "权限有边界，资产由你掌控。"));
   const contract = el("div", "guide-contract");
   contract.append(el("span", "guide-contract-label", en ? "BSC MAINNET / CONTRACT" : "BSC 主网 / 合约地址"));
@@ -1614,6 +1549,9 @@ function docs() {
     privacyColumns.append(column);
   }
   privacy.append(privacyColumns);
+  privacy.append(el("p", "", en
+    ? "Local chat does not persist plaintext in browser storage. The existing helper still saves mailbox keys, outgoing plaintext and plans in its local state directory. Disconnecting does not delete those files."
+    : "本机私信不把明文写入浏览器存储；已有 helper 仍在本机状态目录保存信箱密钥、发件明文和计划。断开连接不会删除这些文件。"));
   privacy.append(el("p", "", en
     ? "There is no forward secrecy. A compromised mailbox key affects the associated historical messages. Losing it prevents decrypting old messages, but does not affect asset claims or exits. Rotation retains old keys. Back up local state privately; do not upload it."
     : "没有前向保密性，信箱密钥泄露会影响对应历史邮件。丢失密钥无法解密历史消息，但不影响资产领取和退出权利。轮换会保留旧密钥，请私下备份本地状态，不要上传。"));
@@ -1681,6 +1619,33 @@ function mountGuideMotion() {
   };
 }
 let running = false;
+let chatController;
+function startPacketDisplay() {
+  const version = renderVersion;
+  import("./packet-scene.mjs").then(({ mountPacketDisplay }) => {
+    if (version !== renderVersion || packetDisplay) return;
+    packetDisplay = mountPacketDisplay(app, { isPaused: () => scenePaused });
+  }).catch(() => {});
+}
+async function refreshPacketRecords() {
+  if (running || !packetRefresh) return false;
+  running = true;
+  const refresh = document.querySelector("#refresh");
+  refresh.disabled = true; refresh.classList.add("spinning");
+  try {
+    await packetRefresh();
+    app.querySelector(":scope > .error-notice")?.remove();
+    document.querySelector("#freshness").textContent = en ? "Live records refreshed" : "真实红包已刷新";
+    return true;
+  } catch {
+    setSource(sourceState.count, "unavailable");
+    mountPresentation();
+    document.querySelector("#freshness").textContent = en ? "Read failed · Previous records retained" : "读取失败 · 已保留先前记录";
+    return false;
+  } finally {
+    running = false; refresh.disabled = false; refresh.classList.remove("spinning");
+  }
+}
 async function render() {
   if (running) return;
   running = true;
@@ -1699,18 +1664,23 @@ async function render() {
   let success = false;
   try {
     ++renderVersion;
+    chatController?.dispose();
+    chatController = null;
+    packetRefresh = null;
     guideCleanup?.();
     guideCleanup = null;
     setSource(0);
     packetDisplay?.dispose();
     packetDisplay = null;
+    marketScene?.dispose();
+    marketScene = null;
     sceneController?.dispose();
     heroCleanup?.();
     sceneController = null;
     homeRefresh = null;
     app.replaceChildren();
     app.setAttribute("aria-busy", "true");
-    if (config.contract && !demo && !["/", "/docs", "/stats"].includes(route)) {
+    if (config.contract && !demo && !["/", "/docs", "/stats", "/messages", "/packets"].includes(route)) {
       const loading = el("div", "loading");
       loading.innerHTML = '<span class="loader"></span>';
       loading.append(el("span", "", "正在读取公开数据..."));
@@ -1726,8 +1696,12 @@ async function render() {
     else if (route === "/board") await board();
     else if (route === "/stats") await statistics();
     else if (route === "/docs") docs();
+    else if (route === "/messages") {
+      chatController = mountChat(app, { en, toast, onIncoming: () => sound.effect("message"), isPaused: () => scenePaused });
+      document.querySelector("#open-install").onclick = () => chatController.connect();
+    }
     else app.append(empty("页面不存在", "请使用顶部导航返回。"));
-    mountPresentation();
+    if (route !== "/messages") mountPresentation();
     document.querySelector("#freshness").textContent = demo
       ? "本地演示数据"
       : config.contract
@@ -1762,20 +1736,23 @@ async function render() {
     retry.type = "button";
     retry.onclick = () => render();
     error.append(retry);
-    app.prepend(error);
+    if (route === "/packets" && app.querySelector(".packet-results"))
+      app.querySelector(".packet-results").replaceChildren(error);
+    else app.prepend(error);
     setSource(sourceState.count, "unavailable");
     mountPresentation();
     document.querySelector("#freshness").textContent = "数据读取失败";
     translateAndIcon(document.body);
   } finally {
     const version = renderVersion;
+    if (route === "/board")
+      import("./market-scene.mjs").then(({ mountMarketScene }) => {
+        if (version !== renderVersion) return;
+        const host = app.querySelector(".exchange-visual");
+        if (host) marketScene = mountMarketScene(host, { isPaused: () => scenePaused });
+      }).catch(() => {});
     if (route === "/" || route === "/packets" || route.startsWith("/p/") || route === "/docs")
-      import("./packet-scene.mjs")
-        .then(({ mountPacketDisplay }) => {
-          if (version !== renderVersion) return;
-          packetDisplay = mountPacketDisplay(app, { isPaused: () => scenePaused });
-        })
-        .catch(() => {});
+      startPacketDisplay();
     running = false;
     refresh.disabled = false;
     refresh.classList.remove("spinning");
@@ -1793,6 +1770,11 @@ async function render() {
   return success;
 }
 document.querySelector("#refresh").onclick = async () => {
+  if (route === "/messages") return chatController?.refresh();
+  if (route === "/packets" && packetRefresh) {
+    if (await refreshPacketRecords()) toast("公开数据已刷新");
+    return;
+  }
   if (await render()) toast("公开数据已刷新");
 };
 await render();
@@ -1800,7 +1782,7 @@ setInterval(() => {
   if (
     !document.hidden &&
     !installDialog.open &&
-    !["/docs"].includes(route) &&
+    !["/docs", "/messages"].includes(route) &&
     !app.contains(document.activeElement)
   ) {
     if (route === "/") {
@@ -1810,6 +1792,7 @@ setInterval(() => {
           running = false;
         });
       }
-    } else render();
+    } else if (route === "/packets") refreshPacketRecords();
+    else render();
   }
 }, 15000);

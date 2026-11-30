@@ -1,3 +1,78 @@
+/* Full-width gift masthead; cards below retain their approved gift edition. */
+.packets-page #app { max-width: none; padding: 0 0 55px; }
+.packets-page #app > .source-region,
+.packets-page #app > .toolbar { width: 92%; max-width: 1320px; margin-left: auto; margin-right: auto; }
+.packets-page #app > .toolbar { margin-top: 26px; margin-bottom: 24px; }
+.packet-masthead { background: #192b25; }
+.packets-page .packet-masthead:after { background: #f18a70; }
+.packet-masthead-inner { position: relative; width: 92%; max-width: 1320px; min-height: 338px; margin: auto; display: flex; align-items: center; }
+.packet-masthead-copy { width: 46%; padding: 32px 0; z-index: 7; pointer-events: none; }
+.packet-masthead-copy a { pointer-events: auto; }
+.packet-masthead .surface-eyebrow { color: #99b49f; }
+.packet-masthead .surface-title h1 { font-size: 42px; line-height: 1.25; margin: 0 0 15px; font-weight: 550; }
+.packet-masthead-category { font: 10px/1.5 ui-monospace, monospace; color: #e7a590; margin: 0 0 9px; }
+.packet-masthead .surface-subtitle { color: #b3c8b8; }
+.packet-masthead .surface-head-bottom { margin-top: 27px; gap: 18px; }
+.packet-masthead .surface-mode { color: #9db7a1; font-size: 10px; }
+.packet-guide-link { display: inline-flex; align-items: center; gap: 7px; color: #dceab9; font-size: 11px; text-decoration: none; padding: 5px 0; border-bottom: 1px solid #76907b; transition: color .2s; }
+.packet-guide-link:hover { color: #fff; }
+.packet-guide-link .icon { width: 13px; height: 13px; }
+.packet-hero-scene { position: absolute; inset: 0 -4.35% 0 42%; overflow: hidden; background-image: linear-gradient(#88ae9410 1px, transparent 1px), linear-gradient(90deg, #88ae9410 1px, transparent 1px); background-size: 46px 46px; }
+.packet-hero-tracks { position: absolute; inset: 40px -40px; transform: rotate(-17deg); }
+.packet-hero-track { position: absolute; left: 0; width: 100%; top: 20%; height: 1px; background: #96bb9824; }
+.packet-hero-track:nth-child(2) { top: 52%; }
+.packet-hero-track:nth-child(3) { top: 84%; }
+.packet-hero-track:after { content: ""; position: absolute; width: 90px; height: 2px; background: #dafa77; animation: packet-delivery 6s linear infinite; }
+.packet-hero-track:nth-child(2):after { background: #f39980; animation-delay: -2s; }
+.packet-hero-track:nth-child(3):after { background: #79c9ba; animation-delay: -4s; }
+.packet-hero-postmark { position: absolute; right: 9%; bottom: 18px; color: #85a491; font: 8px/1.5 ui-monospace, monospace; }
+.packet-hero-fallback { position: absolute; inset: 0; }
+.packet-hero-scene[data-packet-scene="ready"] .packet-hero-fallback { visibility: hidden; }
+.packet-hero-paper { position: absolute; width: 110px; height: 150px; left: 40%; top: 30%; display: grid; place-items: center; color: #f0d38f; background: #b91d2d; border: 1px solid #d75454; border-radius: 5px; box-shadow: 5px 6px 0 #741e29; font: 20px Georgia, serif; transform: rotate(-9deg); animation: packet-paper-drift 6s ease-in-out infinite; }
+.packet-hero-paper > span { position: absolute; top: 21px; width: 25px; height: 25px; border-radius: 50%; background: #e3c77f; color: #8e2830; font: 20px/25px Georgia, serif; text-align: center; }
+.packet-hero-paper.paper-0 { left: 13%; top: 32%; transform: rotate(-21deg) scale(.75); animation-delay: -2s; }
+.packet-hero-paper.paper-2 { left: 68%; top: 23%; transform: rotate(17deg) scale(.78); animation-delay: -4s; }
+@keyframes packet-delivery { from { transform: translateX(-100px); } to { transform: translateX(850px); } }
+@keyframes packet-paper-drift { 50% { translate: 0 -14px; } }
+@media (max-width: 900px) {
+  .packet-masthead .surface-title h1 { font-size: 32px; }
+  .packet-masthead-copy { width: 48%; }
+  .packet-masthead .surface-head-bottom { gap: 10px; }
+  .packet-masthead .surface-mode { font-size: 9px; }
+}
+@media (max-width: 600px) {
+  .packet-masthead-inner { width: 90%; min-height: 395px; align-items: flex-start; }
+  .packet-masthead-copy { width: 100%; padding: 25px 0 0; }
+  .packet-masthead .surface-title h1 { font-size: 30px; margin-bottom: 9px; }
+  .packet-masthead .surface-eyebrow { margin-bottom: 12px; font-size: 9px; }
+  .packet-masthead-category { display: none; }
+  .packet-masthead .surface-subtitle { font-size: 12px; }
+  .packet-masthead .surface-head-bottom { margin-top: 14px; justify-content: space-between; }
+  .packet-hero-scene { inset: 185px -5.56% 0; background-size: 35px 35px; }
+  .packet-hero-postmark { right: 6%; bottom: 11px; font-size: 7px; }
+  .packet-hero-paper { width: 75px; height: 102px; top: 30%; font-size: 16px; }
+  .packet-hero-paper.paper-0 { top: 27%; }
+  .packet-hero-paper.paper-2 { top: 22%; }
+  .packets-page #app > .toolbar { width: 90%; margin-top: 19px; margin-bottom: 15px; gap: 12px; }
+  .packets-page #app > .source-region { width: 90%; }
+}
+
+/* Preserve the approved gift edition independently of the generic example theme. */
+.packets-page .showcase { margin: 18px 0 32px; padding: 12px 0 20px; border-color: #d5dcd0; }
+.packets-page .showcase-heading { align-items: center; margin-bottom: 16px; gap: 10px; }
+.packets-page .showcase-heading > div { display: none; }
+.packets-page .source-badge { color: #78866d; border: 0; padding: 0; }
+.packets-page .showcase .packet { background: #fafbf8; border-color: #d5dcd0; }
+.packets-page .showcase .packet-id { color: #8d9984; }
+.packets-page .showcase .packet-top .tag { color: #718167; }
+.packets-page .showcase .packet-invitation { font-size: 24px; }
+.packets-page .showcase .packet-top { padding: 19px 22px 0; }
+.packets-page .showcase .packet-bottom { padding: 15px 0 19px; }
+.packets-page .showcase .gift-face { grid-template-columns: minmax(110px, 46%) minmax(0, 1fr); }
+.packets-page .example-note { color: #7b8a73; }
+.packets-page .showcase-disclosure { color: #7b8871; }
+.packets-page .live-region > .source-heading { font-size: 10px; }
+.packets-page .showcase .packet-grid > .packet:last-child:nth-child(3) { display: block; }
 .packet-grid {
   gap: 22px;
 }
@@ -358,7 +433,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .packet-fallback {
+  .packet-fallback,
+  .packet-hero-track:after,
+  .packet-hero-paper {
     animation: none;
   }
 }
