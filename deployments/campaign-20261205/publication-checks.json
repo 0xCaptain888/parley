@@ -52,6 +52,9 @@
     "passed": 6,
     "failed": 0
   },
-  "publicPublication": "pending",
-  "independentSecurityReview": false
+  "publicPublication": "published-and-public-readback-verified",
+  "independentSecurityReview": false,
+  "publicVerification": "publication.json",
+  "publicBrowserVerification": "public-browser-tests.json",
+  "continuousHealthyAcceptancePassed": false
 }

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "status": "published-campaign-restored-timers",
+  "observedAtUnix": 1796476208,
+  "source": "Transcribed from authenticated Aliyun command-assistant output; command t-jpn7567h2pp8hz4. Public readbacks are separately recorded.",
+  "publicationCommand": "t-jpn75672g4rtmv4",
+  "receiptReadCommand": "t-jpn7567cn2xc740",
+  "lastSuccess": {
+    "status": "published-and-readback-verified",
+    "checkedAtUnix": 1796475935,
+    "publicationDigest": "62b076846e26f6f507560dad81d3bc7a6dde5f08b596ba72175e8c186ece865b",
+    "statisticsBlock": 137575799,
+    "statisticsUpdatedAtUnix": 1796475872
+  },
+  "pendingPublication": false,
+  "publicationLockExists": false,
+  "timers": {
+    "parley-stats-publication.timer": "active",
+    "parley-monitor.timer": "active"
+  },
+  "formalMonitor": {
+    "hostingStatus": "failed",
+    "hostingChecks": [],
+    "warningCodes": [
+      "BOARD_RECORDED_OPEN",
+      "FORMAL_HTTP_FAILED",
+      "FORMAL_PUBLIC_BUNDLE_OR_STATISTICS_INVALID",
+      "PRICES_FRESH",
+      "PUBLIC_PACKET_TODAY",
+      "QUEUE_RESPONSE_SLA"
+    ]
+  },
+  "oldPendingRecordArchivedNotDeleted": true,
+  "permissionsChanged": "Verified public-site directories only: 0700 to 0755; no private-file permissions changed.",
+  "walletAccess": false,
+  "transactions": 0,
+  "dnsChanged": false,
+  "continuousHealthyAcceptancePassed": false
+}

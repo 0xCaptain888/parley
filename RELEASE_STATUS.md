@@ -1,11 +1,11 @@
 # Release Status / 交付状态
 
-Updated: 2026-11-30. This page supersedes the historical progress statements in
+Updated: 2026-12-05. This page supersedes the historical progress statements in
 the November 22-27 preparation documents. It does not rewrite their evidence.
 
 ## 中文
 
-### 当前前端发布包 · 2026-11-30
+### 历史前端发布包 · 2026-11-30
 
 - 消息计划、任务续接、业务意向和回执已接入统一 Agent Workflow v1。
 - 任务详情支持导出及核对续接包；状态、角色、历史缺口、冲突、待核验计划、
@@ -52,7 +52,7 @@ the November 22-27 preparation documents. It does not rewrite their evidence.
 
 ## English
 
-### Current Frontend Release · November 30
+### Historical Frontend Release · November 30
 
 Agent Workflow v1 unifies unsigned message plans, task continuation, business
 intents and receipt summaries. Imported packages are checked against current
@@ -121,4 +121,6 @@ acceptance transactions. The public site remains read-only.
 
 ## 2026-12-05 · 独立活动同步 / Isolated campaign
 
-已创建独立活动合约及 66 份等额红包 #1；主站合约、信箱和统计不迁移。接口测试 103/103，发布测试 6/6，实际只读 RPC 浏览器检查 5/5。公网及云端自动发布基线正在同步，尚未宣称发布完成。详见 [活动证据](deployments/campaign-20261205/)。新部署未获得独立审计或浏览器源码验证。
+已创建独立活动合约及 66 份等额红包 #1；主站合约、信箱和统计不迁移。接口测试 103/103，发布测试 6/6，实际只读 RPC 浏览器检查 5/5。公网及云端自动发布基线已同步；40 个不可变资源、13 个路由、8 个私密路径 404、5 个公网桌面/手机浏览器场景已核验。统计与监控定时器已恢复，公网统计区块在两次回读间从 137575799 前进至 137576476，活动资源摘要保持一致。云端正式监控仍报告 HTTP 失败，保留告警，不宣称持续健康运营验收通过。本轮发布没有访问钱包、签名、广播或修改 DNS。详见 [活动证据](deployments/campaign-20261205/)。新部署未获得独立审计或浏览器源码验证。
+
+The December 5 isolated campaign publication supersedes the historical November/December 1 frontend deployment above. Cloud statistics/monitor timers are active and workstation public readback passes; the formal cloud HTTP monitor is still failing. See [current publication evidence](deployments/campaign-20261205/publication.json). This is not a new security audit, explorer verification or healthy-operations acceptance.

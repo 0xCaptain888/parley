@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "status": "published-and-public-readback-verified",
+  "project": "parley-staging",
+  "origin": "https://parley-staging.pages.dev",
+  "sourceCommit": "02be86f7ffcab89d6fd8a37fb518903c5f91c94d",
+  "deploymentId": "d2f68743-5665-443e-84eb-b1d08b46e03d",
+  "deploymentCreatedOn": "2026-12-01T00:04:11.287732Z",
+  "releaseIndexSha256": "1f1d46fe033c6ea809dc935e740b4b49c100ae0b9eb75dcf1519daa8da1da4a5",
+  "frontendSourceSha256": "1752fbb00952c45f7df376c3345bdbf89a5babed223e74b7d0d66ffc0ac5389e",
+  "publicFileCount": 38,
+  "verification": {
+    "unitTests": 98,
+    "publisherTests": 6,
+    "hostingChecks": 39,
+    "immutableFilesFetched": 35,
+    "routesFetched": 8,
+    "privatePathsReturned404": 5,
+    "statisticsAgeSecondsAtReadback": 68,
+    "statisticsBlockAtReadback": 136707048,
+    "browserChecks": [
+      "Desktop Chinese homepage shows X and GitHub in header and footer",
+      "All four external anchors retain exact URLs, target=_blank and rel=noopener noreferrer",
+      "390x844 English messages shows both header links without horizontal overflow",
+      "Mobile icon-only Agent connection button retains a translated accessible label",
+      "GitHub Chinese and English README previews show website and X links first"
+    ]
+  },
+  "statisticsAndMonitorTimersActive": true,
+  "pendingPublication": false,
+  "sourceNote": "Deployment ID and timer state transcribed from authenticated provider/installer observations; public file, route and browser checks independently performed from the local workstation.",
+  "scope": "Add X and GitHub links to the shared website header/footer and website/X links to bilingual README introductions. Matching statistics/hosting baseline updated. Private gateway installation, contracts, wallet access, signing, transactions, DNS and business policy are unchanged.",
+  "continuousHealthyAcceptancePassed": false
+}
