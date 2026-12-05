@@ -103,6 +103,14 @@ def main():
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_bytes(data)
         file.chmod(0o644)
+    # The public baseline must be traversable by the unprivileged publisher.
+    # Do not inherit the invoking shell's private umask for public directories.
+    public_site = staged / "site"
+    public_site.chmod(0o755)
+    for directory in public_site.rglob("*"):
+        assert not directory.is_symlink()
+        if directory.is_dir():
+            directory.chmod(0o755)
     manifest = json.loads((staged / "site/release-manifest.json").read_bytes())
     for name, metadata in manifest["files"].items():
         assert sha((staged / "site" / name).read_bytes()) == metadata["sha256"]
