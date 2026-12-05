@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-12-05T11:57:38.405Z",
+  "status": "passed",
+  "transactionHash": "0x00308840e0a96f5559e6f113edd932d6dbc43d4080352e7a9179457c984c5eb2",
+  "block": 137566870,
+  "blockHash": "0x741cf76046588c4733e4d861a93f69e04da7d73c871050426bba7bb75eb9b31a",
+  "gasUsed": "95676",
+  "actualFeeWei": "7788911307324",
+  "reconciliation": {
+    "ok": true,
+    "command": "result",
+    "summary": {
+      "status": "confirmed",
+      "planId": "f9d988fb-1d46-4ba8-a29f-64514c7ec358",
+      "block": 137566870,
+      "confirmedAt": 1796471846,
+      "txHash": "0x00308840e0a96f5559e6f113edd932d6dbc43d4080352e7a9179457c984c5eb2",
+      "confirmations": "已入块；最终性取决于链，尚不视为审计证明。"
+    },
+    "untrusted": {},
+    "warnings": [],
+    "calls": []
+  },
+  "mailboxOpened": true,
+  "packetCreated": false,
+  "publicSiteUpdated": false
+}

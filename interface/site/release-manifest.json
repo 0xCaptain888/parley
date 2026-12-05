@@ -2,14 +2,16 @@
   "schemaVersion": 1,
   "mode": "candidate",
   "sourceSnapshotSha256": "91c9ee119c4636c911e0fe08b3dead402fc2dcc3137a930fe650100906696c91",
-  "frontendSourceSha256": "1752fbb00952c45f7df376c3345bdbf89a5babed223e74b7d0d66ffc0ac5389e",
+  "frontendSourceSha256": "a8d84e7dbba7671325884871f69135139ceb76f3005072ac1bbb0e541b79ccfc",
   "frontendSourceFiles": {
     "src/abi.json": "fb88d8018ccbfd89027fd6beaecbabc27cb73e8f3ca1b7be87e8544840b4608f",
-    "src/app.mjs": "2a9ddb291f93cee308d23ca8b39f82d544e99cfd123c003f5fa2b9f33f9e0463",
+    "src/app.mjs": "4a71bee7bbe1977e04a3a6ee98677fc7ce31a5e16a5a640546c0425048f3fc82",
+    "src/campaign-binding.json": "2c13f050a67bd8be37933b95d6db82e6f5c46710922cce22acfd8a85235765ce",
     "src/chat-model.mjs": "ebdb9571b18a973fd4c5698c1d5e3c01bd04d97802f347c29aa67fc89a23c59d",
     "src/chat-workspace.mjs": "48b17c1f01bfe0a6e313c2dcf2f5d3cfb32aae6354764225de6329296a8c53b0",
     "src/chat.mjs": "2ead1d067e2f2636c47b3a846cba9bf735bddf31b42d91ba7a9b184bf670320d",
     "src/collaboration.mjs": "d7fd36580eca83dc21d69da20630797e897ec783fc2c30a5c9abe86bc3c2302a",
+    "src/deployment-scope.mjs": "2318a2eb53892f0dbaf9cb99aeace7ba2c33e3a10de47afc70e792dd6734cf05",
     "src/guide.mjs": "2d8e559e104cb706a1b97f3a057596aa3f0f693d68bf88e9efbcdf7941f31278",
     "src/i18n.mjs": "44275eff841bd8334e38e434827d221aa3364e146ffabe9c5b689019c6aa7396",
     "src/market-scene.mjs": "2ac2accf90d81d51f669a7204ced6f7f90eb91be656d4b85b4708ec16a5443d3",
@@ -59,13 +61,13 @@
   },
   "files": {
     "_headers": {
-      "bytes": 708,
-      "sha256": "645ae04532943bfeb7c087ff7c8c60c68418f5b47ff0d966ddc5641b432d7fd4",
+      "bytes": 921,
+      "sha256": "665773bd67e7dbcd8c92fc96caad0dd6bd25cb30ae8a3767dceb8f557d72ed99",
       "mutable": false
     },
     "_redirects": {
-      "bytes": 80,
-      "sha256": "cda06255a9e46335b41d4ee4668454a65f759c19686e625db3be04590e418b0b",
+      "bytes": 161,
+      "sha256": "a694efc6530149918245f9345f289fbb37b7a17b2bf38cc005de9eacdbb4e06a",
       "mutable": false
     },
     "404.html": {
@@ -74,8 +76,8 @@
       "mutable": false
     },
     "assets/app.js": {
-      "bytes": 361755,
-      "sha256": "9d7232417d53a10da31fd1d85f9119853b3212877767c6fa8ba9eb015c9d8bd7",
+      "bytes": 365701,
+      "sha256": "73352704a48d98fcddf4f41c8c5bd2bbabbf6132a9a5294b4a6cdb892c8230d2",
       "mutable": false
     },
     "assets/chunks/ccip-H6WBHFJY.js": {
@@ -161,6 +163,31 @@
     "audio-credits.txt": {
       "bytes": 933,
       "sha256": "8c30e2cede82627ba0d0fbe0c7b08bbb49d2ce440ac90cea92d8e33b8c002aaf",
+      "mutable": false
+    },
+    "campaign/config.json": {
+      "bytes": 791,
+      "sha256": "09def511667ac6e4d5926d95ef901e8f4ddd7fa14334e2c62e49bd7ab4f25be9",
+      "mutable": false
+    },
+    "campaign/skill/parley.mjs": {
+      "bytes": 833963,
+      "sha256": "3132fa6b797c5d4f0d88400f97f5779c78ad4a7e1618abf4b473f3f8cc428173",
+      "mutable": false
+    },
+    "campaign/skill/parley.zip": {
+      "bytes": 179366,
+      "sha256": "eae485fcb8c633a619709f1011845b8941cc2ef848880cf97255ae4a875e2510",
+      "mutable": false
+    },
+    "campaign/skill/SHA256SUMS": {
+      "bytes": 229,
+      "sha256": "02d1655d48a888ec4929c7b56046f8e69c6ce3fc5c2de47b61aaf062319e7906",
+      "mutable": false
+    },
+    "campaign/skill/SKILL.md": {
+      "bytes": 12640,
+      "sha256": "b31a07e932986c75af40a556c7e910a04b68e8b8b8660e7bc6e2577e1c26e992",
       "mutable": false
     },
     "chat.css": {

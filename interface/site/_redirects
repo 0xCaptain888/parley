@@ -4,3 +4,7 @@
 /stats / 200
 /docs / 200
 /messages / 200
+/campaign / 200
+/campaign/packets / 200
+/campaign/docs / 200
+/campaign/p/* / 200

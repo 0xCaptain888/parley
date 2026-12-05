@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "status": "verified",
+  "chainId": 56,
+  "contract": "0x46e70f71565e7be50f7365c92288844990a22d3a",
+  "registry": "0x60b9262456de011f7d15a54cdd8c48baaa8b022f",
+  "deploymentBlock": 137565320,
+  "helperSha256": "3132fa6b797c5d4f0d88400f97f5779c78ad4a7e1618abf4b473f3f8cc428173",
+  "deploymentVerified": true
+}

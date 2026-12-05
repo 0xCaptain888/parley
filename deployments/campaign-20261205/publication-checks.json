@@ -1,0 +1,57 @@
+{
+  "checkedAt": "2026-12-05T12:21:30.366Z",
+  "status": "passed",
+  "reports": [
+    {
+      "path": "/campaign/p/1",
+      "width": 1440,
+      "status": "passed",
+      "screenshot": "active-browser-0.png",
+      "realReadOnlyRpc": true
+    },
+    {
+      "path": "/campaign/p/1?lang=en",
+      "width": 390,
+      "status": "passed",
+      "screenshot": "active-browser-1.png",
+      "realReadOnlyRpc": true
+    },
+    {
+      "path": "/campaign/packets",
+      "width": 390,
+      "status": "passed",
+      "screenshot": "active-browser-2.png",
+      "realReadOnlyRpc": true
+    },
+    {
+      "path": "/campaign/docs?lang=en",
+      "width": 1440,
+      "status": "passed",
+      "screenshot": "active-browser-3.png",
+      "realReadOnlyRpc": true
+    },
+    {
+      "path": "/packets",
+      "width": 1440,
+      "status": "passed",
+      "screenshot": "active-browser-4.png",
+      "realReadOnlyRpc": true
+    }
+  ],
+  "rpcMethods": [
+    "eth_chainId",
+    "eth_call"
+  ],
+  "walletAccess": false,
+  "mainnetBroadcast": false,
+  "unitTests": {
+    "passed": 103,
+    "failed": 0
+  },
+  "publisherTests": {
+    "passed": 6,
+    "failed": 0
+  },
+  "publicPublication": "pending",
+  "independentSecurityReview": false
+}

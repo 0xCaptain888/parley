@@ -8,7 +8,7 @@
     "build": "node build.mjs",
     "dev": "node serve.mjs",
     "chat": "node bridge/server.mjs",
-    "test": "node --test verify.test.mjs bridge/*.test.mjs",
+    "test": "node --test verify.test.mjs campaign.test.mjs bridge/*.test.mjs",
     "test:workflow-browser": "node bridge/workflow-browser.mjs",
     "test:sound-browser": "node bridge/sound-browser.mjs",
     "test:packet-header": "node bridge/packet-header-browser.mjs",

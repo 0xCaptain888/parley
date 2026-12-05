@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-05T11:46:50.923Z",
+  "status": "passed",
+  "scope": "canonical-factory-transaction-create2-address-runtime-and-constructor-storage",
+  "chainId": 56,
+  "address": "0x46e70f71565e7be50f7365c92288844990a22d3a",
+  "transactionHash": "0x00516ccfdc617c49136cef60efd40078cc25b5c442aaefa8d7cd051b3677a747",
+  "block": 137565320,
+  "blockHash": "0x5d04d41e3f916bf244bf2df7dde18c3f279848d3d04e57c64c1ae0078a7ed68f",
+  "expectedRuntimeKeccak256": "0xd13b2a683b25d9d7c6de106473e42e8e399a663ff32ee01fb010cfda6405ca18",
+  "runtimeMatchesOriginal": true,
+  "checks": [
+    {
+      "name": "REGISTRY",
+      "args": [],
+      "actual": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
+      "status": "passed"
+    },
+    {
+      "name": "GUARDIAN",
+      "args": [],
+      "actual": "0xa2C191561397C584ddAd75388B5519e4931Ef026",
+      "status": "passed"
+    },
+    {
+      "name": "DEFAULT_POSTAGE",
+      "args": [],
+      "actual": "10000000000000",
+      "status": "passed"
+    },
+    {
+      "name": "MAX_POSTAGE",
+      "args": [],
+      "actual": "100000000000000",
+      "status": "passed"
+    },
+    {
+      "name": "MIN_SHARE",
+      "args": [],
+      "actual": "100000000000000",
+      "status": "passed"
+    },
+    {
+      "name": "cap",
+      "args": [
+        "0x0000000000000000000000000000000000000000"
+      ],
+      "actual": "100000000000000000",
+      "status": "passed"
+    },
+    {
+      "name": "cap",
+      "args": [
+        "0x55d398326f99059ff775485246999027b3197955"
+      ],
+      "actual": "10000000000000000000",
+      "status": "passed"
+    },
+    {
+      "name": "cap",
+      "args": [
+        "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d"
+      ],
+      "actual": "10000000000000000000",
+      "status": "passed"
+    },
+    {
+      "name": "paused",
+      "args": [],
+      "actual": "false",
+      "status": "passed"
+    },
+    {
+      "name": "memberCount",
+      "args": [],
+      "actual": "0",
+      "status": "passed"
+    },
+    {
+      "name": "packetCount",
+      "args": [],
+      "actual": "0",
+      "status": "passed"
+    }
+  ],
+  "confirmations": 13,
+  "gasUsed": "4912184",
+  "effectiveGasPriceWei": "120416929",
+  "actualGasFeeWei": "591510111962936",
+  "receiptVerified": true,
+  "newDeploymentVerified": true,
+  "internalTraceVerified": false,
+  "explorerSourceVerified": false,
+  "independentSecurityReview": false,
+  "mailboxOpened": false,
+  "packetCreated": false,
+  "mainnetBroadcast": true,
+  "publicSiteUpdated": false
+}

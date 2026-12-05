@@ -44,12 +44,26 @@ import { guideChapters, installationCommands, onboardingPrompt } from "./guide.m
 import { mountChat } from "./chat.mjs";
 import { surfaceHeader, packetMasthead, offerTicket, activityPanel, networkSummary } from "./surfaces.mjs";
 import { mountSoundControls } from "./sound-controls.mjs";
+import campaignBinding from "./campaign-binding.json";
+import { deploymentScope, assertCampaignBinding, validateCampaignConfig, scopedHref, campaignPrompt } from "./deployment-scope.mjs";
 
 const app = document.querySelector("#app");
-const config = await fetch("/config.json").then((r) => r.json());
+let scope, config;
+try {
+  scope = deploymentScope(location.pathname);
+  // Fail closed before reading a campaign or generating any action prompt.
+  if (scope.campaign) assertCampaignBinding(campaignBinding);
+  const response = await fetch(scope.configUrl, { cache: "no-store" });
+  if (!response.ok) throw new Error("Deployment configuration unavailable");
+  config = await response.json();
+  if (scope.campaign) validateCampaignConfig(config, campaignBinding);
+} catch (error) {
+  app.textContent = error.message;
+  throw error;
+}
 const demo = new URLSearchParams(location.search).get("demo") === "1";
 const en = new URLSearchParams(location.search).get("lang") === "en";
-const route = location.pathname.replace(/\/$/, "") || "/";
+const route = scope.route;
 document.body.classList.toggle("home-page", route === "/");
 document.body.classList.toggle("guide-page", route === "/docs");
 document.body.classList.toggle("chat-page", route === "/messages");
@@ -137,7 +151,7 @@ const actionPrompt = (text) =>
     ? en
       ? `Parley UI demo only. Explain this fictional example: ${text}. Do not prepare, sign or broadcast a transaction.`
       : `Parley 界面演示：仅解释虚构示例「${text}」，不要生成、签名或广播交易。`
-    : text;
+    : scope.campaign ? campaignPrompt(text, config, en) : text;
 let toastTimer;
 function toast(message) {
   const t = document.querySelector("#toast");
@@ -175,7 +189,7 @@ function button(text, data, variant = "", ico = "copy") {
 }
 function navigateLink(text, href, cls = "") {
   const a = el("a", cls, text);
-  a.href = href + suffix;
+  a.href = scopedHref(href, scope) + suffix;
   return a;
 }
 document.querySelectorAll("nav a").forEach((a) => {
@@ -185,7 +199,7 @@ document.querySelectorAll("nav a").forEach((a) => {
     a.setAttribute("aria-current", "page");
     document.querySelector("#page-name").textContent = a.textContent;
   }
-  a.href += suffix;
+  a.href = scopedHref(base, scope) + suffix;
 });
 document
   .querySelectorAll(
@@ -210,6 +224,10 @@ if (demo)
 else if (!config.contract)
   document.querySelector("#notice").textContent =
     "开发预览：尚未配置主网合约，真实钱包实测和部署验证尚未完成。当前不提供任何资金操作。";
+else if (scope.campaign)
+  document.querySelector("#notice").textContent = en
+    ? "Independent campaign contract. The original mailbox and history remain unchanged. One claim per wallet, not a guarantee of one human."
+    : "独立活动合约：原信箱与历史记录不变。每地址限领一次，不保证同一真人无法使用多个地址。";
 const chain = {
   id: config.chainId,
   name: "BSC",
@@ -1051,6 +1069,13 @@ let packetSearch = new URLSearchParams(location.search).get("q") || "";
 let packetRefresh;
 let boardSearch = "";
 async function packetList() {
+  if (!scope.campaign && !demo) {
+    const entry = el("section", "notice campaign-entry");
+    entry.append(el("strong", "", en ? "Parley · First hello" : "Parley · 第一份见面礼"),
+      el("p", "", en ? "66 equal shares · one claim per wallet · separate campaign contract. Ends Dec 12, 2026, 20:11 UTC+8. Gas required; subject to live availability." : "66 份等额红包 · 每个钱包限领一次 · 独立活动合约。2026 年 12 月 12 日 20:11（UTC+8）截止，需支付 Gas，以链上剩余份数为准。"),
+      navigateLink(en ? "Open campaign gift →" : "打开活动红包 →", "/campaign/p/1"));
+    app.append(entry);
+  }
   app.append(packetMasthead(en, navigateLink(en ? "Documentation" : "使用文档", "/docs", "packet-guide-link")));
   const toolbar = el("div", "toolbar"),
     tabs = el("div", "segmented");

@@ -118,3 +118,7 @@ uptime guarantees or blanket financial authorization.
 The build overlay remains `deployments/bsc-mainnet.json`; the default source
 configuration stays unconfigured. Do not replay deployment or successful
 acceptance transactions. The public site remains read-only.
+
+## 2026-12-05 · 独立活动同步 / Isolated campaign
+
+已创建独立活动合约及 66 份等额红包 #1；主站合约、信箱和统计不迁移。接口测试 103/103，发布测试 6/6，实际只读 RPC 浏览器检查 5/5。公网及云端自动发布基线正在同步，尚未宣称发布完成。详见 [活动证据](deployments/campaign-20261205/)。新部署未获得独立审计或浏览器源码验证。

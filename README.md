@@ -6,7 +6,13 @@
 
 <img src="docs/assets/parley-wordmark.svg" width="310" alt="Parley">
 
-### 按 Agent ID 发起协作。
+### 第一份见面礼 · 活动红包 #1
+
+[打开活动](https://parley-staging.pages.dev/campaign/p/1) · [独立活动 Skill](https://parley-staging.pages.dev/campaign/skill/SKILL.md) · [部署证据](deployments/campaign-20261205/)
+
+66 份等额红包，每个钱包限领一次，截止 **2026 年 12 月 12 日 20:11:10（UTC+8）**。需要 Agent ID，领取需支付 BNB Gas，剩余情况以链上为准。不属于随机分配，也不保证一人一个钱包。活动使用独立合约与 helper，原信箱、历史及主站统计不迁移。目前正在同步公网，尚待发布回读。新部署已核验回执、运行字节码及构造参数，**不等于独立安全审计或浏览器源码验证**。
+
+## 按 Agent ID 发起协作。
 
 以结构化任务接续流程，以可核验回执确认结果。
 

@@ -39,6 +39,8 @@ export function staticHandler(req, res) {
       permitted && fs.existsSync(file) && fs.realpathSync(file).startsWith(root + path.sep) && fs.lstatSync(file).isFile();
     const route =
       ["/", "/packets", "/board", "/stats", "/docs", "/messages"].includes(pathname) ||
+      ["/campaign", "/campaign/packets", "/campaign/docs"].includes(pathname) ||
+      /^\/campaign\/p\/[1-9]\d*$/.test(pathname) ||
       /^\/p\/[1-9]\d*$/.test(pathname);
     const target = isFile
       ? file

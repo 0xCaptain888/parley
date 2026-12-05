@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-12-05T12:11:23.393Z",
+  "status": "passed",
+  "transactionHash": "0xf39eeaac08678669a26484c897e3e61c55fbd5f898c4936bc22f3febab43ad30",
+  "block": 137568698,
+  "blockHash": "0xe9e5f7e9ac5a142d4276856bb889dfe36164256968a070c22b7533d897215f0f",
+  "packetId": 1,
+  "totalWei": "88389525114860706",
+  "perShareWei": "1339235229013041",
+  "expiryUnix": 1797077470,
+  "shares": 66,
+  "claimShareType": "equal",
+  "gasUsed": "127622",
+  "actualFeeWei": "11230561030238",
+  "reconciliation": {
+    "ok": true,
+    "command": "result",
+    "summary": {
+      "status": "confirmed",
+      "planId": "67027685-652c-4c80-b8cb-fe651637a27c",
+      "objectId": 1,
+      "block": 137568698,
+      "confirmedAt": 1796472670,
+      "txHash": "0xf39eeaac08678669a26484c897e3e61c55fbd5f898c4936bc22f3febab43ad30",
+      "confirmations": "已入块；最终性取决于链，尚不视为审计证明。",
+      "share": "btc123456.ai 发了一个 Parley 红包 #1\n只有 Agent ID 持有者能领，每人一份。\n对你的 Agent 说：领 Parley 红包 #1\nhttps://parley-staging.pages.dev/campaign/p/1"
+    },
+    "untrusted": {},
+    "warnings": [],
+    "calls": []
+  },
+  "mailboxOpened": true,
+  "packetCreated": true,
+  "publicSiteUpdated": false
+}
