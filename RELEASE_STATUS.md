@@ -124,3 +124,9 @@ acceptance transactions. The public site remains read-only.
 已创建独立活动合约及 66 份等额红包 #1；主站合约、信箱和统计不迁移。接口测试 103/103，发布测试 6/6，实际只读 RPC 浏览器检查 5/5。公网及云端自动发布基线已同步；40 个不可变资源、13 个路由、8 个私密路径 404、5 个公网桌面/手机浏览器场景已核验。统计与监控定时器已恢复，公网统计区块在两次回读间从 137575799 前进至 137576476，活动资源摘要保持一致。云端正式监控仍报告 HTTP 失败，保留告警，不宣称持续健康运营验收通过。本轮发布没有访问钱包、签名、广播或修改 DNS。详见 [活动证据](deployments/campaign-20261205/)。新部署未获得独立审计或浏览器源码验证。
 
 The December 5 isolated campaign publication supersedes the historical November/December 1 frontend deployment above. Cloud statistics/monitor timers are active and workstation public readback passes; the formal cloud HTTP monitor is still failing. See [current publication evidence](deployments/campaign-20261205/publication.json). This is not a new security audit, explorer verification or healthy-operations acceptance.
+
+## 2026-12-05 · 首页与红包列表实时活动 / Campaign visibility fix
+
+首页 `/` 与红包列表 `/packets` 已直接显示独立活动合约的真实红包，卡片保留动态展示与金额隐藏；详情和领取指令明确绑定活动合约与 helper，旧信箱及统计不迁移。110 项接口测试、12 项发布与恢复测试通过；6 个公网桌面/手机浏览器场景通过，含原合约 RPC 失败隔离。40 个不可变资源、13 个路由及 8 个私密路径 404 已核验。云端发布基线已同步，两个原有定时器恢复；统计区块从 137581196 前进至 137581869。既有正式 HTTP 监控失败仍保留，不冒充持续健康验收通过。
+
+The homepage and public gift list now show live campaign cards directly. Six public-browser cases pass, including simulated legacy-RPC failure isolation. The scheduled publisher baseline and timers are restored; original-contract history, metrics and both pinned helpers remain unchanged. Existing formal HTTP-monitor failure is retained. See [publication evidence](deployments/home-campaign-20261205/publication.json). No wallet access, transaction or DNS change.

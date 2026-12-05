@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "source": "Transcribed from authenticated Aliyun Command Assistant output. Not inferred from the local prepared package.",
+  "publicationCommand": "t-jpn756avvq3mdc0",
+  "publicationCommandOutcome": "Installed and uploaded successfully; later stopped on the pre-existing formal HTTP hosting monitor failure. No upload retry was performed.",
+  "timerRestoreCommand": "t-jpn756b2v7u39q8",
+  "status": "home-campaign-published-timers-restored",
+  "observedAt": 1796478633,
+  "frontendSourceSha256": "4e8a80c731693722f23792a7707599d3d99ec94672e6886eb765f4038ca2db25",
+  "releaseIndexSha256": "5fd51b687d62d62fdc49ccdaa583209041558ff966774396e7f886b94afbdbf6",
+  "lastSuccess": {
+    "schemaVersion": 1,
+    "checkedAt": 1796478513,
+    "chainId": 56,
+    "contract": "0x374499188212a01e3614bc58afe7f71f03a3d22e",
+    "sourceSnapshotSha256": "91c9ee119c4636c911e0fe08b3dead402fc2dcc3137a930fe650100906696c91",
+    "project": "parley-staging",
+    "origin": "https://parley-staging.pages.dev",
+    "publicationDigest": "f7289e1b670d77901d707e96eaeea73d589f6cf1ba88c4e4727670d51c6b19cd",
+    "statisticsBlock": 137581196,
+    "statisticsBlockHash": "0xb3e0b51e570b978bf78dcac47732087e8e80ca1fe50d2e2836961957013dafe4",
+    "statisticsUpdatedAt": 1796478303,
+    "changedFilesAllowed": [
+      "stats.json",
+      "release-manifest.json"
+    ],
+    "automaticSigning": false,
+    "walletAccess": false,
+    "productionRelease": false,
+    "status": "published-and-readback-verified",
+    "publicUpload": true
+  },
+  "pendingPublication": false,
+  "timers": {
+    "parley-stats-publication.timer": true,
+    "parley-monitor.timer": true
+  },
+  "hostingStatus": "failed",
+  "hostingChecks": [],
+  "warningCodes": [
+    "BOARD_RECORDED_OPEN",
+    "FORMAL_HTTP_FAILED",
+    "FORMAL_PUBLIC_BUNDLE_OR_STATISTICS_INVALID",
+    "PRICES_FRESH",
+    "PUBLIC_PACKET_TODAY",
+    "QUEUE_RESPONSE_SLA"
+  ],
+  "walletAccess": false,
+  "transactions": 0,
+  "dnsChanged": false,
+  "continuousHealthyAcceptancePassed": false
+}

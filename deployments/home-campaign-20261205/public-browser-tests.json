@@ -1,0 +1,62 @@
+{
+  "checkedAt": "2026-12-05T13:53:43.574Z",
+  "status": "passed",
+  "base": "https://parley-staging.pages.dev",
+  "reports": [
+    {
+      "path": "/",
+      "width": 1440,
+      "failLegacy": false,
+      "status": "passed",
+      "screenshot": "public-home-0.png",
+      "realReadOnlyRpc": true
+    },
+    {
+      "path": "/?lang=en",
+      "width": 390,
+      "failLegacy": false,
+      "status": "passed",
+      "screenshot": "public-home-1.png",
+      "realReadOnlyRpc": true
+    },
+    {
+      "path": "/packets",
+      "width": 390,
+      "failLegacy": false,
+      "status": "passed",
+      "screenshot": "public-home-2.png",
+      "realReadOnlyRpc": true
+    },
+    {
+      "path": "/packets?lang=en",
+      "width": 1440,
+      "failLegacy": false,
+      "status": "passed",
+      "screenshot": "public-home-3.png",
+      "realReadOnlyRpc": true
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "failLegacy": true,
+      "status": "passed",
+      "screenshot": "public-home-4.png",
+      "realReadOnlyRpc": true
+    },
+    {
+      "path": "/campaign/p/1",
+      "width": 390,
+      "failLegacy": false,
+      "status": "passed",
+      "screenshot": "public-home-5.png",
+      "realReadOnlyRpc": true
+    }
+  ],
+  "rpcMethods": [
+    "eth_chainId",
+    "eth_call"
+  ],
+  "walletAccess": false,
+  "transactions": 0,
+  "dnsChanged": false
+}
