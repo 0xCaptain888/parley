@@ -1,0 +1,62 @@
+{
+  "checkedAt": "2026-12-05T13:39:40.616Z",
+  "status": "passed",
+  "base": "http://127.0.0.1:61632",
+  "reports": [
+    {
+      "path": "/",
+      "width": 1440,
+      "failLegacy": false,
+      "status": "passed",
+      "screenshot": "local-home-0.png",
+      "realReadOnlyRpc": true
+    },
+    {
+      "path": "/?lang=en",
+      "width": 390,
+      "failLegacy": false,
+      "status": "passed",
+      "screenshot": "local-home-1.png",
+      "realReadOnlyRpc": true
+    },
+    {
+      "path": "/packets",
+      "width": 390,
+      "failLegacy": false,
+      "status": "passed",
+      "screenshot": "local-home-2.png",
+      "realReadOnlyRpc": true
+    },
+    {
+      "path": "/packets?lang=en",
+      "width": 1440,
+      "failLegacy": false,
+      "status": "passed",
+      "screenshot": "local-home-3.png",
+      "realReadOnlyRpc": true
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "failLegacy": true,
+      "status": "passed",
+      "screenshot": "local-home-4.png",
+      "realReadOnlyRpc": true
+    },
+    {
+      "path": "/campaign/p/1",
+      "width": 390,
+      "failLegacy": false,
+      "status": "passed",
+      "screenshot": "local-home-5.png",
+      "realReadOnlyRpc": true
+    }
+  ],
+  "rpcMethods": [
+    "eth_chainId",
+    "eth_call"
+  ],
+  "walletAccess": false,
+  "transactions": 0,
+  "dnsChanged": false
+}

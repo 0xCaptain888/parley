@@ -143,7 +143,7 @@ test("inline examples have no transaction actions and use explicit independent s
   assert.ok(showcase.includes("sourceOrder(sourceState)"));
   const card = source.slice(source.indexOf("function packetCard("), source.indexOf("let sourceState"));
   assert.match(card, /if \(example\) actions\.append/);
-  assert.match(card, /else actions\.append/);
+  assert.match(card, /else \{\s*const action = p\.campaignConfig[\s\S]*?actions\.append/);
   assert.ok(card.includes("Fictional example · Not claimable"));
   assert.ok(read("site/showcase.css").toString().includes("prefers-reduced-motion: reduce"));
 });

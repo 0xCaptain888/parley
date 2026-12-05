@@ -63,3 +63,70 @@ test('published campaign binds verified deployment and exact isolated helper, le
   assert.equal(actual.deploymentBlock, 137565320);
   assert.match(read('./site/campaign/skill/SKILL.md').toString(), /parley-campaign/);
 });
+
+import { readCampaignPackets, collectPacketFeeds, campaignCardAction } from './src/campaign-feed.mjs';
+const creator = '0x' + '1'.repeat(40);
+function readerFixture(overrides = {}) {
+  const calls = [];
+  const defaults = { packetCount: 1n, packets: [creator, 2000n, 66n, 3n, false, '0x' + '0'.repeat(40), 123n], handleOf: 'btc123456', packetMemo: '<untrusted memo>' };
+  return { calls, async readContract(request) { calls.push(request); return (overrides[request.functionName] ?? defaults[request.functionName]); } };
+}
+test('homepage/list campaign reader validates pinned config before any chain request', async () => {
+  const fixture = readerFixture();
+  await assert.rejects(readCampaignPackets({ binding, fetchConfig: async () => ({ ...config, contract: '0x' + 'f'.repeat(40) }), readContract: fixture.readContract, now: 1000 }), /mismatch/);
+  assert.equal(fixture.calls.length, 0);
+});
+test('real campaign card comes from campaign storage and registry, never fabricated quantities', async () => {
+  const fixture = readerFixture();
+  const records = await readCampaignPackets({ binding, fetchConfig: async () => config, readContract: fixture.readContract, now: 1000 });
+  assert.equal(records.length, 1);
+  const [packet] = records;
+  assert.equal(packet.shares, 66); assert.equal(packet.claimed, 3); assert.equal(packet.from, 'btc123456.ai');
+  assert.equal(packet.memo, '<untrusted memo>'); assert.equal(packet.campaignConfig.contract, binding.contract);
+  for (const call of fixture.calls) assert.equal(call.address, call.functionName === 'handleOf' ? binding.registry : binding.contract);
+  assert.ok(fixture.calls.every(call => ['packetCount', 'packets', 'packetMemo', 'handleOf'].includes(call.functionName)));
+  assert.ok(!('amount' in packet) && !('perShare' in packet));
+});
+test('expired, depleted, fully claimed and private campaign packets are not advertised as claimable', async () => {
+  for (const tuple of [[creator, 999n, 66n, 3n, false, '0x0', 123n], [creator, 2000n, 66n, 3n, false, '0x0', 0n], [creator, 2000n, 66n, 66n, false, '0x0', 123n], [creator, 2000n, 66n, 3n, true, '0x0', 123n]]) {
+    const fixture = readerFixture({ packets: tuple });
+    assert.deepEqual(await readCampaignPackets({ binding, fetchConfig: async () => config, readContract: fixture.readContract, now: 1000 }), []);
+    assert.equal(fixture.calls.length, 2);
+  }
+});
+test('empty campaigns produce no cards; malformed count fails rather than inventing a gift', async () => {
+  for (const n of [0n, -1n, 9007199254740992n]) {
+    const fixture = readerFixture({ packetCount: n });
+    const run = () => readCampaignPackets({ binding, fetchConfig: async () => config, readContract: fixture.readContract, now: 1000 });
+    if (n === 0n) assert.deepEqual(await run(), []);
+    else await assert.rejects(run(), /Invalid campaign/);
+    assert.equal(fixture.calls.length, 1);
+  }
+});
+test('one failing deployment never conceals another successful packet source', async () => {
+  const campaign = { id: 1, campaignConfig: config }, legacy = { id: 1 };
+  const feed = await collectPacketFeeds({ campaign: async () => [campaign], legacy: async () => [legacy] });
+  assert.deepEqual(feed.list, [campaign, legacy]); assert.deepEqual(feed.unavailable, []);
+  const failed = await collectPacketFeeds({ campaign: async () => [campaign], legacy: () => { throw new Error('RPC failure'); } });
+  assert.deepEqual(failed.list, [campaign]); assert.deepEqual(failed.unavailable, ['legacy']);
+  const inverse = await collectPacketFeeds({ campaign: async () => { throw new Error('mismatch'); }, legacy: async () => [legacy] });
+  assert.deepEqual(inverse.list, [legacy]); assert.deepEqual(inverse.unavailable, ['campaign']);
+});
+test('homepage/list campaign #1 links and copy prompts cannot collide with legacy #1', () => {
+  for (const en of [true, false]) {
+    const action = campaignCardAction({ id: 1, campaignConfig: config }, binding, en);
+    assert.equal(action.href, '/campaign/p/1');
+    for (const expected of [binding.contract, binding.helperSha256, '/campaign/skill/SKILL.md', '#1', en ? 'explicit confirmation' : '明确同意']) assert.ok(action.prompt.includes(expected));
+    assert.ok(!action.prompt.includes('0x374499188212a01e3614bc58afe7f71f03a3d22e'));
+    assert.throws(() => campaignCardAction({ id: 1, campaignConfig: { ...config, helperSha256: 'b'.repeat(64) } }, binding, en));
+    assert.throws(() => campaignCardAction({ id: 0, campaignConfig: config }, binding, en));
+  }
+});
+test('home and packet list load actual multi-deployment cards, not only a static campaign banner', () => {
+  const source = fs.readFileSync(new URL('./src/app.mjs', import.meta.url), 'utf8');
+  assert.ok(source.includes('Promise.allSettled([homeCounts(), visiblePackets()])'));
+  assert.ok(source.includes('({ list, unavailable } = await visiblePackets())'));
+  assert.ok(source.includes('c.dataset.deployment'));
+  assert.ok(source.includes('campaignCardAction(p, campaignBinding, en)'));
+  assert.ok(!source.includes('notice campaign-entry'));
+});

@@ -1,0 +1,29 @@
+{
+  "archiveSha256": "93c94e77e198b328a48eedf615b2dbcd3e5a3e65928c4a9c0747530a5a5673e7",
+  "archiveBytes": 4694111,
+  "installerSha256": "3e3b26f70928c6ffda3bd057fdde47a58b1f1b8956f3ee891fbad01f87bba6d8",
+  "releaseIndexSha256": "5fd51b687d62d62fdc49ccdaa583209041558ff966774396e7f886b94afbdbf6",
+  "frontendSourceSha256": "4e8a80c731693722f23792a7707599d3d99ec94672e6886eb765f4038ca2db25",
+  "publicFiles": 43,
+  "previousRuntime": {
+    "publisher.mjs": "38165043dbe18d78366967e82783fd9f5217dbc575097c6008b088ca9f9b6b9d",
+    "formal-monitor.mjs": "e8f42bd4946593c9057e2bf29029bd201deba7a9485e21ea69b384fa101bafd8"
+  },
+  "status": "prepared-not-published",
+  "interfaceTests": {
+    "passed": 110,
+    "failed": 0
+  },
+  "publisherAndRecoveryTests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "browserCases": {
+    "passed": 6,
+    "failed": 0
+  },
+  "publicPublication": "awaiting-action-time-confirmation",
+  "walletAccess": false,
+  "transactions": 0,
+  "dnsChanged": false
+}

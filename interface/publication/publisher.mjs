@@ -1,4 +1,4 @@
-// work/parley-production-activation/closeout/publisher.mjs
+// ../../parley-production-activation/closeout/publisher.mjs
 import assert4 from "node:assert/strict";
 import fs3 from "node:fs";
 import path3 from "node:path";
@@ -6,28 +6,29 @@ import { randomUUID } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath as fileURLToPath2 } from "node:url";
 
-// outputs/parley-production-activation-2026-11-27-r1/application/scripts/publication-plan.mjs
+// ../../../outputs/parley-production-activation-2026-11-27-r1/application/scripts/publication-plan.mjs
 import assert2 from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 
-// outputs/parley-production-activation-2026-11-27-r1/application/scripts/evidence.mjs
+// ../../../outputs/parley-production-activation-2026-11-27-r1/application/scripts/evidence.mjs
 import { createHash } from "node:crypto";
 var sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
-// work/parley-publication/ui-site-release.mjs
+// ../ui-site-release.mjs
 import assert from "node:assert/strict";
 
-// work/parley-publication/repository/interface/site/release-manifest.json
+// interface/site/release-manifest.json
 var release_manifest_default = {
   schemaVersion: 1,
   mode: "candidate",
   sourceSnapshotSha256: "91c9ee119c4636c911e0fe08b3dead402fc2dcc3137a930fe650100906696c91",
-  frontendSourceSha256: "a8d84e7dbba7671325884871f69135139ceb76f3005072ac1bbb0e541b79ccfc",
+  frontendSourceSha256: "4e8a80c731693722f23792a7707599d3d99ec94672e6886eb765f4038ca2db25",
   frontendSourceFiles: {
     "src/abi.json": "fb88d8018ccbfd89027fd6beaecbabc27cb73e8f3ca1b7be87e8544840b4608f",
-    "src/app.mjs": "4a71bee7bbe1977e04a3a6ee98677fc7ce31a5e16a5a640546c0425048f3fc82",
+    "src/app.mjs": "a51b3cd059511c5fc657e2e28e78ee8630fe8842bfaedadff9291de77a30f314",
     "src/campaign-binding.json": "2c13f050a67bd8be37933b95d6db82e6f5c46710922cce22acfd8a85235765ce",
+    "src/campaign-feed.mjs": "22f96045c2b700924e5f9748e8ab17ce3b66bde47dac3068c41a42ae77e8b986",
     "src/chat-model.mjs": "ebdb9571b18a973fd4c5698c1d5e3c01bd04d97802f347c29aa67fc89a23c59d",
     "src/chat-workspace.mjs": "48b17c1f01bfe0a6e313c2dcf2f5d3cfb32aae6354764225de6329296a8c53b0",
     "src/chat.mjs": "2ead1d067e2f2636c47b3a846cba9bf735bddf31b42d91ba7a9b184bf670320d",
@@ -97,8 +98,8 @@ var release_manifest_default = {
       mutable: false
     },
     "assets/app.js": {
-      bytes: 365701,
-      sha256: "73352704a48d98fcddf4f41c8c5bd2bbabbf6132a9a5294b4a6cdb892c8230d2",
+      bytes: 368466,
+      sha256: "d127285d9b3fa11e927c0f8dda95ca3c376c89e6246d6f18be2891222ab42e18",
       mutable: false
     },
     "assets/chunks/ccip-H6WBHFJY.js": {
@@ -309,7 +310,7 @@ var release_manifest_default = {
   }
 };
 
-// work/parley-publication/ui-site-release.mjs
+// ../ui-site-release.mjs
 var publicFiles = Object.freeze(Object.keys(release_manifest_default.files).sort());
 function httpsOrigin(input) {
   const url = new URL(input);
@@ -339,7 +340,7 @@ function validateSiteManifest(manifest) {
   }
 }
 
-// outputs/parley-production-activation-2026-11-27-r1/application/scripts/publication-plan.mjs
+// ../../../outputs/parley-production-activation-2026-11-27-r1/application/scripts/publication-plan.mjs
 function inspectPublication({
   root,
   manifest,
@@ -443,7 +444,7 @@ function writePublication(directory, prepared) {
   }
 }
 
-// work/parley-production-activation/closeout/archive.mjs
+// ../../parley-production-activation/closeout/archive.mjs
 import assert3 from "node:assert/strict";
 import fs2 from "node:fs";
 import path2 from "node:path";
@@ -605,7 +606,7 @@ if (process.argv[1] && path2.basename(process.argv[1]) === "archive.mjs" && path
   console.log(JSON.stringify(mode === "create" ? createArchive(source, directory) : verifyArchive(source), null, 2));
 }
 
-// work/parley-production-activation/closeout/publisher.mjs
+// ../../parley-production-activation/closeout/publisher.mjs
 var target = Object.freeze({
   accountId: "1d467133217d2828cc677d7e8b5d1306",
   project: "parley-staging",

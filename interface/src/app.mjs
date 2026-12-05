@@ -47,6 +47,8 @@ import { mountSoundControls } from "./sound-controls.mjs";
 import campaignBinding from "./campaign-binding.json";
 import { deploymentScope, assertCampaignBinding, validateCampaignConfig, scopedHref, campaignPrompt } from "./deployment-scope.mjs";
 
+import { readCampaignPackets, collectPacketFeeds, campaignCardAction } from "./campaign-feed.mjs";
+
 const app = document.querySelector("#app");
 let scope, config;
 try {
@@ -348,12 +350,13 @@ function risk() {
 function packetCard(p, { example = demo } = {}) {
   const c = el("article", "packet");
   c.dataset.source = example ? "example" : "live";
+  if (!example) c.dataset.deployment = p.campaignConfig ? "campaign" : scope.campaign ? "campaign" : "legacy";
   const top = el("div", "packet-top");
   top.append(el("div", "avatar", p.from.slice(0, 1).toUpperCase()));
   const identity = el("div");
   identity.append(
     el("div", "packet-name", p.from),
-    el("div", "packet-id", example ? `EXAMPLE ${String(p.id).padStart(2, "0")}` : `PARLEY #${p.id}`)
+    el("div", "packet-id", example ? `EXAMPLE ${String(p.id).padStart(2, "0")}` : p.campaignConfig ? `${en ? "CAMPAIGN" : "活动红包"} #${p.id}` : `PARLEY #${p.id}`)
   );
   top.append(identity);
   top.append(el("span", "tag", example ? (en ? "Fictional gift" : "虚构红包") : p.direct ? "定向红包" : "公开红包"));
@@ -433,14 +436,13 @@ function packetCard(p, { example = demo } = {}) {
   const actions = el("div", "packet-actions");
   if (example) actions.append(el("span", "example-note",
     en ? "Fictional example · Not claimable" : "虚构示例 · 不可领取"));
-  else actions.append(
-    button(
-      "复制领取口令",
-      actionPrompt(en ? `Claim Parley #${p.id}` : `领 Parley 红包 #${p.id}`),
-      "red"
-    ),
-    navigateLink("详情", `/p/${p.id}`, "button secondary")
-  );
+  else {
+    const action = p.campaignConfig ? campaignCardAction(p, campaignBinding, en) : null;
+    actions.append(
+      button("复制领取口令", action?.prompt || actionPrompt(en ? `Claim Parley #${p.id}` : `领 Parley 红包 #${p.id}`), "red"),
+      navigateLink("详情", action?.href || `/p/${p.id}`, "button secondary")
+    );
+  }
   bottom.append(meta, progress, actions);
   c.append(bottom);
   return c;
@@ -592,6 +594,30 @@ async function packets() {
     });
   }
   return list;
+}
+async function visiblePackets() {
+  if (demo || scope.campaign) return { list: await packets(), unavailable: [] };
+  if ((await client.getChainId()) !== config.chainId) throw new Error("RPC chain mismatch");
+  return collectPacketFeeds({
+    campaign: () => readCampaignPackets({
+      binding: campaignBinding, abi, registryAbi,
+      fetchConfig: async () => {
+        const response = await fetch("/campaign/config.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("Campaign configuration unavailable");
+        return response.json();
+      },
+      readContract: (request) => client.readContract(request),
+    }),
+    legacy: () => packets(),
+  });
+}
+function feedWarning(unavailable) {
+  if (!unavailable.length) return null;
+  const labels = { campaign: en ? "Campaign gifts" : "活动红包", legacy: en ? "Original gifts" : "原合约红包", metrics: en ? "Original network metrics" : "原合约统计" };
+  const warning = el("p", "notice packet-feed-warning", unavailable.map(key => labels[key]).join(en ? ", " : "、") +
+    (en ? ": temporarily unavailable. Other verified records are shown; retry to refresh." : "暂时读取失败；已显示其他成功读取的真实记录，请刷新重试。"));
+  warning.setAttribute("role", "status");
+  return warning;
 }
 function section(title, linkText, href) {
   const s = el("div", "section-title");
@@ -951,7 +977,7 @@ async function home() {
       "—",
     ])
   );
-  networkBand.append(metrics);
+  networkBand.append(metrics, el("p", "toolbar-note", en ? "Original contract metrics · Campaign gifts are read separately below." : "以上为原合约统计 · 本次活动红包在下方独立实时展示。"));
   app.append(networkBand);
   const quick = el("div", "quick-links");
   for (const [index, [title, caption, href, ico]] of [
@@ -1006,29 +1032,28 @@ async function home() {
     if (!metrics.isConnected) return;
     let count = 0;
     try {
-      if (
-        !demo &&
-        config.contract &&
-        (await client.getChainId()) !== config.chainId
-      )
-        throw new Error("RPC chain mismatch");
-      const counts = await homeCounts();
-      count = counts.reduce((sum, value) => sum + (Number(value) || 0), 0);
-      metrics
-        .querySelectorAll(".metric-value")
-        .forEach((e, i) => (e.textContent = counts[i]));
-      const list = await packets(),
-        grid = el("div", "packet-grid");
-      setSource(count + list.length);
+      const [countsResult, feedResult] = await Promise.allSettled([homeCounts(), visiblePackets()]);
+      const unavailable = [];
+      if (countsResult.status === "fulfilled") {
+        const counts = countsResult.value;
+        count = counts.reduce((sum, value) => sum + (Number(value) || 0), 0);
+        metrics.querySelectorAll(".metric-value").forEach((e, i) => (e.textContent = counts[i]));
+      } else {
+        unavailable.push("metrics");
+        metrics.querySelectorAll(".metric-value").forEach(e => e.textContent = "—");
+      }
+      const { list, unavailable: failedFeeds } = feedResult.status === "fulfilled"
+        ? feedResult.value : { list: [], unavailable: ["campaign", "legacy"] };
+      unavailable.push(...failedFeeds);
+      const grid = el("div", "packet-grid");
+      setSource(count + list.length, unavailable.length ? "unavailable" : list.length || count ? "available" : "empty");
       list.slice(0, 2).forEach((p) => grid.append(packetCard(p)));
-      results.replaceChildren(
-        list.length
-          ? grid
-          : empty(
-              "暂时没有可领红包",
-              "公开红包创建后会出现在这里。请不要向陌生地址转账。"
-            )
-      );
+      results.replaceChildren(list.length ? grid : empty(
+        failedFeeds.length ? "数据读取失败" : "暂时没有可领红包",
+        failedFeeds.length ? "公开数据暂时无法读取，请稍后刷新重试。" : "公开红包创建后会出现在这里。请不要向陌生地址转账。"
+      ));
+      const warning = feedWarning(unavailable);
+      if (warning) results.prepend(warning);
     } catch {
       setSource(count, "unavailable");
       results.replaceChildren(
@@ -1044,6 +1069,7 @@ async function homeCounts() {
   let counts = ["—", "—", "—", "—"];
   if (demo) counts = ["36", "84", "18", "12"];
   else if (config.contract) {
+    if ((await client.getChainId()) !== config.chainId) throw new Error("RPC chain mismatch");
     const [m, mail, p] = await batch([
       ["memberCount"],
       ["mailCount"],
@@ -1069,13 +1095,6 @@ let packetSearch = new URLSearchParams(location.search).get("q") || "";
 let packetRefresh;
 let boardSearch = "";
 async function packetList() {
-  if (!scope.campaign && !demo) {
-    const entry = el("section", "notice campaign-entry");
-    entry.append(el("strong", "", en ? "Parley · First hello" : "Parley · 第一份见面礼"),
-      el("p", "", en ? "66 equal shares · one claim per wallet · separate campaign contract. Ends Dec 12, 2026, 20:11 UTC+8. Gas required; subject to live availability." : "66 份等额红包 · 每个钱包限领一次 · 独立活动合约。2026 年 12 月 12 日 20:11（UTC+8）截止，需支付 Gas，以链上剩余份数为准。"),
-      navigateLink(en ? "Open campaign gift →" : "打开活动红包 →", "/campaign/p/1"));
-    app.append(entry);
-  }
   app.append(packetMasthead(en, navigateLink(en ? "Documentation" : "使用文档", "/docs", "packet-guide-link")));
   const toolbar = el("div", "toolbar"),
     tabs = el("div", "segmented");
@@ -1108,7 +1127,7 @@ async function packetList() {
     el("span", "toolbar-note", "每个 Agent ID 一份见面礼")
   );
   app.append(toolbar);
-  let list = [];
+  let list = [], unavailable = [];
   const results = el("div", "packet-results");
   app.append(results);
   if (!demo) {
@@ -1126,14 +1145,16 @@ async function packetList() {
     filtered.sort(
       packetFilter === "soon"
         ? (a, b) => a.expiry - b.expiry
-        : (a, b) => b.id - a.id
+        : (a, b) => Number(Boolean(b.campaignConfig)) - Number(Boolean(a.campaignConfig)) || b.id - a.id
     );
     if (packetFilter === "new") filtered = filtered.slice(0, 3);
     results.replaceChildren();
+    const warning = feedWarning(unavailable);
+    if (warning) results.append(warning);
     if (!filtered.length)
       results.append(
         empty(
-          q ? "没有匹配的红包" : "暂时没有可领红包",
+          q ? "没有匹配的红包" : unavailable.length ? "数据读取失败" : "暂时没有可领红包",
           q
             ? "换个名字或红包编号试试。"
             : "页面每 15 秒刷新；领取需在你自己的 Agent 中逐笔确认。"
@@ -1149,8 +1170,8 @@ async function packetList() {
   packetRefresh = async () => {
     if (config.contract && !demo && (await client.getChainId()) !== config.chainId)
       throw new Error("RPC 链 ID 不匹配，停止读取。");
-    list = await packets();
-    setSource(list.length);
+    ({ list, unavailable } = await visiblePackets());
+    setSource(list.length, unavailable.length ? "unavailable" : list.length ? "available" : "empty");
     draw();
     mountPresentation();
   };

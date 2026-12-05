@@ -4,12 +4,12 @@
   "origin": "https://parley-staging.pages.dev",
   "contract": "0x374499188212a01e3614bc58afe7f71f03a3d22e",
   "files": {
-    "formal-monitor.mjs": "e8f42bd4946593c9057e2bf29029bd201deba7a9485e21ea69b384fa101bafd8",
-    "publisher.mjs": "38165043dbe18d78366967e82783fd9f5217dbc575097c6008b088ca9f9b6b9d",
+    "formal-monitor.mjs": "be6f2e102949ae559eb95f01b36860e45ceb7feb991940706fb02fbe28f84606",
+    "publisher.mjs": "d3ccea74a40c9409f718cbfc3b9ba51216b1f95aa6579d46c5da139174034a7a",
     "site/404.html": "423b4def4463ba1d7ff21879b737a08b0bf3e26f273fad62fda639655a848aae",
     "site/_headers": "665773bd67e7dbcd8c92fc96caad0dd6bd25cb30ae8a3767dceb8f557d72ed99",
     "site/_redirects": "a694efc6530149918245f9345f289fbb37b7a17b2bf38cc005de9eacdbb4e06a",
-    "site/assets/app.js": "73352704a48d98fcddf4f41c8c5bd2bbabbf6132a9a5294b4a6cdb892c8230d2",
+    "site/assets/app.js": "d127285d9b3fa11e927c0f8dda95ca3c376c89e6246d6f18be2891222ab42e18",
     "site/assets/chunks/ccip-H6WBHFJY.js": "a7966dbc880fdb650905db5da0d28b92ff7ad264bcd5e38e09ed4e7ff52abf2e",
     "site/assets/chunks/chunk-2MCSWIFL.js": "4294be8e65f835dff8a7f0b8caada27d84bbee3856d3e873a8bf4663e12373dc",
     "site/assets/chunks/chunk-2N5HRDQ3.js": "635379f3a898fa7e3c2cbefc94d162e77f52001417d3bb7cc646ae0dd09e4b01",
@@ -40,7 +40,7 @@
     "site/index.html": "dffd42ffd227b519eb5393398fc1ff64e398abd06f442cbd3ba10bba59b92d26",
     "site/motion.css": "1dc9eec98f22d372edf13a404c7ac558f29168bd033d54cdfa20da3d63c76ee0",
     "site/packets.css": "62b4ab2edb7ac2a28ced4568dd3510ca50de11a7ae35ab61baf1b033779cc216",
-    "site/release-manifest.json": "df04da7775271f094e0c9fad96666031b535c74af216face6cf8c8f6ea8669e5",
+    "site/release-manifest.json": "7fea7725ee2d74996a714f032904edcb2eb5918624b596e366bb3201d0a40500",
     "site/showcase.css": "ea7b6d3d25e5795af08e2cb0f72ccc3884d565fe4c278dcb1fd32753773287a8",
     "site/skill/SHA256SUMS": "1bca5784025b92f833a34ca8bcdc9ba183e1ea22eae52dcd055ae3fd7d14e29f",
     "site/skill/SKILL.md": "61a42946cfbfccba25910b03163d1dbf0810d4307562a16a44049a362a61efd9",
@@ -52,8 +52,8 @@
     "site/surfaces.css": "c2fb679258b9ff9449fb34322bb5280443b0b7620d10972339a756935b8eb825"
   },
   "previousRuntime": {
-    "publisher.mjs": "371e1a029aeb9a5a590e85860aacb1701728d4be8209eaa57f82d1ae5551dadd",
-    "formal-monitor.mjs": "b143d8393d03429fb9167a8c9a62ad510cc4630bd5b107b3748888979a3526f3"
+    "publisher.mjs": "38165043dbe18d78366967e82783fd9f5217dbc575097c6008b088ca9f9b6b9d",
+    "formal-monitor.mjs": "e8f42bd4946593c9057e2bf29029bd201deba7a9485e21ea69b384fa101bafd8"
   },
-  "scope": "Publish verified isolated campaign route, configuration and helper. Preserve original contract/mailbox/history/helper and primary statistics. Update exact automatic publisher/hosting baseline. No wallet transactions, DNS or business policy changes."
+  "scope": "Display verified live campaign cards directly on homepage and public gift listing, with isolated contract-bound claim prompts. Preserve original contract/mailbox/history/helpers and primary statistics. Update exact automatic publisher/hosting baseline. No wallet transactions, DNS or business policy changes."
 }
