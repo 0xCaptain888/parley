@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {checkRecords,pinned} from './reconcile-campaign-publication.mjs';
+const p={publicationDigest:pinned.digest,chainId:56,contract:pinned.contract,project:'parley-staging',origin:pinned.origin,candidateDirectory:pinned.candidate,checkedAt:1796090329,statisticsBlock:136721900};
+const last={publicationDigest:pinned.previous};
+const d={id:pinned.deployment,created_on:'2026-12-01T01:58:56.64559Z',environment:'production',latest_stage:{name:'deploy',status:'success'}};
+const stats={contract:pinned.contract,updatedAt:1796475000,block:137000000};
+test('exact successful old deployment and fresh non-regressing collector accepted',()=>assert.equal(checkRecords(p,last,[d],1796475000,stats),d));
+test('wrong pending, prior, namespace or contract stops',()=>{for(const patch of [{publicationDigest:'0'.repeat(64)},{chainId:1},{contract:'0x'+'0'.repeat(40)},{candidateDirectory:'../secret'},{origin:'https://evil.example'}])assert.throws(()=>checkRecords({...p,...patch},last,[d],1796475000,stats));assert.throws(()=>checkRecords(p,{publicationDigest:'wrong'},[d],1796475000,stats));});
+test('ambiguous or unsuccessful provider history stops',()=>{for(const deployments of [[],[d,d],[{...d,id:'wrong'}],[{...d,environment:'preview'}],[{...d,latest_stage:{name:'deploy',status:'failure'}}]])assert.throws(()=>checkRecords(p,last,deployments,1796475000,stats));});
+test('stale, future, rollback and wrong-contract statistics stop',()=>{for(const patch of [{updatedAt:1796473799},{updatedAt:1796475031},{block:136721899},{contract:'0x'+'0'.repeat(40)}])assert.throws(()=>checkRecords(p,last,[d],1796475000,{...stats,...patch}));});
