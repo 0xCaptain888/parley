@@ -72,6 +72,10 @@ def main():
         raw = (directory / "release.json").read_bytes()
     else:
         assert re.fullmatch(r"[a-f0-9]{40}", commit)
+        # Use the same release-scoped exclusive stage in both installation modes.
+        # A historical stage must not prevent a new, independently pinned release.
+        STAGE = Path("/opt/parley-interface-stage-" + expected[:16])
+        PREVIOUS_SITE = ROOT / ("site-before-ui-" + expected[:16])
         base = "https://raw.githubusercontent.com/0xCaptain888/parley/" + commit + "/interface/"
         raw = download(base + "publication/release.json", 131072)
     assert not STAGE.exists(), "Exclusive staging directory required"
