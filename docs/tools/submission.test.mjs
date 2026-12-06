@@ -13,3 +13,22 @@ test('verification package has no wallet credentials or private submission field
  const dir=path.join(root,'deployments/submission-20261206');
  for(const f of fs.readdirSync(dir)) { const s=read('deployments/submission-20261206/'+f); assert.doesNotMatch(s,/-----BEGIN (?:PRIVATE|OPENSSH) KEY-----|\bsk-[A-Za-z0-9]{20,}|\b(?:mnemonic|seed phrase)\s*[:=]/i,f); }
 });
+test('compiler and public deployment evidence retain exact parameter/runtime binding',()=>{
+ const report=JSON.parse(read('deployments/submission-20261206/source-consistency.json'));
+ const bundle=JSON.parse(read('deployments/campaign-20261205/new-contract-source-verification-bundle.json'));
+ const standard=JSON.parse(read('deployments/submission-20261206/standard-input.json'));
+ assert.deepEqual(standard,bundle.standardInput);
+ assert.equal(read('deployments/submission-20261206/constructor-arguments.txt').trim(),bundle.constructorArguments.replace(/^0x/,''));
+ assert.equal(report.contract,bundle.address);assert.equal(report.compiler,bundle.compiler);
+ assert.equal(report.newTransactions,0);assert.equal(report.walletAccess,false);
+ assert.equal(report.explorerVerificationSubmitted,false);
+ assert.equal(report.patchedRuntimeKeccak256,JSON.parse(read('deployments/campaign-20261205/deployment-verification.json')).expectedRuntimeKeccak256);
+});
+test('submission and handoff local document links resolve',()=>{
+ for(const file of ['docs/submission.md','docs/submission-demo.md','deployments/submission-20261206/README.md']){
+  for(const m of read(file).matchAll(/!?\[[^\]]*\]\(([^\s)]+)(?:\s+[^)]*)?\)/g)){
+   if(/^(https?:|mailto:|#)/.test(m[1]))continue;
+   assert.ok(fs.existsSync(path.resolve(root,path.dirname(file),m[1].split('#')[0])),file+': '+m[1]);
+  }
+ }
+});
