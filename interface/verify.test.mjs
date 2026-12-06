@@ -64,7 +64,7 @@ test("shared brand, dark favicon and language links remain available", () => {
 });
 test("project social links are explicit, isolated and shared across pages", () => {
   const html = read("site/index.html").toString();
-  for (const href of ["https://x.com/Parley_agent", "https://github.com/0xCaptain888/parley"]) {
+  for (const href of ["https://x.com/0xCaptain888", "https://github.com/0xCaptain888/parley"]) {
     const links = [...html.matchAll(/<a\b[^>]*>/g)].map(match => match[0]).filter(tag => tag.includes(`href="${href}"`));
     assert.equal(links.length, 2, href);
     for (const tag of links) {
@@ -76,7 +76,7 @@ test("project social links are explicit, isolated and shared across pages", () =
   for (const file of ["README.md", "README.en.md"]) {
     const firstLine = read("../" + file).toString().split("\n")[0];
     assert.ok(firstLine.includes("https://parley-staging.pages.dev"));
-    assert.ok(firstLine.includes("https://x.com/Parley_agent"));
+    assert.ok(firstLine.includes("https://x.com/0xCaptain888"));
   }
 });
 test("motion retains pause, fallback and resource cleanup", () => {

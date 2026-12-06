@@ -29,7 +29,7 @@ var release_manifest_default = {
   schemaVersion: 1,
   mode: "candidate",
   sourceSnapshotSha256: "91c9ee119c4636c911e0fe08b3dead402fc2dcc3137a930fe650100906696c91",
-  frontendSourceSha256: "f63de56dfa49409e53ba0ba22c4745ed8feee02414a4b380b2e1d207d981b5ff",
+  frontendSourceSha256: "87881a151df54da976b7225a2ab547e94f11e680729a1353bedb25256bf16896",
   frontendSourceFiles: {
     "src/abi.json": "fb88d8018ccbfd89027fd6beaecbabc27cb73e8f3ca1b7be87e8544840b4608f",
     "src/app.mjs": "c8bbe4a5c97c21379e12c3827a817353b27f9258e9927e6f0bb90394fb3b22f7",
@@ -53,7 +53,7 @@ var release_manifest_default = {
     "src/statistics-evidence.mjs": "635fb6f5404bad4f1c8095d68f44a5be5605be141769e1b014af9462757313cc",
     "src/surfaces.mjs": "1c9b86c415af580a7ee4346de79221e4b37a624b8757c9ba3700639fbe1be589",
     "src/workflow.mjs": "6b6bb7f5d356580a45d50acf4b23848ea7803898810a68349f4344209a02febb",
-    "site/index.html": "dffd42ffd227b519eb5393398fc1ff64e398abd06f442cbd3ba10bba59b92d26",
+    "site/index.html": "7b64192a70f9f904f120c040a76e18b1781fdf231f4ef99d964a490da4ee3bca",
     "site/design.css": "5f703735ad05c0a70ac6f3cc26dd3bcbe988a4bea52e3fa4bc31f9addb263498",
     "site/motion.css": "1dc9eec98f22d372edf13a404c7ac558f29168bd033d54cdfa20da3d63c76ee0",
     "site/packets.css": "19ff2dfba67399b4b35635e7b7b093ae525dfe0271ec65bcb66790dbf33e8c19",
@@ -252,7 +252,7 @@ var release_manifest_default = {
     },
     "index.html": {
       bytes: 4720,
-      sha256: "dffd42ffd227b519eb5393398fc1ff64e398abd06f442cbd3ba10bba59b92d26",
+      sha256: "7b64192a70f9f904f120c040a76e18b1781fdf231f4ef99d964a490da4ee3bca",
       mutable: false
     },
     "motion.css": {

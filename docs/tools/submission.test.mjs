@@ -26,11 +26,28 @@ test('compiler and public deployment evidence retain exact parameter/runtime bin
  assert.equal(report.patchedRuntimeKeccak256,JSON.parse(read('deployments/campaign-20261205/deployment-verification.json')).expectedRuntimeKeccak256);
 });
 test('submission and handoff local document links resolve',()=>{
- for(const file of ['docs/submission.md','docs/submission-fields.md','docs/submission-demo.md','deployments/submission-20261206/README.md','deployments/submission-20261206/bscscan-support-draft.md']){
+ for(const file of ['docs/submission.md','docs/submission-fields.md','docs/submission-demo.md','docs/bscscan-verification-status.md','deployments/submission-20261206/README.md','deployments/submission-20261206/bscscan-support-draft.md']){
   for(const m of read(file).matchAll(/!?\[[^\]]*\]\(([^\s)]+)(?:\s+[^)]*)?\)/g)){
    if(/^(https?:|mailto:|#)/.test(m[1]))continue;
    assert.ok(fs.existsSync(path.resolve(root,path.dirname(file),m[1].split('#')[0])),file+': '+m[1]);
   }
+ }
+});
+test('active project channels use the new X account without rewriting historical evidence',()=>{
+ for(const file of ['README.md','README.en.md','docs/submission.md','docs/submission-fields.md','interface/site/index.html']){
+  const s=read(file);assert.ok(s.includes('https://x.com/0xCaptain888'),file);
+  assert.ok(!s.includes('https://x.com/Parley_agent'),file);
+ }
+});
+test('BscScan progress separates owner-reported reply from verification approval',()=>{
+ const s=JSON.parse(read('deployments/submission-20261206/submission-status.json'));
+ assert.equal(s.supportReplyReceived,true);
+ assert.match(s.supportReplyEvidenceSource,/project-owner report/);
+ assert.equal(s.supportProcessingStatus,'awaiting-manual-handling');
+ for(const key of ['ownershipVerificationCompleted','reverificationWhitelistApproved','fullMatchApproved','submissionMade'])assert.equal(s[key],false);
+ for(const f of ['README.md','README.en.md','docs/bscscan-verification-status.md']){
+  const text=read(f);assert.ok(text.includes('Similar Match'));assert.ok(text.includes('Full Match'));
+  assert.ok(text.includes('docs/submission.md')||text.includes('(submission.md)'));
  }
 });
 test('signature investigation distinguishes a checked entry from an executed signature',()=>{

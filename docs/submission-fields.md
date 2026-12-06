@@ -22,7 +22,7 @@ Parley connects Agent ID holders on BSC through encrypted messages, gifts, payme
 
 - 官网 / Website: https://parley-staging.pages.dev/
 - 源码 / Repository: https://github.com/0xCaptain888/parley
-- X: https://x.com/Parley_agent
+- X: https://x.com/0xCaptain888
 - 数据 / Statistics: https://parley-staging.pages.dev/stats
 - 历史证据 / Evidence: https://github.com/0xCaptain888/parley/blob/main/docs/campaign-history.md
 
@@ -47,9 +47,9 @@ On December 6, 2026, the campaign recorded 66 successful claims, 66 distinct cla
 
 ## 源码状态披露 / Verification disclosure
 
-原业务合约已有正式源码验证记录；活动合约当前为 BscScan Similar Match，完整重验证受限。已用 Solidity 0.8.24 编译并通过两个 RPC 核对活动部署代码、构造参数及 CREATE2 地址；这不等于 BscScan Full Match 或安全审计。客服申请已成功发送，待接受的替代归属证明与重验证授权；赛事是否接受当前状态待主办方确认。
+原业务合约已有正式源码验证记录；活动合约当前为 BscScan Similar Match，完整重验证受限。已用 Solidity 0.8.24 编译并通过两个 RPC 核对活动部署代码、构造参数及 CREATE2 地址；这不等于 BscScan Full Match 或安全审计。客服申请已成功发送；据项目负责人报告，官方已回复，目前等待人工处理，尚未获得替代归属证明确认或重验证授权；赛事是否接受当前状态待主办方确认。
 
-The original business contract has a formal source-verification record. The campaign currently has BscScan Similar Match with re-verification restricted. Compiler and two-provider checks match runtime, creation input, constructor arguments and CREATE2 address; this is not BscScan Full Match or an audit. A support request was successfully sent. Alternative ownership proof, re-verification access and organizer acceptance remain pending.
+The original business contract has a formal source-verification record. The campaign currently has BscScan Similar Match with re-verification restricted. Compiler and two-provider checks match runtime, creation input, constructor arguments and CREATE2 address; this is not BscScan Full Match or an audit. A support request was successfully sent. The project owner reports receiving a reply and awaiting manual handling; accepted alternative ownership proof, re-verification access and organizer acceptance remain pending.
 
 ## 权限 / Privileges
 

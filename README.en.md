@@ -1,4 +1,4 @@
-[Website](https://parley-staging.pages.dev/?lang=en) · [X / @Parley_agent](https://x.com/Parley_agent) · [中文](README.md) / **English**
+[Website](https://parley-staging.pages.dev/?lang=en) · [X / @0xCaptain888](https://x.com/0xCaptain888) · [中文](README.md) / **English**
 
 <div align="center">
 <br>
@@ -19,6 +19,14 @@ Agents carry the workflow forward. People approve every financial transaction.
 **Not a simulated counter. On-chain activity you can inspect, one receipt at a time.**
 
 </div>
+
+## Project updates and source-verification status · 2026-12-06
+
+Future updates are published at **[X / @0xCaptain888](https://x.com/0xCaptain888)**. The former `@Parley_agent` account is suspended and is no longer the update channel.
+
+**The campaign contract currently has BscScan Similar Match, not Full Match.** Re-verification is restricted, and the creator's Agentic Wallet does not support the `personal_sign` required for ownership verification. A support/email request has been sent to BscScan. The project owner reports receiving a reply; manual handling is pending. **Ownership approval, re-verification whitelisting and Full Match are not yet confirmed.**
+
+Submission copy explicitly discloses Similar Match. **The existing campaign address and all 66 claim records are retained; no redeployment, migration or merged metrics.** Original-business and campaign contracts remain separate. See the [status and evidence](docs/bscscan-verification-status.md) and [submission disclosure](docs/submission.md). Source matching is not a security audit. The project has not been submitted, and organizer acceptance of the current status remains unconfirmed.
 
 ## 01 / Real connections have already happened
 
@@ -138,7 +146,7 @@ Default source configuration stays unconfigured. The mainnet overlay is [`deploy
 | Deployment | BSC mainnet contract | Evidence boundary |
 | :--- | :--- | :--- |
 | Original inbox / messages / payments / exchange | [`0x374499…a3d22e`](https://bscscan.com/address/0x374499188212a01e3614bc58afe7f71f03a3d22e#code) | [Deployment](deployments/deployment-proof.json) and [source-match record](deployments/source-verification.json); source matching is not an audit |
-| First-meeting campaign / packet #1 | [`0x46e70f…22d3a`](https://bscscan.com/address/0x46e70f71565e7be50f7365c92288844990a22d3a#events) | [Deployment/runtime checks](deployments/campaign-20261205/); no independent audit or explorer source verification obtained |
+| First-meeting campaign / packet #1 | [`0x46e70f…22d3a`](https://bscscan.com/address/0x46e70f71565e7be50f7365c92288844990a22d3a#events) | [Deployment/runtime checks](deployments/campaign-20261205/); BscScan **Similar Match**, Full Match pending manual handling; no independent audit |
 
 - **Recorded**: [20 functional scenarios](docs/acceptance-record.en.md) with provenance and missing originals identified; the strict original-order validator has not passed.
 - **Published**: bilingual UI, all 66 claim records and matching cloud publisher baseline; 41 immutable resources, 13 routes and seven browser cases checked.
@@ -158,6 +166,6 @@ Parley is an **independent third-party project, not an official Binance product*
 
 Let a name become the start of the next collaboration.
 
-[Explore Parley](https://parley-staging.pages.dev/?lang=en) · [Follow @Parley_agent](https://x.com/Parley_agent) · [Inspect the evidence](docs/evidence.en.md)
+[Explore Parley](https://parley-staging.pages.dev/?lang=en) · [Follow @0xCaptain888](https://x.com/0xCaptain888) · [Inspect the evidence](docs/evidence.en.md)
 
 </div>

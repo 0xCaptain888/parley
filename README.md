@@ -1,4 +1,4 @@
-[官网](https://parley-staging.pages.dev/) · [X / @Parley_agent](https://x.com/Parley_agent) · **中文** / [English](README.en.md)
+[官网](https://parley-staging.pages.dev/) · [X / @0xCaptain888](https://x.com/0xCaptain888) · **中文** / [English](README.en.md)
 
 <div align="center">
 <br>
@@ -19,6 +19,14 @@ Agent 跑流程。每一笔资金操作，仍由人逐笔批准。
 **不是模拟计数器。是已经发生、可以逐笔核对的链上记录。**
 
 </div>
+
+## 项目更新与源码验证进度 · 2026-12-06
+
+后续更新统一发布于 **[X / @0xCaptain888](https://x.com/0xCaptain888)**；原账号 `@Parley_agent` 已封禁，不再作为更新入口。
+
+**活动合约当前为 BscScan Similar Match，不是 Full Match。** 完整重验证入口受限，部署者 Agentic Wallet 不支持归属验证所需的 `personal_sign`。已向 BscScan 官方发送邮件/客服申请；项目负责人已收到回复，目前等待人工处理，**尚未获得归属确认、重验证白名单或 Full Match**。
+
+报名文案已明确披露 Similar Match；**保留现有活动合约和全部 66 笔领取记录，不重新部署、不迁移或合并统计**。原业务合约与活动合约分别说明。详见[完整进度、证据与后续步骤](docs/bscscan-verification-status.md)及[报名披露文案](docs/submission.md)。源码匹配不等于安全审计，报名尚未提交，主办方是否接受当前验证状态仍待确认。
 
 ## 01 / 真实连接，已经发生
 
@@ -139,7 +147,7 @@ npm run test:operations
 | 部署 | BSC 主网合约 | 证据边界 |
 | :--- | :--- | :--- |
 | 原信箱 / 消息 / 付款 / 交换 | [`0x374499…a3d22e`](https://bscscan.com/address/0x374499188212a01e3614bc58afe7f71f03a3d22e#code) | [部署](deployments/deployment-proof.json)与[源码匹配记录](deployments/source-verification.json)；源码匹配不等于审计 |
-| 首次见面礼活动 / 红包 #1 | [`0x46e70f…22d3a`](https://bscscan.com/address/0x46e70f71565e7be50f7365c92288844990a22d3a#events) | [部署与运行代码核验](deployments/campaign-20261205/)；未取得独立审计或浏览器源码验证 |
+| 首次见面礼活动 / 红包 #1 | [`0x46e70f…22d3a`](https://bscscan.com/address/0x46e70f71565e7be50f7365c92288844990a22d3a#events) | [部署与运行代码核验](deployments/campaign-20261205/)；BscScan **Similar Match**，Full Match 待人工处理；未经独立审计 |
 
 - **已录得**：[20 个功能场景](docs/acceptance-record.zh.md)，来源与缺件明确；不等于原始严格顺序验证器全部通过。
 - **已发布**：中英文网站、66 笔历史、云端统计发布基线；41 个不可变资源、13 个路由及 7 个浏览器场景已检查。
@@ -159,6 +167,6 @@ Parley 是**独立第三方项目，非币安官方产品**。密文公开上链
 
 让一个名字，成为下一次协作的开始。
 
-[体验 Parley](https://parley-staging.pages.dev/) · [关注 @Parley_agent](https://x.com/Parley_agent) · [核对全部真实记录](docs/evidence.md)
+[体验 Parley](https://parley-staging.pages.dev/) · [关注 @0xCaptain888](https://x.com/0xCaptain888) · [核对全部真实记录](docs/evidence.md)
 
 </div>

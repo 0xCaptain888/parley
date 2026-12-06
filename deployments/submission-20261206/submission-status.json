@@ -38,9 +38,15 @@
   "supportFormPreparedInBrowser": true,
   "supportContactTransmissionApproved": true,
   "supportSubmissionReceipt": "support-request-receipt.json",
-  "supportReplyReceived": false,
+  "supportReplyReceived": true,
   "signingCompatibilityEvidence": "signing-compatibility.json",
   "supportedSameAddressPersonalSignRouteIdentified": false,
   "shortFieldCopyPrepared": true,
-  "shortFieldCopy": "docs/submission-fields.md"
+  "shortFieldCopy": "docs/submission-fields.md",
+  "supportReplyEvidenceSource": "Direct project-owner report in conversation on 2026-12-06; email body not inspected or published",
+  "supportProcessingStatus": "awaiting-manual-handling",
+  "ownershipVerificationCompleted": false,
+  "reverificationWhitelistApproved": false,
+  "fullMatchApproved": false,
+  "projectUpdatesX": "https://x.com/0xCaptain888"
 }

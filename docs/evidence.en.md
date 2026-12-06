@@ -55,7 +55,7 @@ Cloudflare deployment: `09cf335a-ae6b-4b04-b7a9-820a443f2ad1`. Home, gift list a
 - Independent-person deduplication, non-incentivized retention, growth and interviews. This campaign establishes wallet-level interactions only.
 - Genuine cross-Agent workflow video and appropriately scoped real-participant acceptance of the newer structured collaboration features.
 - Some original functional-acceptance and guardian-consent metadata; a passed global original-order validator.
-- Independent audit and explorer source verification of the campaign contract. Original-contract source matching does not cover this deployment.
+- Independent audit and BscScan Full Match of the campaign contract. It currently has Similar Match; support was contacted, and the owner reports a reply with manual handling pending. See [current status](bscscan-verification-status.md). Original-contract source matching does not cover this deployment.
 - Sustained healthy operations, random allocation and keyring reboot-recovery acceptance, excluded from this delivery.
 
 Do not repeat successful transactions merely to fill gaps or invent consent, identity or test results. Competition requirements and final submission still need separate verification.

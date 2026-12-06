@@ -1,0 +1,16 @@
+{
+  "status": "prepared-not-published",
+  "archive": "/Users/lyh/Documents/Codex/2026-11-22/1000-codex-threads-01a1335c-9ecd-7f30/work/parley-publication/parley-update-channel-release-20261206.tar.gz",
+  "archiveSha256": "e9f47eea0f085abe925a1c626ae9eb199ecaa162ee79d88ef4850950805d58ed",
+  "archiveBytes": 4706924,
+  "installerSha256": "3e3b26f70928c6ffda3bd057fdde47a58b1f1b8956f3ee891fbad01f87bba6d8",
+  "releaseIndexSha256": "8dfef4c358587c5c7b3f89fb239e60a8c41c86638b423257191f08d51b60b08e",
+  "frontendSourceSha256": "87881a151df54da976b7225a2ab547e94f11e680729a1353bedb25256bf16896",
+  "publicFiles": 44,
+  "previousRuntime": {
+    "publisher.mjs": "954f241d167e58212dbe38ac56332540d59a1dc75b5ec4acbf9012544a3a6dfb",
+    "formal-monitor.mjs": "d80d73a14b31eaec235bd854873013a4a7c2c6041726e6e79bb9f124cb30179c"
+  },
+  "chainEvidenceSha256": "525cfebb06224268a308c035f78d8729baf4eb6c6cd01f2a1104b4342d84b8ea",
+  "priorReleaseIndexSha256": "8d8e7c2c23302e62e5d7aa542fbfcf512f3a64e164091599e20bb97e19dda394"
+}

@@ -2,9 +2,9 @@
 
 **2026-12-06 · 材料已整理，尚未提交。** 登录后实际字段、负责人和奖励接收地址仍待本人确认。本文不是提交回执。
 
-[短版填答 / Short field copy](submission-fields.md) · BscScan [客服发送回执](../deployments/submission-20261206/support-request-receipt.json)已归档；等待回复，不代表完整验证已通过。
+[短版填答 / Short field copy](submission-fields.md) · BscScan [客服发送回执](../deployments/submission-20261206/support-request-receipt.json)已归档；据项目负责人报告，官方已回复，等待人工处理，不代表完整验证已通过。
 
-[官网](https://parley-staging.pages.dev/) · [GitHub](https://github.com/0xCaptain888/parley) · [X](https://x.com/Parley_agent) · [真实统计](https://parley-staging.pages.dev/stats) · [66 笔账本](campaign-history.md)
+[官网](https://parley-staging.pages.dev/) · [GitHub](https://github.com/0xCaptain888/parley) · [X](https://x.com/0xCaptain888) · [真实统计](https://parley-staging.pages.dev/stats) · [66 笔账本](campaign-history.md)
 
 ## 项目名称与定位 / Name and tagline
 
@@ -31,7 +31,7 @@ Parley is an Agent ID social and collaboration application on BSC. Users connect
 
 源码公开不等于安全审计。活动合约现有 Similar Match 是否满足赛事要求由主办方决定。[验证交接包](../deployments/submission-20261206/README.md)含完整编译输入和支持申请草稿；保留现有地址与 66 笔历史，不为验证重新部署。
 
-The campaign currently has a BscScan Similar Match; additional verification is disabled for the current visitor. Source visibility is not an audit. Organizer acceptance is not established. Keep both contract scopes explicit.
+The campaign currently has a BscScan Similar Match; additional verification is restricted even after account login. Support was contacted; the project owner reports a reply and pending manual handling. Source visibility is not an audit. Organizer acceptance is not established. Keep both contract scopes explicit.
 
 ## Agent ID 如何进入核心流程 / Integration depth
 

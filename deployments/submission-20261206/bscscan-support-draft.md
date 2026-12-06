@@ -1,6 +1,6 @@
 # BscScan support request — long reference draft
 
-**Sending status:** A shortened 911-character version was successfully submitted on 2026-12-06; see [submission receipt](support-request-receipt.json). This longer reference draft is not the verbatim submitted message. No reply, ownership approval or whitelist approval is recorded. Do not submit a duplicate request.
+**Sending status:** A shortened 911-character version was successfully submitted on 2026-12-06; see [submission receipt](support-request-receipt.json). This longer reference draft is not the verbatim submitted message. The project owner reports receiving a reply and awaiting manual handling; the email body has not been independently inspected or published. No ownership or whitelist approval is recorded. Do not submit a duplicate request.
 
 **Subject:** Request Similar Match re-verification access for Parley on BSC (CREATE2 deployment)
 
