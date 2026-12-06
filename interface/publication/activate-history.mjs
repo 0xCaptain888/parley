@@ -25,11 +25,21 @@ function run(args, check = true) {
   return result;
 }
 const active = unit => run(['systemctl','is-active','--quiet',unit],false).status === 0;
-async function download(url, headers = {}, max = 20*1024*1024) {
-  const response = await fetch(url,{headers,redirect:'error',signal:AbortSignal.timeout(60000),cache:'no-store'});
-  assert.equal(response.status,200,'Unexpected download/readback response');
+async function download(url, headers = {}, max = 20*1024*1024, expectedStatus = 200) {
+  let response;
+  try { response = await fetch(url,{headers,redirect:'error',signal:AbortSignal.timeout(60000),cache:'no-store'}); }
+  catch(error) { throw Error('Read failed '+new URL(url).pathname+': '+(error.cause?.message||error.message)); }
+  assert.equal(response.status,expectedStatus,'Unexpected download/readback response: '+new URL(url).pathname);
   const bytes = Buffer.from(await response.arrayBuffer());
   assert.ok(bytes.length>0 && bytes.length<=max); return bytes;
+}
+export function publicArtifactRequest(name, nonce) {
+  safeName(name); assert.match(nonce,/^[a-f0-9-]{36}$/);
+  // Pages canonicalizes HTML filenames. Verify their actual served surfaces,
+  // retaining redirect:error and exact bytes rather than following redirects.
+  if(name==='index.html')return {url:pinned.origin+'/?history-readback='+nonce,status:200};
+  if(name==='404.html')return {url:pinned.origin+'/history-missing-'+nonce,status:404};
+  return {url:pinned.origin+'/'+name+'?history-readback='+nonce,status:200};
 }
 function safeName(name) {
   assert.ok(/^[A-Za-z0-9_./-]+$/.test(name) && !path.isAbsolute(name) && name.split('/').every(p=>p&&!p.startsWith('.')));
@@ -66,7 +76,8 @@ async function publicReadback(directory, expectedFrontend) {
     safeName(name); const file=path.join(directory,name);
     assert.equal(fs.lstatSync(file).isSymbolicLink(),false);assert.equal(sha(fs.readFileSync(file)),meta.sha256);
     if(['_headers','_redirects'].includes(name))continue;
-    assert.equal(sha(await download(pinned.origin+'/'+name+'?history-readback='+randomUUID())),meta.sha256,'Public artifact mismatch: '+name);
+    const request=publicArtifactRequest(name,randomUUID());
+    assert.equal(sha(await download(request.url,{},20*1024*1024,request.status)),meta.sha256,'Public artifact mismatch: '+name);
   }
   return local;
 }
