@@ -1,0 +1,52 @@
+{
+  "origin": "http://127.0.0.1:64127",
+  "originalStatistics": "synthetic read-only fixture, not mainnet verification",
+  "campaignArchive": "Existing verified archive; fetched from the actual origin unless the rejection scenario intentionally corrupts it.",
+  "cases": [
+    {
+      "width": 1440,
+      "en": false,
+      "mode": "normal",
+      "claims": 66,
+      "manualRefresh": true,
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "en": true,
+      "mode": "normal",
+      "claims": 66,
+      "manualRefresh": true,
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "en": false,
+      "mode": "original-unavailable",
+      "claims": 66,
+      "manualRefresh": true,
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "en": true,
+      "mode": "campaign-invalid",
+      "claims": null,
+      "manualRefresh": true,
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "en": false,
+      "mode": "original-wrong-contract",
+      "claims": 66,
+      "manualRefresh": true,
+      "horizontalOverflow": false,
+      "errors": []
+    }
+  ]
+}

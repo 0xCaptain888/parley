@@ -1,0 +1,16 @@
+{
+  "status": "prepared-not-published",
+  "archive": "/Users/lyh/Documents/Codex/2026-11-22/1000-codex-threads-01a1335c-9ecd-7f30/work/parley-publication/parley-statistics-campaign-release-20261206-r2.tar.gz",
+  "archiveSha256": "90fa4aa0dab3d931a1fbee51fa29b3fd9534a4ff93c7e24a50f4c6060e089d77",
+  "archiveBytes": 4706954,
+  "installerSha256": "3e3b26f70928c6ffda3bd057fdde47a58b1f1b8956f3ee891fbad01f87bba6d8",
+  "releaseIndexSha256": "8d8e7c2c23302e62e5d7aa542fbfcf512f3a64e164091599e20bb97e19dda394",
+  "frontendSourceSha256": "f63de56dfa49409e53ba0ba22c4745ed8feee02414a4b380b2e1d207d981b5ff",
+  "publicFiles": 44,
+  "previousRuntime": {
+    "publisher.mjs": "f1ef10a8fcb935682497b1b97d0b8678286c6ca1b5b221a95e5918f1957046aa",
+    "formal-monitor.mjs": "1028c01e8774f4c6ecfff27f1a457e1049f48ef8e8f73d25e9b06f55bff5f0f6"
+  },
+  "chainEvidenceSha256": "525cfebb06224268a308c035f78d8729baf4eb6c6cd01f2a1104b4342d84b8ea",
+  "priorReleaseIndexSha256": "40305bce2f6ff444e55e655db8b8920e23671a56e66ee1a89b18541e74419003"
+}

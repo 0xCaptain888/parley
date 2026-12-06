@@ -49,6 +49,7 @@ import { deploymentScope, assertCampaignBinding, validateCampaignConfig, scopedH
 
 import { readCampaignPackets, collectPacketFeeds, campaignCardAction } from "./campaign-feed.mjs";
 import { campaignHistoryRegion } from "./campaign-history.mjs";
+import { readStatisticsJson, campaignStatisticsPanel, validateOriginalStatistics } from "./statistics-evidence.mjs";
 
 const app = document.querySelector("#app");
 let scope, config;
@@ -1381,7 +1382,33 @@ async function board() {
 }
 async function statistics() {
   app.append(surfaceHeader("stats", en));
+  const statsToolbar = el("div", "statistics-toolbar");
+  const statsRefresh = el("button", "button statistics-refresh", en ? "Refresh statistics" : "刷新统计");
+  statsRefresh.type = "button";
+  statsRefresh.onclick = async () => { if (await render()) toast("公开数据已刷新"); };
+  statsToolbar.append(el("span", "", en ? "Separate sources. Explicit snapshot times." : "双数据源独立展示 · 各自标注快照时间"), statsRefresh);
+  app.append(statsToolbar);
   let s = null;
+  let campaignClaims = 0;
+  if (!demo) {
+    // Independent sources: a legacy outage cannot conceal the completed campaign.
+    const [campaignResult, originalResult] = await Promise.allSettled([
+      readStatisticsJson("/campaign/history.json"), readStatisticsJson("/stats.json"),
+    ]);
+    if (campaignResult.status === "fulfilled") {
+      try {
+        const panel = campaignStatisticsPanel(campaignResult.value, campaignBinding, { en });
+        campaignClaims = campaignResult.value.claimed;
+        app.append(panel);
+      } catch { app.append(el("p", "notice", en ? "Campaign evidence mismatch. No counts substituted." : "活动证据不匹配，未填入任何统计数字。")); }
+    } else app.append(el("p", "notice", en ? "Campaign history unavailable. Original statistics remain separate." : "活动历史暂时无法读取，下方原合约统计独立展示。"));
+    app.append(el("h2", "original-statistics-title", en ? "Original contract / mailbox network" : "原合约 / 信箱网络统计"),
+      el("p", "original-statistics-scope", en ? "Team/resident addresses excluded. Does not include the campaign above; rates apply only to this contract. Use Refresh statistics to check again." : "已剔除团队及常驻地址。不包含上方活动数据，比例仅适用于原合约；可用“刷新统计”按钮重新检查。"));
+    if (originalResult.status === "fulfilled") {
+      try { s = validateOriginalStatistics(originalResult.value, config.contract); } catch { /* Show unavailable, never substitute zero. */ }
+    }
+    setSource(campaignClaims, campaignClaims ? "available" : "unavailable");
+  }
   if (demo)
     s = {
       updatedAt: Math.floor(Date.now() / 1000),
@@ -1412,10 +1439,6 @@ async function statistics() {
       })),
       excluded: [],
     };
-  else
-    s = await fetch("/stats.json")
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null);
   if (!s) {
     app.append(
       empty(
@@ -1426,11 +1449,11 @@ async function statistics() {
     return;
   }
   if (!demo && s.contract?.toLowerCase() !== config.contract?.toLowerCase()) {
-    setSource(0, "unavailable");
+    setSource(campaignClaims, "unavailable");
     app.append(empty("统计部署不匹配", "请运营方更新统计。"));
     return;
   }
-  setSource(s.members + s.mail.text + s.mail.deal + s.packets.created + s.requests.created + s.offers.created);
+  setSource(campaignClaims + s.members + s.mail.text + s.mail.deal + s.packets.created + s.requests.created + s.offers.created);
   app.append(statStatus(s));
   app.append(networkSummary(s, { en, example: demo }), activityPanel(s, { en, example: demo }));
   const methodology = el("details", "statistics-methodology");

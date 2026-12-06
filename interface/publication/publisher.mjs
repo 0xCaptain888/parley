@@ -23,10 +23,10 @@ var release_manifest_default = {
   schemaVersion: 1,
   mode: "candidate",
   sourceSnapshotSha256: "91c9ee119c4636c911e0fe08b3dead402fc2dcc3137a930fe650100906696c91",
-  frontendSourceSha256: "36b41a456444d4edd4538121d1ea2889018dc2cb5ef54903948b298177fd63fb",
+  frontendSourceSha256: "f63de56dfa49409e53ba0ba22c4745ed8feee02414a4b380b2e1d207d981b5ff",
   frontendSourceFiles: {
     "src/abi.json": "fb88d8018ccbfd89027fd6beaecbabc27cb73e8f3ca1b7be87e8544840b4608f",
-    "src/app.mjs": "58df31da56692c7248cb75ff25d3dc643e1ae7995413564bef815897a8f1a3b1",
+    "src/app.mjs": "c8bbe4a5c97c21379e12c3827a817353b27f9258e9927e6f0bb90394fb3b22f7",
     "src/campaign-binding.json": "2c13f050a67bd8be37933b95d6db82e6f5c46710922cce22acfd8a85235765ce",
     "src/campaign-feed.mjs": "22f96045c2b700924e5f9748e8ab17ce3b66bde47dac3068c41a42ae77e8b986",
     "src/campaign-history.mjs": "f51857ea7dc6111e6aef7541ffeb399985ee7edbd2e7c3f0e0e0f403213d1b2c",
@@ -44,6 +44,7 @@ var release_manifest_default = {
     "src/scene.mjs": "ce8f597e939093a3d12ef27650bd1ec0de42e59b869f737871aafb5db46c50ac",
     "src/sound-controls.mjs": "fb9b78921848270dd042346d7d661fcf9888a9fb6b162970ded1634c00b2c712",
     "src/sound.mjs": "3b081319d9f2a8f2c8b7f1e486c327f71f5781fa6674a779b2d604496d468567",
+    "src/statistics-evidence.mjs": "635fb6f5404bad4f1c8095d68f44a5be5605be141769e1b014af9462757313cc",
     "src/surfaces.mjs": "1c9b86c415af580a7ee4346de79221e4b37a624b8757c9ba3700639fbe1be589",
     "src/workflow.mjs": "6b6bb7f5d356580a45d50acf4b23848ea7803898810a68349f4344209a02febb",
     "site/index.html": "dffd42ffd227b519eb5393398fc1ff64e398abd06f442cbd3ba10bba59b92d26",
@@ -53,7 +54,7 @@ var release_manifest_default = {
     "site/showcase.css": "ea7b6d3d25e5795af08e2cb0f72ccc3884d565fe4c278dcb1fd32753773287a8",
     "site/guide.css": "2dcea90c612b1c74752519ba15bd749a635b8639dc2248a0db32845813af1dea",
     "site/chat.css": "6ef59b6684d45fdeb4bbe64ca8f54c1d9a404dc56aca7660dedbf3a93e41f53c",
-    "site/surfaces.css": "c2fb679258b9ff9449fb34322bb5280443b0b7620d10972339a756935b8eb825",
+    "site/surfaces.css": "2a4effed5efd00a20bdc9dbda873e9905d875626b369c2bd54acebb82b6fa34b",
     "site/sound.css": "9f92a81aebcd052595d69106dc98f013cd47d0162e2e15d64f25ab77dfa7558f",
     "site/audio-credits.txt": "8c30e2cede82627ba0d0fbe0c7b08bbb49d2ce440ac90cea92d8e33b8c002aaf",
     "site/assets/parley-bgm-wednesday-night.mp3": "c96fe929d5a848574a4bd65ec56a37053d4bd9e7b16d0986e0c659523fd7464f",
@@ -99,8 +100,8 @@ var release_manifest_default = {
       mutable: false
     },
     "assets/app.js": {
-      bytes: 375755,
-      sha256: "4f5ddcfea858de4c3abe2740158d0fa331cf6893bca7a6312b70e77018dc6d3e",
+      bytes: 384602,
+      sha256: "4e5106f2ab4251ae5ca8c5eee057605322648227cffc2ab666f1ccc7f6b29b6e",
       mutable: false
     },
     "assets/chunks/ccip-Z767C2I5.js": {
@@ -299,8 +300,8 @@ var release_manifest_default = {
       mutable: false
     },
     "surfaces.css": {
-      bytes: 43193,
-      sha256: "c2fb679258b9ff9449fb34322bb5280443b0b7620d10972339a756935b8eb825",
+      bytes: 46873,
+      sha256: "2a4effed5efd00a20bdc9dbda873e9905d875626b369c2bd54acebb82b6fa34b",
       mutable: false
     }
   },
