@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-06T06:56:25.099Z",
+  "status": "compiler-and-two-provider-chain-match",
+  "chainId": 56,
+  "contract": "0x46e70f71565e7be50f7365c92288844990a22d3a",
+  "compiler": "v0.8.24+commit.e11b9ed9",
+  "contractName": "contracts/Parley.sol:Parley",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200
+  },
+  "evmVersion": "paris",
+  "sourceFiles": 14,
+  "standardInputSha256": "cd200ad0530e262dd1800c977a2b02b9085fda18e4e284334210c5587af740fa",
+  "constructorArgumentsSha256": "a6736257f447a42f15152feea7b8a224699eb9c61a80b6cf8b9d2b357a4a718e",
+  "creationKeccak256": "0x08ea73d2750767846d5ed86fc85618a9eb5b7b196d55eb793d0be9202e80d7b0",
+  "patchedRuntimeKeccak256": "0xd13b2a683b25d9d7c6de106473e42e8e399a663ff32ee01fb010cfda6405ca18",
+  "immutableFieldsChecked": [
+    "DEFAULT_POSTAGE",
+    "GUARDIAN",
+    "MAX_POSTAGE",
+    "MIN_SHARE",
+    "REGISTRY"
+  ],
+  "constructorArgumentsCanonical": true,
+  "repositoryContractSourceMatches": true,
+  "archivedRuntimeHashMatches": true,
+  "all66ClaimTimestampsWithinSubmissionWindow": true,
+  "archiveSha256": "525cfebb06224268a308c035f78d8729baf4eb6c6cd01f2a1104b4342d84b8ea",
+  "rpcChecks": [
+    {
+      "provider": "https://bsc-rpc.publicnode.com",
+      "block": 137718613,
+      "blockHash": "0x2af7a2800d2f5d30b138a923d5d7e781955430107228b315b333951827083dbe",
+      "confirmations": 64,
+      "compiledRuntimeEqualsChain": true,
+      "factoryCreationInputEqualsCompilerAndConstructor": true,
+      "create2AddressMatches": true,
+      "deploymentReceiptSuccessful": true
+    },
+    {
+      "provider": "https://bsc-dataseed.binance.org",
+      "block": 137718617,
+      "blockHash": "0x4995b42d2224b99b489d50ef7e498bd6221fc4ef1a91f012beb75066760c9fef",
+      "confirmations": 64,
+      "compiledRuntimeEqualsChain": true,
+      "factoryCreationInputEqualsCompilerAndConstructor": true,
+      "create2AddressMatches": true,
+      "deploymentReceiptSuccessful": true
+    }
+  ],
+  "walletAccess": false,
+  "newTransactions": 0,
+  "explorerVerificationSubmitted": false,
+  "independentSecurityAudit": false,
+  "competitionEligibilityVerified": false
+}

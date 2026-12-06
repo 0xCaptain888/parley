@@ -12,6 +12,8 @@
 | [交付状态 / Release status](../RELEASE_STATUS.md) | 最新状态及历史发布边界 / Current and historical delivery scope |
 | [功能验收](acceptance-record.zh.md) · [Acceptance](acceptance-record.en.md) | 20 场景记录、缺件及来源 / 20 recorded scenarios, sources and gaps |
 
+- [参赛填答材料 / Submission copy](submission.md)：双合约、真实数据、安全披露与最终交接。
+
 ## 用产品 / Use
 
 - [安装与校验 / Installation](https://parley-staging.pages.dev/docs)：先阅读 Skill 并校验绑定，资金操作逐笔确认 / Verify Skill bindings; approve financial transactions individually.

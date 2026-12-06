@@ -1,0 +1,29 @@
+# BscScan support request — DRAFT, NOT SENT
+
+**Subject:** Request Similar Match re-verification access for Parley on BSC (CREATE2 deployment)
+
+Hello BscScan team,
+
+I am preparing the Parley project submission and would like to request the supported ownership-verification process and Similar Match re-verification access for this contract:
+
+- Network: BNB Smart Chain mainnet, chain ID 56
+- Campaign contract: `0x46e70f71565e7be50f7365c92288844990a22d3a`
+- Deployment transaction: `0x00516ccfdc617c49136cef60efd40078cc25b5c442aaefa8d7cd051b3677a747`
+- Deployment block: `137565320`
+- CREATE2 factory: `0x4e59b44847b379578588920ca78fbf26c0b4956c`
+- Existing Similar Match target: `0x374499188212a01e3614bc58afe7f71f03a3d22e`
+- Compiler: `v0.8.24+commit.e11b9ed9`, optimizer enabled / 200 runs, EVM Paris
+- Contract identifier: `contracts/Parley.sol:Parley`, MIT
+- Public repository: https://github.com/0xCaptain888/parley
+
+The code page shows a Similar Match. The normal Verify & Publish page disables the address/compiler selectors and says additional source code verification with the current user credential is temporarily unavailable.
+
+We have the full Solidity Standard JSON input and complete ABI-encoded constructor arguments. We wish to verify this deployment's own creation bytecode and constructor arguments as a full/exact match without changing the on-chain address or existing activity history.
+
+Because this was created through a CREATE2 factory, please advise what ownership/authorship proof you accept and how the project author's BscScan account can be enabled for re-verification. We have not yet completed BscScan account ownership verification and do not claim that it has been approved.
+
+Please let us know the correct procedure. Thank you.
+
+---
+
+用户发送前：本人先登录 BscScan，核对发送账号/邮箱和工单字段，确认发送此文及上述公开项目数据。不要填写未经核验的“所有权已通过”；不要发送 API key、钱包会话、配对码或私钥。此草稿不是已发送工单。

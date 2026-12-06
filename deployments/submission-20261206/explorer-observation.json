@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-06",
+  "method": "manual CUA browser DOM transcription, not explorer API attestation",
+  "chainId": 56,
+  "address": "0x46e70f71565e7be50f7365c92288844990a22d3a",
+  "codeUrl": "https://bscscan.com/address/0x46e70f71565e7be50f7365c92288844990a22d3a#code",
+  "verificationUrl": "https://bscscan.com/verifyContract?a=0x46e70f71565e7be50f7365c92288844990a22d3a",
+  "observedMatch": "Similar Match",
+  "similarMatchTarget": "0x374499188212a01e3614bc58afe7f71f03a3d22e",
+  "verificationPageNotice": "Note: This Contract Similar Matches the deployed Bytecode at 0x374499188212a01e3614bc58afe7f71f03a3d22e, additional source code verification (with the current user credential) is temporarily unavailable.",
+  "addressDisabled": true,
+  "compilerTypeDisabled": true,
+  "compilerVersionDisabled": true,
+  "visitorSignedIn": false,
+  "sourceVisibleViaSimilarMatch": true,
+  "exactMatchConfirmed": false,
+  "whitelistRequested": false,
+  "sourceVerificationSubmitted": false,
+  "securityAuditImplied": false
+}
