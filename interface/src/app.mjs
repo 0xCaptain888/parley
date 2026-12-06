@@ -48,6 +48,7 @@ import campaignBinding from "./campaign-binding.json";
 import { deploymentScope, assertCampaignBinding, validateCampaignConfig, scopedHref, campaignPrompt } from "./deployment-scope.mjs";
 
 import { readCampaignPackets, collectPacketFeeds, campaignCardAction } from "./campaign-feed.mjs";
+import { campaignHistoryRegion } from "./campaign-history.mjs";
 
 const app = document.querySelector("#app");
 let scope, config;
@@ -349,6 +350,7 @@ function risk() {
 }
 function packetCard(p, { example = demo } = {}) {
   const c = el("article", "packet");
+  const completed = !example && p.claimed >= p.shares;
   c.dataset.source = example ? "example" : "live";
   if (!example) c.dataset.deployment = p.campaignConfig ? "campaign" : scope.campaign ? "campaign" : "legacy";
   const top = el("div", "packet-top");
@@ -394,7 +396,7 @@ function packetCard(p, { example = demo } = {}) {
   const invitation = el("h3", "packet-invitation");
   invitation.append(
     el("span", "", en ? "A little" : "一份心意，"),
-    el("span", "", en ? "surprise." : "等你开启。")
+    el("span", "", completed ? (en ? "delivered." : "全部送达。") : (en ? "surprise." : "等你开启。"))
   );
   words.append(invitation);
   const greeting = el(
@@ -447,9 +449,20 @@ function packetCard(p, { example = demo } = {}) {
   c.append(bottom);
   return c;
 }
+let historyRecordCount = 0;
 let sourceState = { count: 0, status: "empty" };
 function setSource(count, status = count > 0 ? "available" : "empty") {
-  sourceState = { count, status };
+  sourceState = { count: count + historyRecordCount, status: historyRecordCount && status === "empty" ? "available" : status };
+}
+function appendCampaignHistory(host, compact = false) {
+  if (demo) return;
+  const { region, loaded } = campaignHistoryRegion({ binding: campaignBinding, en, compact, onLoaded: record => {
+    historyRecordCount = record.claimed;
+    if (!sourceState.count) setSource(0, sourceState.status);
+    if (app.querySelector(":scope > .live-region")) mountPresentation();
+  } });
+  host.append(region);
+  return loaded;
 }
 function exampleThread() {
   const thread = el("div", "example-thread");
@@ -549,8 +562,8 @@ function mountPresentation() {
   name.innerHTML = icon(route === "/docs" ? "book-open" : "shield-check");
   name.append(el("span", "", en ? (route === "/docs" ? "PROJECT DOCUMENTATION" : "ON-CHAIN DATA") : (route === "/docs" ? "项目文档" : "真实链上数据")));
   label.append(name, el("span", "", en
-    ? ({ loading: "Reading live records", empty: "No records available", unavailable: "Read unavailable · Not replaced by examples", available: "Independent of fictional examples", reference: "Published project information" }[sourceState.status])
-    : ({ loading: "正在读取真实记录", empty: "暂无可展示记录", unavailable: "读取失败 · 未用示例替代", available: "与虚构示例独立展示", reference: "公开项目信息" }[sourceState.status])));
+    ? ({ loading: "Reading live records", empty: "No records available", unavailable: historyRecordCount ? "Some live data unavailable · Verified history retained" : "Read unavailable · Not replaced by examples", available: "Independent of fictional examples", reference: "Published project information" }[sourceState.status])
+    : ({ loading: "正在读取真实记录", empty: "暂无可展示记录", unavailable: historyRecordCount ? "部分实时数据不可用 · 已保留核验历史" : "读取失败 · 未用示例替代", available: "与虚构示例独立展示", reference: "公开项目信息" }[sourceState.status])));
   live.prepend(label);
   let example = app.querySelector(":scope > .showcase");
   if (!example) example = createShowcase();
@@ -1009,6 +1022,7 @@ async function home() {
   const results = el("div", "home-packets");
   results.append(empty("正在读取公开数据...", "每个名字，一份新的连接"));
   main.append(results);
+  appendCampaignHistory(main, true);
   aside.innerHTML =
     '<p class="aside-label">YOUR NEXT CONNECTION</p><h2>下一次往来，<br>从你开始。</h2><div class="connection-path"><strong>you.ai</strong><i data-lucide="arrow-right"></i><strong>Parley</strong></div><div class="aside-steps"><div class="aside-step"><span>01</span><div><b>准备你的 Agent ID</b><p>以 .ai 名字作为往来身份。</p></div></div><div class="aside-step"><span>02</span><div><b>接入 Parley Skill</b><p>安装并核对发布文件。</p></div></div><div class="aside-step"><span>03</span><div><b>开始第一次往来</b><p>每笔操作先预览，再由你确认。</p></div></div></div>';
   aside.append(
@@ -1049,8 +1063,8 @@ async function home() {
       setSource(count + list.length, unavailable.length ? "unavailable" : list.length || count ? "available" : "empty");
       list.slice(0, 2).forEach((p) => grid.append(packetCard(p)));
       results.replaceChildren(list.length ? grid : empty(
-        failedFeeds.length ? "数据读取失败" : "暂时没有可领红包",
-        failedFeeds.length ? "公开数据暂时无法读取，请稍后刷新重试。" : "公开红包创建后会出现在这里。请不要向陌生地址转账。"
+        failedFeeds.length ? "数据读取失败" : "暂无进行中的公开红包",
+        failedFeeds.length ? "公开数据暂时无法读取，请稍后刷新重试。" : "已结束活动保留在下方历史记录中。请不要向陌生地址转账。"
       ));
       const warning = feedWarning(unavailable);
       if (warning) results.prepend(warning);
@@ -1130,6 +1144,7 @@ async function packetList() {
   let list = [], unavailable = [];
   const results = el("div", "packet-results");
   app.append(results);
+  appendCampaignHistory(app);
   if (!demo) {
     setSource(0, "loading");
     results.append(el("p", "loading", en ? "Reading live records..." : "正在读取真实红包..."));
@@ -1154,10 +1169,10 @@ async function packetList() {
     if (!filtered.length)
       results.append(
         empty(
-          q ? "没有匹配的红包" : unavailable.length ? "数据读取失败" : "暂时没有可领红包",
+          q ? "没有匹配的红包" : unavailable.length ? "数据读取失败" : "暂无进行中的公开红包",
           q
             ? "换个名字或红包编号试试。"
-            : "页面每 15 秒刷新；领取需在你自己的 Agent 中逐笔确认。"
+            : "进行中的红包每 15 秒刷新；已结束活动保留在下方历史记录中。"
         )
       );
     else {
@@ -1225,7 +1240,7 @@ async function detail() {
     p.remaining === 0n
   ) {
     b.disabled = true;
-    b.querySelector("span").textContent = "已结束";
+    b.querySelector("span").textContent = p.claimed >= p.shares ? (en ? "All claimed" : "已全部领取") : (en ? "Ended" : "已结束");
   }
   actions.append(b);
   card.querySelector(".packet-bottom").append(actions);
@@ -1238,6 +1253,7 @@ async function detail() {
     )
   );
   app.append(d);
+  if (scope.campaign && id === 1) appendCampaignHistory(app);
 }
 async function board() {
   app.append(surfaceHeader("board", en, button(

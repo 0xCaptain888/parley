@@ -65,6 +65,7 @@ test('published campaign binds verified deployment and exact isolated helper, le
 });
 
 import { readCampaignPackets, collectPacketFeeds, campaignCardAction } from './src/campaign-feed.mjs';
+import { validateCampaignHistory } from './src/campaign-history.mjs';
 const creator = '0x' + '1'.repeat(40);
 function readerFixture(overrides = {}) {
   const calls = [];
@@ -129,4 +130,36 @@ test('home and packet list load actual multi-deployment cards, not only a static
   assert.ok(source.includes('c.dataset.deployment'));
   assert.ok(source.includes('campaignCardAction(p, campaignBinding, en)'));
   assert.ok(!source.includes('notice campaign-entry'));
+});
+
+test('completed campaign is backed by 66 canonical receipts, not inferred from expiry or depleted balance', () => {
+  const archive = JSON.parse(fs.readFileSync(new URL('./site/campaign/history.json', import.meta.url)));
+  const actualBinding = JSON.parse(fs.readFileSync(new URL('./src/campaign-binding.json', import.meta.url)));
+  assert.equal(validateCampaignHistory(archive, actualBinding), archive);
+  assert.equal(archive.claims.length, 66);
+  assert.equal(new Set(archive.claims.map(claim => claim.transactionHash)).size, 66);
+  assert.ok(archive.claims.every(claim => !('claimer' in claim) && !('amount' in claim)));
+  for (const patch of [{ chainId: 1 }, { contract: '0x'+'f'.repeat(40) }, { packetId: 2 },
+    { shares: 65 }, { claimed: 65 }, { remainingShares: 1 }, { status: 'active' },
+    { uniqueHumansVerified: true }, { uniqueClaimWallets: 65 }, { claims: archive.claims.slice(1) },
+    { completedAt: archive.completedAt + 1 }, { verification: { ...archive.verification, confirmationsAtCapture: 0 } },
+    { verification: { ...archive.verification, successfulReceipts: 65 } }])
+    assert.throws(() => validateCampaignHistory({ ...archive, ...patch }, actualBinding), /mismatch/);
+  const duplicate = structuredClone(archive); duplicate.claims[1].transactionHash = duplicate.claims[0].transactionHash;
+  assert.throws(() => validateCampaignHistory(duplicate, actualBinding), /mismatch/);
+  const future = structuredClone(archive); future.claims.at(-1).blockNumber = archive.verification.blockNumber + 1;
+  assert.throws(() => validateCampaignHistory(future, actualBinding), /mismatch/);
+});
+
+test('history is a distinct read-only region on home, gift listing and campaign detail, never a claim action', () => {
+  const app = fs.readFileSync(new URL('./src/app.mjs', import.meta.url), 'utf8');
+  assert.ok(app.includes('appendCampaignHistory(main, true)'));
+  assert.equal((app.match(/appendCampaignHistory\(app\)/g) || []).length, 2);
+  const renderer = fs.readFileSync(new URL('./src/campaign-history.mjs', import.meta.url), 'utf8');
+  for (const expected of ['全部领取完成', '全部 66 笔成功领取记录', '66 名独立真人', '/campaign/history.json', 'https://bscscan.com/tx/'])
+    assert.ok(renderer.includes(expected), expected);
+  for (const forbidden of ['createWalletClient(', '.sendTransaction(', '.writeContract(', 'campaignPrompt(', '复制领取口令', '.innerHTML'])
+    assert.ok(!renderer.includes(forbidden), forbidden);
+  assert.ok(renderer.includes("region.dataset.source = 'live'"));
+  assert.ok(renderer.includes('temporarily unavailable'));
 });

@@ -1,4 +1,7 @@
 const dictionary = new Map([
+  ["暂无进行中的公开红包", "No active public gifts"],
+  ["已结束活动保留在下方历史记录中。请不要向陌生地址转账。", "Completed campaigns remain in the history below. Do not transfer funds to unknown addresses."],
+  ["进行中的红包每 15 秒刷新；已结束活动保留在下方历史记录中。", "Active gifts refresh every 15 seconds; completed campaigns remain in the history below."],
   ["消息", "Messages"],
   ["私信", "Messages"],
   ["交换", "Exchange"],

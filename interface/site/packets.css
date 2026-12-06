@@ -439,3 +439,40 @@
     animation: none;
   }
 }
+
+/* Completed campaign evidence is separate from claimable gifts and fictional examples. */
+.campaign-history-region { margin: 30px 0; min-width: 0; }
+.campaign-history { overflow: hidden; position: relative; border: 1px solid #cbd5c8; border-radius: 24px; background: linear-gradient(130deg,#f6f8ec,#e8f0e5); padding: clamp(20px,3vw,38px); color: #20362a; }
+.history-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.history-eyebrow { letter-spacing: .16em; font-size: 10px; font-weight: 700; }
+.history-badge { border-radius: 30px; background: #254b36; color: #eef4d0; padding: 8px 12px; font-size: 11px; }
+.history-title { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin: 28px 0; }
+.history-title h2 { font-size: clamp(23px,3vw,36px); line-height: 1.2; margin: 0 0 10px; letter-spacing: -.04em; }
+.history-title p,.history-completed { font-size: 12px; line-height: 1.7; opacity: .8; }
+.history-seal { flex-shrink: 0; display: grid; place-content: center; background: #d7e98f; border: 1px solid #c0d276; border-radius: 50%; width: 90px; height: 90px; font-size: 20px; font-weight: 800; transform: rotate(-10deg); }
+.history-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.history-metrics > div { padding: 12px 0; border-top: 1px solid #bac9b9; display: flex; flex-direction: column; gap: 7px; }
+.history-metrics strong { font-size: clamp(30px,4vw,46px); letter-spacing: -.05em; line-height: 1; }
+.history-metrics span { font-size: 12px; }
+.history-progress { height: 6px; background: #dce7cf; border-radius: 9px; overflow: hidden; margin: 14px 0 0; }
+.history-progress span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg,#517348,#b0c95e); }
+.history-links { display: flex; flex-wrap: wrap; gap: 12px 22px; font-size: 12px; font-weight: 650; margin: 20px 0; }
+.history-links a { color: #254b36; text-underline-offset: 4px; }
+.history-disclosure,.history-evidence { font-size: 11px; line-height: 1.8; color: #4d6350; }
+.history-receipts { border-top: 1px solid #bdcdbb; padding-top: 14px; margin: 18px 0; }
+.history-receipts summary { cursor: pointer; font-size: 13px; font-weight: 650; padding: 6px 0; }
+.history-receipt-list { list-style: none; padding: 0; margin: 10px 0 0; max-height: 420px; overflow: auto; scrollbar-width: thin; }
+.history-receipt { display: grid; grid-template-columns: 25px minmax(130px,1fr) minmax(140px,1fr) 70px; gap: 10px; align-items: center; border-top: 1px solid #cfdbca; padding: 12px 0; font-size: 11px; }
+.history-order { color: #64815b; font-variant-numeric: tabular-nums; }
+.history-receipt a { color: #254b36; font-family: ui-monospace,monospace; overflow-wrap: anywhere; }
+.history-receipt-status { color: #3a643c; text-align: right; }
+.history-evidence { margin-bottom: 0; }
+@media (max-width: 600px) {
+  .history-title { gap: 12px; }
+  .history-seal { width: 64px; height: 64px; font-size: 14px; }
+  .history-eyebrow { font-size: 8px; }
+  .history-receipt { grid-template-columns: 20px minmax(0,1fr) 64px; gap: 8px; }
+  .history-receipt-time { grid-column: 2; font-size: 10px; }
+  .history-receipt a { grid-column: 2; }
+  .history-receipt-status { grid-column: 3; grid-row: span 2; }
+}
