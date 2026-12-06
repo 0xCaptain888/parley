@@ -1,0 +1,51 @@
+{
+  "source": "Transcribed from authenticated Aliyun browser command results; credentials stayed on server.",
+  "activationCommandId": "t-jpn758shtai7i80",
+  "activationExitCode": 0,
+  "finalReadonlyCommandId": "t-jpn758swj5htlog",
+  "finalReadonlyExitCode": 0,
+  "activation": {
+    "status": "statistics-campaign-published-and-readback-verified",
+    "commit": "f53c20afb722a47deb3bdcb3659259ac3bb87633",
+    "observedAt": 1796538801,
+    "releaseIndexSha256": "8d8e7c2c23302e62e5d7aa542fbfcf512f3a64e164091599e20bb97e19dda394",
+    "frontendSourceSha256": "f63de56dfa49409e53ba0ba22c4745ed8feee02414a4b380b2e1d207d981b5ff",
+    "installerExit": 1,
+    "formalHostingMonitorStatus": "failed",
+    "warningCodes": [
+      "BOARD_RECORDED_OPEN",
+      "FORMAL_HTTP_FAILED",
+      "PRICES_FRESH",
+      "PUBLIC_PACKET_TODAY",
+      "QUEUE_RESPONSE_SLA"
+    ],
+    "continuousHealthyAcceptancePassed": false,
+    "timers": {
+      "parley-stats-publication.timer": true,
+      "parley-monitor.timer": true
+    },
+    "pendingPublication": false,
+    "walletAccess": false,
+    "transactions": 0,
+    "dnsChanged": false
+  },
+  "publication": {
+    "status": "published-and-readback-verified",
+    "checkedAt": 1796538785
+  },
+  "providerDeployment": {
+    "id": "4c832fb6-b0a5-4b2d-a092-961d1d64f661",
+    "created": "2026-12-06T06:33:12.127782Z",
+    "url": "https://4c832fb6.parley-staging.pages.dev",
+    "environment": "production",
+    "status": "success"
+  },
+  "finalState": {
+    "pending": false,
+    "lock": false,
+    "timers": {
+      "parley-stats-publication.timer": true,
+      "parley-monitor.timer": true
+    }
+  }
+}

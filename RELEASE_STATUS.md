@@ -5,6 +5,10 @@ the November 22-27 preparation documents. It does not rewrite their evidence.
 
 ## 中文
 
+### 最新补齐 · 2026-12-06 · 统计页已同步活动历史
+
+`/stats` 现独立显示 66 笔领取、66 个钱包、66 次领取同笔开通信箱、剩余 0，累计和逐小时图表来自真实归档时间。原合约统计独立保留，不混加人数或比例。云端自动发布基线和两个定时器已同步；41 个不可变文件、13 个路由、8 个私密路径 404、5 个统计页回归场景及一次未拦截公网观察通过。既有正式监控告警仍保留。本次无钱包、交易或 DNS 操作。见[统计发布证据](deployments/statistics-campaign-20261206/)。
+
 ### 最新状态 · 2026-12-06 · 活动全部领取并归档
 
 - 首次见面礼 #1 的 66 份等额红包已全部领取；66 笔成功回执、66 个领取钱包，领取交易同笔开通 66 个活动信箱，剩余 0 份。钱包数不是独立真人数或参赛门槛证明。
@@ -62,6 +66,10 @@ the November 22-27 preparation documents. It does not rewrite their evidence.
 [本期范围决定](docs/current-scope.json)。不将上述缺件或取消项标记为已通过。
 
 ## English
+
+### Latest correction · December 6, 2026 · Campaign statistics published
+
+`/stats` separately displays 66 successful claims, 66 distinct claim wallets, 66 mailboxes opened in claim transactions and zero remaining shares, with receipt-timestamp-based cumulative/hourly charts. Original-contract statistics and denominators remain independent. The matching scheduled publisher baseline and both timers are active. Independent readback verified 41 immutable files, 13 routes and eight private-path 404s; five statistics regression cases and an unintercepted live-page observation pass. Existing formal-monitor warnings remain unresolved. No wallet, transaction or DNS changes. See [statistics publication evidence](deployments/statistics-campaign-20261206/).
 
 ### Current status · December 6, 2026 · All gifts claimed and archived
 

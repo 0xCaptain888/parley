@@ -1,6 +1,6 @@
 # Campaign statistics visibility correction / 活动统计补齐
 
-Status: **prepared and locally tested; not yet published**.
+Status: **published and independently read back**, December 6, 2026. Deployment `4c832fb6-b0a5-4b2d-a092-961d1d64f661`; source commit `f53c20afb722a47deb3bdcb3659259ac3bb87633`.
 
 ## Root cause
 
@@ -19,3 +19,14 @@ The mutable public `stats.json` is actively updated by the original-contract col
 See `local-browser.json` for bilingual desktop/mobile, source-failure, malformed-history and wrong-original-contract browser scenarios. Original statistics are explicitly **synthetic fixtures** for regression; campaign data comes from the existing independently checked archive. These are not new mainnet or financial acceptance tests.
 
 The fixed release inventory and runtime replacement must be installed together so the scheduled publisher cannot revert the UI. Activation must stop on existing unresolved publication, verify exact new upload/runtime/public hashes, then restore the original timer state. Existing formal monitor failures remain failed, never marked passed by this fix. No wallet, signing, transaction, DNS or funding-policy operation is included.
+
+## Publication evidence
+
+- `cloud-activation.json`: authenticated cloud command/report and provider deployment receipt; both original timers active, no unresolved publication or lock. The installer HTTP-monitor failure remains explicit.
+- `public-readback.json`: independent workstation readback of 41 immutable files, 13 routes and eight private-path 404s; original statistics block 137715438, age 193 seconds.
+- `public-browser.json` and `stats-0.png` through `stats-4.png`: five public-origin bilingual/responsive/error-isolation regression cases; original statistics are explicitly synthetic fixtures.
+- `local-browser.json` and `local-stats-0.png` through `local-stats-4.png`: preserved pre-publication regression output.
+- `public-live-observation.json`: separate, unintercepted CUA inspection of actual public values.
+- `previous-deployment.json`, `previous-release-index.json` and `prepared-release.json`: unchanged historical preparation/baseline evidence, not a claim that the new release remains pending.
+
+117 interface tests, six publisher tests, ten activation/recovery tests and seven documentation tests pass. No financial operation or new mainnet acceptance transaction was performed. This publication does not pass or suppress existing operations alerts.

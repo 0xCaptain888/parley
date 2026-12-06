@@ -142,6 +142,7 @@ Default source configuration stays unconfigured. The mainnet overlay is [`deploy
 
 - **Recorded**: [20 functional scenarios](docs/acceptance-record.en.md) with provenance and missing originals identified; the strict original-order validator has not passed.
 - **Published**: bilingual UI, all 66 claim records and matching cloud publisher baseline; 41 immutable resources, 13 routes and seven browser cases checked.
+- **Statistics corrected**: [campaign statistics](https://parley-staging.pages.dev/stats?lang=en) separately show 66 actual claims and receipt-based timing, without merging original inbox denominators; [publication checks](deployments/statistics-campaign-20261206/).
 - **Still limited**: formal cloud HTTP monitoring remains failed. Sustained healthy operations, random allocation and keyring service/reboot-recovery acceptance are excluded, not passed.
 - **Not inflated**: automated structured-workflow tests are not evidence that all 66 wallets collaborated or represent independent people. Claims do not replace interviews, retention or genuine wallet video.
 

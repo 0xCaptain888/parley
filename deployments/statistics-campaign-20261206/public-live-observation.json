@@ -1,0 +1,26 @@
+{
+  "source": "Unintercepted public page inspected through CUA accessibility tree; not the synthetic regression browser fixtures.",
+  "origin": "https://parley-staging.pages.dev/stats",
+  "pageCheckedAt": "2026-12-06T14:38:15+08:00",
+  "campaign": {
+    "successfulClaims": 66,
+    "distinctClaimWallets": 66,
+    "mailboxesOpenedInClaimTransactions": 66,
+    "remaining": 0,
+    "archivedSnapshotBlock": 137705210,
+    "completedAt": "2026-12-06T13:10:05+08:00",
+    "uniqueHumansVerified": false
+  },
+  "originalContract": {
+    "displayedSeparately": true,
+    "block": 137715438,
+    "snapshotTime": "2026-12-06T14:32:13+08:00",
+    "membersExcludingTeamAndResidents": 1
+  },
+  "examples": {
+    "separateAndExplicitlyFictional": true
+  },
+  "walletAccess": false,
+  "transactions": 0,
+  "dnsChanged": false
+}
