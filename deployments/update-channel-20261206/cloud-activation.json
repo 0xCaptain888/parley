@@ -1,0 +1,26 @@
+{
+  "status": "channel-published-and-prior-timers-restored",
+  "executionId": "t-jpn75982tc0qwow",
+  "executionStartedAt": "2026-12-06T17:27:36+08:00",
+  "executionCompletedAt": "2026-12-06T17:28:03+08:00",
+  "exitCode": 0,
+  "reconciled": true,
+  "published": true,
+  "releaseCommit": "8cbe9fe8b36d2865692d7a783a1fb8f2a7e23e70",
+  "activationScriptCommit": "02683b9506fe8695e485b805bd83b7abb415b012",
+  "releaseIndexSha256": "8dfef4c358587c5c7b3f89fb239e60a8c41c86638b423257191f08d51b60b08e",
+  "frontendSourceSha256": "87881a151df54da976b7225a2ab547e94f11e680729a1353bedb25256bf16896",
+  "installerExit": 1,
+  "installerStopReason": "New UI hosting check failed",
+  "independentActivationReadbackPassed": true,
+  "formalHostingMonitorStatus": "failed",
+  "continuousHealthyAcceptancePassed": false,
+  "timers": {
+    "parley-stats-publication.timer": true,
+    "parley-monitor.timer": true
+  },
+  "pendingPublication": false,
+  "walletAccess": false,
+  "transactions": 0,
+  "dnsChanged": false
+}

@@ -1,0 +1,52 @@
+{
+  "status": "readonly-final-channel-state",
+  "executionId": "t-jpn7598gt0qnugw",
+  "observedAt": "2026-12-06T09:31:57.350Z",
+  "pending": false,
+  "lock": false,
+  "lastSuccess": {
+    "status": "published-and-readback-verified",
+    "publicUpload": true,
+    "publicationDigest": "0cefbf011becd53f15f94d9c9a18a5344e9f31ea36cd49677d882e86714a7ec7",
+    "statisticsBlock": 137738408,
+    "checkedAt": 1796549268
+  },
+  "runtimeHashes": {
+    "publisher.mjs": "a7bfac7bfb6d4e7500e031c58cb387add1e50607d0055b17deae98722df92887",
+    "formal-monitor.mjs": "1fc1fa71c8e916bbf42f4b51c399cb52d06dcd72b671e187166eb42a1cfca7d6",
+    "site/index.html": "7b64192a70f9f904f120c040a76e18b1781fdf231f4ef99d964a490da4ee3bca",
+    "site/campaign/history.json": "525cfebb06224268a308c035f78d8729baf4eb6c6cd01f2a1104b4342d84b8ea"
+  },
+  "timers": {
+    "parley-stats-publication.timer": {
+      "ActiveState": "active",
+      "SubState": "waiting"
+    },
+    "parley-monitor.timer": {
+      "ActiveState": "active",
+      "SubState": "waiting"
+    }
+  },
+  "hostingMonitor": {
+    "status": "failed",
+    "checkedAt": "2026-12-06T09:28:00.601Z",
+    "failedChecks": [
+      {
+        "path": "/assets/parley-bgm-wednesday-night.mp3",
+        "reason": "HTTP status, artifact, header, size or freshness check failed"
+      }
+    ],
+    "otherReturnedChecks": "passed",
+    "conclusionUnmodified": true
+  },
+  "warningCodes": [
+    "BOARD_RECORDED_OPEN",
+    "FORMAL_HTTP_FAILED",
+    "PRICES_FRESH",
+    "PUBLIC_PACKET_TODAY",
+    "QUEUE_RESPONSE_SLA"
+  ],
+  "walletAccess": false,
+  "transactions": 0,
+  "dnsChanged": false
+}

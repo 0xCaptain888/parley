@@ -118,7 +118,7 @@
     "deployments/submission-20261206/support-request-receipt.json": "380c11213fc09f83dbab473baee2f0da5bfb194f0297a2b67cfb815d99cad01b",
     "deployments/update-channel-20261206/prepared-release.json": "de022c13243857f1847de011c5179fc2f6d884ab008052cf0a069691feffcd9d",
     "deployments/update-channel-20261206/previous-release-index.json": "8d8e7c2c23302e62e5d7aa542fbfcf512f3a64e164091599e20bb97e19dda394",
-    "deployments/update-channel-20261206/README.md": "55aa7f18c5bf411441d63a60a2ac1827a1eefc281b2f8f1478b68d69e6afd7b9",
+    "deployments/update-channel-20261206/README.md": "59d674f61d8cef0b1ea24caacec8dbcc0cced79a33f8d34699f28afbb9c5cbf9",
     "docs/acceptance-handoff.md": "715b8352582190dafcc1fce114755c96b9df7f6ce2840fac5575c515c7ae9451",
     "docs/acceptance-record.en.md": "b18621bbfe9ea8efa1f1126ecda269937207361529d56d3c713fdcf4b7efed01",
     "docs/acceptance-record.zh.md": "375643b0a5b3ef7516a53d47ea2dde1f809ef7175541526ac7ad79564ce675ee",
@@ -474,7 +474,12 @@
     "web/stats/aggregate.test.mjs": "ba65c5df769a4b00601dabb8ab71c266a575e872dd775661719ba9ad2b4da6ad",
     "web/stats/collect-core.mjs": "86f54037977e7af454c7929beffb98cdaf99a79bd878956520136ae2ee7dd488",
     "web/stats/collect.mjs": "857db9bfd0018154378e870c3b211c6df2045430d88aff42b7b96ce3f39ee1db",
-    "web/stats/collect.test.mjs": "64bc42b286b14853453c98b5a41e431651c6c679a7d37914b671c920c03dd439"
+    "web/stats/collect.test.mjs": "64bc42b286b14853453c98b5a41e431651c6c679a7d37914b671c920c03dd439",
+    "deployments/update-channel-20261206/browser-observation.json": "3b14c6aec7bd6d7505aaa769c9ba6ec30d9d7efe1965bb6797aded4264736619",
+    "deployments/update-channel-20261206/cloud-activation.json": "990ddad53ec325e216c1996ee5f2e300f3f3dd11b4d895b92a9e62702af8143e",
+    "deployments/update-channel-20261206/cloud-final-state.json": "250c1a7ccd54418c981cbbd328c651b5f97bb093221f338c32a06395b29a152c",
+    "deployments/update-channel-20261206/public-readback.json": "8b5d47df7950051f17e1feedc17a57a7a54f4bb069593bd40c57de92cc292589",
+    "deployments/update-channel-20261206/reconciliation.json": "6c71e2c403789722c95cba2e811d07c9fbfbd7bd7a555354fbd3aa1c249bc3f5"
   },
   "secretMarkerScanPassed": true,
   "limitations": "Explicit file allowlist and marker checks, not a general secret-detection proof",

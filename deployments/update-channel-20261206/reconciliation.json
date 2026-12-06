@@ -1,0 +1,23 @@
+{
+  "status": "existing-statistics-upload-exactly-reconciled",
+  "observedAt": 1796549257,
+  "deploymentId": "aa921d2a-0e3d-4505-90e5-9d6f58d626f8",
+  "deploymentCreatedOn": "2026-12-06T08:06:42.770434Z",
+  "pendingSha256": "36a762657f5633e87424be14ce709411b66aedf40a2625740e145501a4e03c79",
+  "publicationDigest": "c662865f505282571e0b3ecbbe18b4b5c050baa54e02d29545ea96a519eab5e8",
+  "filesVerified": 44,
+  "repeatUploads": 0,
+  "candidateDirectoryPreserved": "candidate-e7995637-767d-4a28-abc1-62e7458b7b4c",
+  "pendingArchive": "reconciled-pending-update-channel-20261206.json",
+  "readbackOrigins": [
+    "https://parley-staging.pages.dev",
+    "https://aa921d2a.parley-staging.pages.dev"
+  ],
+  "readbackFileHashes": {
+    "index.html": "dffd42ffd227b519eb5393398fc1ff64e398abd06f442cbd3ba10bba59b92d26",
+    "stats.json": "faece07e7b49ac7c8401d02d6b27e79662f55f4011c61bb1659d2283f08a9319",
+    "release-manifest.json": "afde387ec9aab247b28011454269aac4533212464616e587ade22126e65b6c92",
+    "campaign/history.json": "525cfebb06224268a308c035f78d8729baf4eb6c6cd01f2a1104b4342d84b8ea"
+  },
+  "note": "index.html bytes fetched from canonical /, not the redirecting /index.html path."
+}

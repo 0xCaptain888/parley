@@ -1,0 +1,13 @@
+{
+  "status": "public-homepage-observed",
+  "observedAt": "2026-12-06T17:30:55+08:00",
+  "url": "https://parley-staging.pages.dev/",
+  "headerX": "https://x.com/0xCaptain888",
+  "footerX": "https://x.com/0xCaptain888",
+  "historyVisible": true,
+  "successfulClaimsDisplayed": 66,
+  "claimWalletsDisplayed": 66,
+  "remainingDisplayed": 0,
+  "fictionalExamplesSeparatelyLabeled": true,
+  "walletConnected": false
+}
