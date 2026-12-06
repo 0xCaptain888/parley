@@ -1,0 +1,45 @@
+{
+  "source": "Transcribed from Aliyun command results observed through authenticated browser UI; no credentials copied.",
+  "activationCommandId": "t-jpn758pwjjfvdog",
+  "finalReadonlyCommandId": "t-jpn758q643rn4lc",
+  "activation": {
+    "status": "history-published-and-readback-verified",
+    "observedAt": 1796537059,
+    "commit": "a8cd63ffb899b8d61bffa6cbe3b3d6b7c2e2108c",
+    "releaseIndexSha256": "40305bce2f6ff444e55e655db8b8920e23671a56e66ee1a89b18541e74419003",
+    "frontendSourceSha256": "36b41a456444d4edd4538121d1ea2889018dc2cb5ef54903948b298177fd63fb",
+    "historySha256": "525cfebb06224268a308c035f78d8729baf4eb6c6cd01f2a1104b4342d84b8ea",
+    "installerExit": 1,
+    "formalHostingMonitorStatus": "failed",
+    "businessWarningCodes": [
+      "BOARD_RECORDED_OPEN",
+      "FORMAL_HTTP_FAILED",
+      "PRICES_FRESH",
+      "PUBLIC_PACKET_TODAY",
+      "QUEUE_RESPONSE_SLA"
+    ],
+    "continuousHealthyAcceptancePassed": false,
+    "timers": {
+      "parley-stats-publication.timer": true,
+      "parley-monitor.timer": true
+    },
+    "pendingPublication": false,
+    "walletAccess": false,
+    "transactions": 0,
+    "dnsChanged": false
+  },
+  "providerDeployment": {
+    "id": "09cf335a-ae6b-4b04-b7a9-820a443f2ad1",
+    "created": "2026-12-06T06:04:11.253485Z",
+    "url": "https://09cf335a.parley-staging.pages.dev",
+    "environment": "production",
+    "status": "success"
+  },
+  "finalState": {
+    "pending": false,
+    "lock": false,
+    "timersActive": true
+  },
+  "publicationDigest": "7bf3c5f052974b6a20b104e5a66080ebbe126afff13fef1cee51d43c82046eb2",
+  "statisticsBlock": 137711389
+}

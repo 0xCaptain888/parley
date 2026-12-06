@@ -1,0 +1,70 @@
+{
+  "origin": "https://parley-staging.pages.dev",
+  "rpc": "synthetic read-only regression fixtures; canonical evidence captured independently",
+  "cases": [
+    {
+      "route": "/",
+      "width": 1440,
+      "en": false,
+      "rpcUnavailable": false,
+      "verifiedRows": 66,
+      "noClaimAction": true,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "en": true,
+      "rpcUnavailable": false,
+      "verifiedRows": 66,
+      "noClaimAction": true,
+      "overflow": false
+    },
+    {
+      "route": "/packets",
+      "width": 390,
+      "en": false,
+      "rpcUnavailable": false,
+      "verifiedRows": 66,
+      "noClaimAction": true,
+      "overflow": false
+    },
+    {
+      "route": "/packets",
+      "width": 1440,
+      "en": true,
+      "rpcUnavailable": false,
+      "verifiedRows": 66,
+      "noClaimAction": true,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "en": false,
+      "rpcUnavailable": true,
+      "verifiedRows": 66,
+      "noClaimAction": true,
+      "overflow": false
+    },
+    {
+      "route": "/packets",
+      "width": 390,
+      "en": true,
+      "rpcUnavailable": true,
+      "verifiedRows": 66,
+      "noClaimAction": true,
+      "overflow": false
+    },
+    {
+      "route": "/campaign/p/1",
+      "width": 1440,
+      "en": false,
+      "rpcUnavailable": false,
+      "verifiedRows": 66,
+      "noClaimAction": true,
+      "overflow": false
+    }
+  ],
+  "invalidEvidenceRejected": true
+}

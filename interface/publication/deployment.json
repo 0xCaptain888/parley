@@ -1,36 +1,29 @@
 {
   "schemaVersion": 1,
   "status": "published-and-public-readback-verified",
-  "checkedAt": "2026-12-05T13:53:43.574Z",
+  "checkedAt": "2026-12-06T06:05:24.400Z",
   "project": "parley-staging",
   "origin": "https://parley-staging.pages.dev",
   "shareUrl": "https://parley-staging.pages.dev/campaign/p/1",
-  "sourceCommit": "97591826073c719feb7b47b177be2379d0e5fa60",
-  "deploymentId": null,
-  "deploymentIdNote": "New provider deployment ID was not independently retrieved; old deployment IDs must not be reused.",
-  "releaseIndexSha256": "5fd51b687d62d62fdc49ccdaa583209041558ff966774396e7f886b94afbdbf6",
-  "frontendSourceSha256": "4e8a80c731693722f23792a7707599d3d99ec94672e6886eb765f4038ca2db25",
-  "publicFileCount": 43,
+  "sourceCommit": "a8cd63ffb899b8d61bffa6cbe3b3d6b7c2e2108c",
+  "deploymentId": "09cf335a-ae6b-4b04-b7a9-820a443f2ad1",
+  "deploymentIdNote": "Independently retrieved from Cloudflare deployments through an authenticated server-side read-only request.",
+  "releaseIndexSha256": "40305bce2f6ff444e55e655db8b8920e23671a56e66ee1a89b18541e74419003",
+  "frontendSourceSha256": "36b41a456444d4edd4538121d1ea2889018dc2cb5ef54903948b298177fd63fb",
+  "publicFileCount": 44,
   "verification": {
-    "unitTests": 110,
+    "unitTests": 112,
     "publisherTests": 6,
-    "recoveryTests": 6,
-    "immutableFilesFetched": 40,
+    "recoveryTests": 9,
+    "immutableFilesFetched": 41,
     "routesFetched": 13,
     "privatePathsReturned404": 8,
-    "publicBrowserChecks": 6,
-    "browserCases": [
-      "Desktop Chinese homepage shows live campaign gift",
-      "Mobile English homepage shows live campaign gift",
-      "Mobile Chinese public gift list shows live campaign gift",
-      "Desktop English public gift list shows live campaign gift",
-      "Campaign gift remains visible under simulated legacy-RPC failure",
-      "Isolated campaign details and helper-bound copy prompt remain correct"
-    ],
-    "statisticsBlockAtUpload": 137581196,
-    "statisticsBlockAtReadback": 137581869,
-    "statisticsAdvancedSinceUpload": true,
-    "statisticsAgeSecondsAtReadback": 198
+    "publicBrowserChecks": 7,
+    "invalidHistoryRejected": true,
+    "browserRpc": "synthetic read-only fixtures; mainnet archive collected and checked independently",
+    "statisticsBlockAtUpload": 137711389,
+    "statisticsBlockAtReadback": 137711389,
+    "statisticsAgeSecondsAtReadback": 213
   },
   "statisticsAndMonitorTimersActive": true,
   "pendingPublication": false,
@@ -38,7 +31,6 @@
   "formalMonitorWarningCodes": [
     "BOARD_RECORDED_OPEN",
     "FORMAL_HTTP_FAILED",
-    "FORMAL_PUBLIC_BUNDLE_OR_STATISTICS_INVALID",
     "PRICES_FRESH",
     "PUBLIC_PACKET_TODAY",
     "QUEUE_RESPONSE_SLA"
@@ -57,10 +49,18 @@
     "independentAudit": false,
     "explorerSourceVerified": false
   },
-  "scope": "Show actual live campaign gift cards on homepage and public gift list without changing original mailbox/history, helpers or original-contract metrics. New publisher/monitor inventory baseline installed and both existing timers restored. No wallet access, signing, transaction, DNS, private-permission or business-policy changes. Formal cloud HTTP monitor remains failed.",
+  "scope": "Retain all 66 verified completed campaign claim records on homepage, public gift list and campaign detail. Original mailbox, helpers and original-contract metrics unchanged. New publisher/monitor inventory baseline installed and both existing timers restored. No wallet access, signing, transactions, DNS, private-permission or business-policy changes. Formal cloud HTTP monitor remains failed.",
   "walletAccess": false,
   "transactions": 0,
   "dnsChanged": false,
-  "evidenceDirectory": "deployments/home-campaign-20261205",
-  "sourceNote": "Installer published once and independently read back the new interface; its later formal hosting-monitor check failed. Exact installed file hashes and successful publisher receipt were checked before restoring timers without uploading again. Authenticated cloud observations and independent workstation HTTP/browser checks are recorded separately."
+  "evidenceDirectory": "deployments/campaign-history-20261206",
+  "sourceNote": "Installer published once and independently read back the new interface; its later formal hosting-monitor check failed. Exact installed file hashes and successful publisher receipt were checked before restoring timers without uploading again. Authenticated cloud observations and independent workstation HTTP/browser checks are recorded separately.",
+  "campaignHistory": {
+    "status": "completed",
+    "successfulClaims": 66,
+    "distinctClaimWallets": 66,
+    "uniqueHumansVerified": false,
+    "archiveSha256": "525cfebb06224268a308c035f78d8729baf4eb6c6cd01f2a1104b4342d84b8ea",
+    "completedAt": 1796533805
+  }
 }

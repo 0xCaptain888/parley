@@ -1,0 +1,37 @@
+{
+  "status": "public-files-and-routes-verified",
+  "observedAt": "2026-12-06T06:05:24.400Z",
+  "origin": "https://parley-staging.pages.dev",
+  "frontendSourceSha256": "36b41a456444d4edd4538121d1ea2889018dc2cb5ef54903948b298177fd63fb",
+  "immutableFilesVerified": 41,
+  "routesVerified": [
+    "/",
+    "/packets",
+    "/p/1",
+    "/board",
+    "/stats",
+    "/docs",
+    "/messages",
+    "/messages?lang=en",
+    "/campaign",
+    "/campaign/packets",
+    "/campaign/p/1",
+    "/campaign/p/1?lang=en",
+    "/campaign/docs"
+  ],
+  "privatePathsReturned404": [
+    "/.env",
+    "/.git/config",
+    "/bridge/server.mjs",
+    "/api/chat",
+    "/helper/state/keys.json",
+    "/campaign/.env",
+    "/campaign/helper/state/keys.json",
+    "/campaign/config.local.json"
+  ],
+  "statisticsAgeSeconds": 213,
+  "statisticsBlock": 137711389,
+  "walletAccess": false,
+  "transactions": 0,
+  "dnsChanged": false
+}
