@@ -5,6 +5,7 @@ const sha=b=>createHash('sha256').update(b).digest('hex'),read=p=>JSON.parse(fs.
 const run=args=>spawnSync(args[0],args.slice(1),{encoding:'utf8',timeout:360000,maxBuffer:1048576});
 const active=t=>run(['systemctl','is-active','--quiet',t]).status===0;
 async function download(url){const r=await fetch(url,{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(60000)});assert.equal(r.status,200);const b=Buffer.from(await r.arrayBuffer());assert.ok(b.length>0&&b.length<=20*1024*1024);return b;}
+export function publicFileUrl(name){return pinned.origin+'/'+(name==='index.html'?'':name);}
 export function checkActivation(last,manifest,pending,started){
  assert.equal(pending,false,'Unresolved upload; do not retry');assert.equal(last.status,'published-and-readback-verified');assert.equal(last.publicUpload,true);assert.ok(last.checkedAt>=started,'Stale upload receipt');
  assert.equal(manifest.frontendSourceSha256,pinned.frontend);assert.equal(manifest.files['campaign/history.json'].sha256,pinned.history);
@@ -30,7 +31,7 @@ export async function main(){
   for(const[n,d]of Object.entries(release.files))if(!['site/stats.json','site/release-manifest.json'].includes(n))assert.equal(sha(fs.readFileSync(path.join(root,n))),d,'Installed artifact drift');
   const remote=JSON.parse(await download(pinned.origin+'/release-manifest.json?channel-final='+randomUUID()));checkActivation(last,remote,false,started);
   for(const[n,m]of Object.entries(baseline.files))if(n!=='stats.json')assert.deepEqual(remote.files[n],m);
-  for(const n of ['index.html','assets/app.js','surfaces.css','campaign/history.json'])assert.equal(sha(await download(pinned.origin+'/'+n+'?channel-final='+randomUUID())),baseline.files[n].sha256);
+  for(const n of ['index.html','assets/app.js','surfaces.css','campaign/history.json'])assert.equal(sha(await download(publicFileUrl(n)+'?channel-final='+randomUUID())),baseline.files[n].sha256);
   const html=(await download(pinned.origin+'/?channel-links='+randomUUID())).toString();assert.equal((html.match(/https:\/\/x\.com\/0xCaptain888/g)||[]).length,2);assert.ok(!html.includes('https://x.com/Parley_agent'));
   for(const t of timers)if(prior[t])assert.equal(run(['systemctl','start',t]).status,0);
   const monitor=read('/var/lib/parley-monitor/formal-latest.json');

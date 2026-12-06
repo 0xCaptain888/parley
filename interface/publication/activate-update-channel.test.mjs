@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {createHash} from 'node:crypto';import {pinned,checkActivation} from './activate-update-channel.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {createHash} from 'node:crypto';import {pinned,checkActivation,publicFileUrl} from './activate-update-channel.mjs';
 const read=p=>fs.readFileSync(new URL(p,import.meta.url));const sha=b=>createHash('sha256').update(b).digest('hex');
 test('channel activation requires a fresh exact successful upload without pending state',()=>{
  const last={status:'published-and-readback-verified',publicUpload:true,checkedAt:100},m={frontendSourceSha256:pinned.frontend,files:{'campaign/history.json':{sha256:pinned.history}}};
@@ -15,3 +15,5 @@ test('channel-only publication preserves every immutable asset except shared HTM
  assert.deepEqual(after.previousRuntime,Object.fromEntries(['publisher.mjs','formal-monitor.mjs'].map(n=>[n,before.files[n]])));
  assert.equal(sha(read('./install.py')),pinned.installer);
 });
+
+test('public HTML readback uses canonical homepage without redirect',()=>{assert.equal(publicFileUrl('index.html'),pinned.origin+'/');assert.equal(publicFileUrl('assets/app.js'),pinned.origin+'/assets/app.js');});

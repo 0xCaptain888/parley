@@ -15,10 +15,11 @@ export const pinned=Object.freeze({
  origin:'https://parley-staging.pages.dev',
  frontend:'f63de56dfa49409e53ba0ba22c4745ed8feee02414a4b380b2e1d207d981b5ff',
  history:'525cfebb06224268a308c035f78d8729baf4eb6c6cd01f2a1104b4342d84b8ea',
- activation:'7b1aa3df1855f87d3936a27a947c38872d8d835d5fe46f8f4ee6177a7837b782',
+ activation:'ce5b85ac7ad02eeade6ac6e884cd53698f0e575a35d8c03321cc313deaa818d4',
  commit:'8cbe9fe8b36d2865692d7a783a1fb8f2a7e23e70',
 });
 const sha=b=>createHash('sha256').update(b).digest('hex');
+export function publicFileUrl(origin,name){return origin+'/'+(name==='index.html'?'':name);}
 export function checkRecords(pending,previous,deployments){
  assert.equal(pending.publicationDigest,pinned.digest);assert.equal(previous.publicationDigest,pinned.previous);
  assert.equal(pending.status,'attempt-reserved');assert.equal(pending.candidateDirectory,pinned.candidate);
@@ -39,7 +40,7 @@ function save(file,value,owner){const fd=fs.openSync(file,'wx',0o600);try{fs.fch
 export async function main(){
  assert.equal(process.getuid(),0);assert.deepEqual(process.argv.slice(2),['--reconcile-pinned-then-publish-authorized-channel']);
  const state=fs.realpathSync('/var/lib/parley-stats-publication');assert.equal(state,'/var/lib/private/parley-stats-publication');
- const root='/opt/parley-stats-publication',activation='/opt/parley-update-channel-8dfef4c358587c5c.mjs';
+ const root='/opt/parley-stats-publication',activation='/opt/parley-update-channel-canonical-20261206.mjs';
  assert.equal(sha(fs.readFileSync(activation)),pinned.activation);
  const timers=['parley-stats-publication.timer','parley-monitor.timer'],prior=Object.fromEntries(timers.map(t=>[t,active(t)]));
  let fd,locked=false,reconciled=false,published=false;
@@ -64,7 +65,7 @@ export async function main(){
   }
   const publicHashes={};
   for(const origin of [pinned.origin,pinned.url])for(const n of ['index.html','stats.json','release-manifest.json','campaign/history.json']){
-   const b=await request(origin+'/'+n);assert.deepEqual(b,fs.readFileSync(path.join(site,n)),'Exact remote mismatch: '+n);publicHashes[origin+'/'+n]=sha(b);
+   const b=await request(publicFileUrl(origin,n));assert.deepEqual(b,fs.readFileSync(path.join(site,n)),'Exact remote mismatch: '+n);publicHashes[origin+'/'+n]=sha(b);
   }
   const owner=fs.statSync(path.join(state,'last-success.json')),archive=path.join(state,'reconciled-pending-update-channel-20261206.json');assert.ok(!fs.existsSync(archive));
   const evidence={status:'existing-statistics-upload-exactly-reconciled',observedAt:Math.floor(Date.now()/1000),deploymentId:deployment.id,deploymentCreatedOn:deployment.created_on,pendingSha256:sha(raw),publicationDigest:pinned.digest,publicHashes,filesVerified:Object.keys(manifest.files).length,repeatUploads:0};
