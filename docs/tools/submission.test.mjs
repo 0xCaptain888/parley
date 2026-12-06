@@ -32,3 +32,13 @@ test('submission and handoff local document links resolve',()=>{
   }
  }
 });
+test('parallel path preserves the campaign address without claiming organizer approval',()=>{
+ const s=JSON.parse(read('deployments/submission-20261206/submission-status.json'));
+ assert.equal(s.executionDecision.keepExistingCampaignAddress,true);
+ assert.equal(s.executionDecision.waitForFullMatchBeforePreparingForm,false);
+ assert.equal(s.executionDecision.discloseSimilarMatch,true);
+ assert.equal(s.executionDecision.organizerAcceptanceNotGuaranteed,true);
+ assert.equal(s.executionDecision.redeploymentAuthorized,false);
+ assert.equal(s.supportRequestSent,false);
+ assert.equal(s.ownershipSignatureSubmitted,false);
+});

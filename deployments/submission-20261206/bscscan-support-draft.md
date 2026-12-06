@@ -20,7 +20,7 @@ The code page shows a Similar Match. The normal Verify & Publish page disables t
 
 We have the full Solidity Standard JSON input and complete ABI-encoded constructor arguments. We wish to verify this deployment's own creation bytecode and constructor arguments as a full/exact match without changing the on-chain address or existing activity history.
 
-Because this was created through a CREATE2 factory, please advise what ownership/authorship proof you accept and how the project author's BscScan account can be enabled for re-verification. We have not yet completed BscScan account ownership verification and do not claim that it has been approved.
+Because this was created through a CREATE2 factory, please advise what ownership/authorship proof you accept and how the project author's BscScan account can be enabled for re-verification. The signed-in ownership page recognizes Contract Creator `0xb550e4cc7271bdbc722427057003410aec9fc2f4` and provides a plain-text ownership challenge. The creator uses Binance Agentic Wallet, whose documented CLI supports EIP-712 typed-data signing, not EIP-191 personal_sign. No ownership signature has been submitted. Please advise an accepted alternative proof method and enable re-verification after the required checks. We do not claim ownership verification has been approved.
 
 Please let us know the correct procedure. Thank you.
 

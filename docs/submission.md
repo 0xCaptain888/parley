@@ -25,6 +25,8 @@ Parley is an Agent ID social and collaboration application on BSC. Users connect
 | 66 份活动红包 / Campaign | [`0x46e70f71565e7be50f7365c92288844990a22d3a`](https://bscscan.com/address/0x46e70f71565e7be50f7365c92288844990a22d3a#code) | **Similar Match**；Exact Match 重验证入口受限，未声称升级成功 |
 | 原业务、双用户功能记录 / Original business | [`0x374499188212a01e3614bc58afe7f71f03a3d22e`](https://bscscan.com/address/0x374499188212a01e3614bc58afe7f71f03a3d22e#code) | 已有[正式源码验证记录](../deployments/source-verification.json) |
 
+**执行决定（2026-12-06）：报名准备与 BscScan 人工核验并行，完整匹配升级不作为继续准备表单的前置条件。** 不隐瞒当前状态；官方公告未明确要求 Exact/Full Match，但这不等于主办方已接受 Similar Match。
+
 源码公开不等于安全审计。活动合约现有 Similar Match 是否满足赛事要求由主办方决定。[验证交接包](../deployments/submission-20261206/README.md)含完整编译输入和支持申请草稿；保留现有地址与 66 笔历史，不为验证重新部署。
 
 The campaign currently has a BscScan Similar Match; additional verification is disabled for the current visitor. Source visibility is not an audit. Organizer acceptance is not established. Keep both contract scopes explicit.

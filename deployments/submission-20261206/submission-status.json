@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-12-06",
-  "status": "public-materials-prepared-awaiting-account-access-and-owner-information",
+  "status": "parallel-submission-preparation-and-explorer-support",
   "formUrl": "https://www.binance.com/zh-CN/survey/fb26d2bd25e04329b1ba77c7b3811d23",
   "deadline": "2026-12-09T16:00:00+08:00",
   "publicProjectCopyPrepared": true,
@@ -22,5 +22,19 @@
   "competitionEligibilityVerified": false,
   "newTransactions": 0,
   "privateInformationPublished": false,
-  "scope": "Submission preparation only; no new features, redeployment, wallet operation, DNS or service changes."
+  "scope": "Submission preparation only; no new features, redeployment, wallet operation, DNS or service changes.",
+  "executionDecision": {
+    "authority": "Direct project-owner instruction: proceed with routes 1 and 3",
+    "keepExistingCampaignAddress": true,
+    "waitForFullMatchBeforePreparingForm": false,
+    "discloseSimilarMatch": true,
+    "organizerAcceptanceNotGuaranteed": true,
+    "redeploymentAuthorized": false
+  },
+  "bscscanAccountLoginObserved": true,
+  "binanceFormLoginObserved": false,
+  "ownershipChallengeAvailable": true,
+  "ownershipSignatureSubmitted": false,
+  "supportFormPreparedInBrowser": true,
+  "supportContactTransmissionApproved": false
 }
