@@ -1,9 +1,20 @@
 # Release Status / 交付状态
 
-Updated: 2026-12-05. This page supersedes the historical progress statements in
+Updated: 2026-12-06. This page supersedes the historical progress statements in
 the November 22-27 preparation documents. It does not rewrite their evidence.
 
 ## 中文
+
+### 最新状态 · 2026-12-06 · 活动全部领取并归档
+
+- 首次见面礼 #1 的 66 份等额红包已全部领取；66 笔成功回执、66 个领取钱包，领取交易同笔开通 66 个活动信箱，剩余 0 份。钱包数不是独立真人数或参赛门槛证明。
+- 两个 RPC 在区块 137705210 核对活动存储，逐笔核对规范事件及成功回执；采集时 64 个确认。全部领完时间：2026-12-06 13:10:05 UTC+8。
+- 首页、红包列表和活动详情已覆盖公网并保留全部领取历史；云端统计发布基线已同步，原两个定时器恢复，无未对账发布。
+- 公网回读核验 41 个不可变文件、13 个路由、8 个私密路径 404；7 个中英文桌面/手机浏览器场景通过。浏览器 RPC 是明确标记的合成回归数据，不冒充额外主网验证。
+- 正式云端 HTTP 监控仍失败，未宣称持续健康验收通过。安装器在该检查退出 1；恢复脚本独立核验新版本上传及资源后才恢复定时器。
+- GitHub 首屏、中英文说明、证据中心、可复现账本及图表已按真实数据重构。仅更新文档；未改变合约、固定 helper、钱包策略或公网应用包。
+
+[证据中心](docs/evidence.md) · [全部 66 笔领取](docs/campaign-history.md) · [本次发布证据](deployments/campaign-history-20261206/)。本节为最新状态；下文 11 月及 12 月 5 日发布数据是保留的历史，不是当前仍可领取的邀请。
 
 ### 历史前端发布包 · 2026-11-30
 
@@ -51,6 +62,16 @@ the November 22-27 preparation documents. It does not rewrite their evidence.
 [本期范围决定](docs/current-scope.json)。不将上述缺件或取消项标记为已通过。
 
 ## English
+
+### Current status · December 6, 2026 · All gifts claimed and archived
+
+All 66 fixed-share gifts in campaign #1 were claimed, with 66 successful receipts, 66 distinct claim wallets, 66 campaign mailboxes opened in those transactions and zero shares remaining. Wallet counts do not establish independent people or eligibility. Storage was checked on two RPCs at block 137705210 with 64 confirmations; all canonical claim events and successful receipts were matched. Completion: December 6, 2026, 13:10:05 UTC+8.
+
+Home, gift list and campaign detail now preserve the full history. Cloud publisher baseline and both timers were restored, with no unresolved publication. Public readback checked 41 immutable files, 13 routes and eight private-path 404s. Seven bilingual desktop/mobile browser cases passed using explicitly synthetic RPC regression fixtures, not additional mainnet proof.
+
+Formal cloud HTTP monitoring remains failed. The installer exited 1 at that check; the activation wrapper independently verified the actual new upload and resources before restoring timers. Sustained healthy acceptance is not passed. GitHub now presents evidence-first bilingual documentation and a reproducible ledger/graphics; this documentation revision changes no contract, pinned helper, wallet policy or published application bundle.
+
+[Evidence hub](docs/evidence.en.md) · [All 66 claims](docs/campaign-history.md) · [Publication evidence](deployments/campaign-history-20261206/). This section is current; November/December 5 entries below retain their historical scope, not an invitation to claim again.
 
 ### Historical Frontend Release · November 30
 
@@ -105,7 +126,7 @@ Genuine wallet video, growth/interviews and final submission remain separate.
 - Actual deployment fee: `0.00033493863092976 BNB`.
 - Compiler: `v0.8.24+commit.e11b9ed9`, optimizer 200, EVM Paris.
 - Application source snapshot: `91c9ee119c4636c911e0fe08b3dead402fc2dcc3137a930fe650100906696c91`.
-- Published frontend snapshot: `d52c22e87bae25aa571e8bfab9c08a09ff372ddec5d8d5fa1c2d079d4997890f`.
+- Historical November 30 frontend snapshot: `d52c22e87bae25aa571e8bfab9c08a09ff372ddec5d8d5fa1c2d079d4997890f`.
 
 The contract/helper source inputs were not changed for this documentation
 closeout. Frontend provenance is separate. BscScan exact-match verification is

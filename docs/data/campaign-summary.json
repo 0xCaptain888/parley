@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "source": "interface/site/campaign/history.json",
+  "archiveSha256": "525cfebb06224268a308c035f78d8729baf4eb6c6cd01f2a1104b4342d84b8ea",
+  "chainId": 56,
+  "contract": "0x46e70f71565e7be50f7365c92288844990a22d3a",
+  "packetId": 1,
+  "status": "completed",
+  "successfulClaims": 66,
+  "distinctClaimWallets": 66,
+  "mailboxesOpenedInClaimTransactions": 66,
+  "remainingShares": 0,
+  "firstClaimAt": "2026-12-06 10:49:13 UTC+8",
+  "completedAt": "2026-12-06 13:10:05 UTC+8",
+  "elapsedSeconds": 8452,
+  "snapshotBlock": 137705210,
+  "confirmationsAtCapture": 64,
+  "independentHumansVerified": false,
+  "competitionEligibilityVerified": false,
+  "securityAuditImplied": false,
+  "generatedFromArchivedEvidenceNotLiveQuery": true
+}

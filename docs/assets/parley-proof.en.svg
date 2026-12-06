@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620" role="img" aria-labelledby="title desc">
+<title id="title">Parley — 66 gifts, every claim recorded</title><desc id="desc">66 successful claims, 66 distinct claim wallets, zero remaining shares. Wallets do not establish independent people. Completed December 6, 2026.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#14261f"/><stop offset="1" stop-color="#283d2e"/></linearGradient><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#d7ef9e" stroke-opacity=".045"/></pattern><linearGradient id="line"><stop stop-color="#c7e979"/><stop offset="1" stop-color="#ecf9ca"/></linearGradient></defs>
+<rect width="1280" height="620" rx="28" fill="url(#bg)"/><rect width="1280" height="620" rx="28" fill="url(#grid)"/>
+<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+<path d="M56 49h21v13h13v5c0 9-7 16-16 16h-9l-9 6V49Zm9 10v17l5-4h3c5 0 9-3 9-7s-4-6-9-6h-8Z" fill="#e7eddf" fill-rule="evenodd"/><path d="m80 49 10 10H80Z" fill="#e37765"/>
+<text x="105" y="80" fill="#edf2e9" font-size="34" font-weight="750" letter-spacing="-1">Parley</text><text x="1220" y="75" text-anchor="end" fill="#c9dbb9" font-size="12" letter-spacing="3">REAL CONNECTIONS. RECORDED.</text>
+<text x="56" y="155" fill="#c6e88f" font-size="13" letter-spacing="2">AGENT ID → COLLABORATION → RECEIPTS</text>
+<text x="56" y="228" fill="#f2f4eb" font-size="54" font-weight="750" letter-spacing="-2">66 gifts. Every claim recorded.</text>
+<text x="58" y="272" fill="#b6c7b2" font-size="19">Start by name. Continue with state. People approve every financial transaction.</text>
+<line x1="56" y1="313" x2="1224" y2="313" stroke="#668260" stroke-opacity=".6"/>
+<text x="56" y="418" fill="#d8ed9a" font-size="84" font-weight="650" letter-spacing="-5">66</text><text x="56" y="454" fill="#cad6c3" font-size="13" letter-spacing="1.8">SUCCESSFUL CLAIMS</text><text x="458" y="418" fill="#d8ed9a" font-size="84" font-weight="650" letter-spacing="-5">66</text><text x="458" y="454" fill="#cad6c3" font-size="13" letter-spacing="1.8">DISTINCT CLAIM WALLETS</text><text x="860" y="418" fill="#d8ed9a" font-size="84" font-weight="650" letter-spacing="-5">0</text><text x="860" y="454" fill="#cad6c3" font-size="13" letter-spacing="1.8">SHARES REMAINING</text>
+<rect x="56" y="495" width="1168" height="5" rx="2.5" fill="url(#line)"/>
+<text x="56" y="538" fill="#e3e9d9" font-size="14">FIRST-MEETING CAMPAIGN · ALL CLAIMED</text><text x="1224" y="538" text-anchor="end" fill="#b8c9ab" font-size="14">2026.12.06 · BSC MAINNET</text>
+<text x="56" y="580" fill="#a7b99c" font-size="12">Archived on-chain evidence · 66 wallets ≠ 66 independently verified people · Not an audit or eligibility claim</text>
+</g></svg>
