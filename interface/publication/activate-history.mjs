@@ -74,14 +74,18 @@ export async function main() {
   assert.equal(process.getuid(),0);
   const [consent,commit] = process.argv.slice(2);
   assert.equal(consent,'--activate-authorized-history'); assert.match(commit,/^[a-f0-9]{40}$/);
-  const root='/opt/parley-stats-publication',state='/var/lib/parley-stats-publication';
+  const root='/opt/parley-stats-publication',state=fs.realpathSync('/var/lib/parley-stats-publication');
+  assert.equal(state,'/var/lib/private/parley-stats-publication','Unexpected systemd private state directory');
   for(const [name,digest] of Object.entries(pinned.oldRuntime))assert.equal(sha(fs.readFileSync(path.join(root,name))),digest,'Installed runtime drift');
   const base=`https://raw.githubusercontent.com/0xCaptain888/parley/${commit}/interface/`;
   const installer=await download(base+'publication/install.py'); assert.equal(sha(installer),pinned.installer);
   const releaseBytes=await download(base+'publication/release.json');assert.equal(sha(releaseBytes),pinned.release);
   const release=JSON.parse(releaseBytes);assert.deepEqual(release.previousRuntime,pinned.oldRuntime);
   const installerFile='/opt/parley-history-installer-'+pinned.release.slice(0,16)+'.py';
-  fs.writeFileSync(installerFile,installer,{flag:'wx',mode:0o600});
+  if(fs.existsSync(installerFile)) {
+    assert.equal(fs.lstatSync(installerFile).isSymbolicLink(),false);
+    assert.equal(sha(fs.readFileSync(installerFile)),pinned.installer,'Existing installer mismatch');
+  } else fs.writeFileSync(installerFile,installer,{flag:'wx',mode:0o600});
   const timers=['parley-stats-publication.timer','parley-monitor.timer'],prior=Object.fromEntries(timers.map(t=>[t,active(t)]));
   let lock,locked=false,installationStarted=false;
   const began=Math.floor(Date.now()/1000);
