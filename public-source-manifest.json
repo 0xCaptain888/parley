@@ -256,6 +256,8 @@
     "interface/publication/publisher.mjs": "a7bfac7bfb6d4e7500e031c58cb387add1e50607d0055b17deae98722df92887",
     "interface/publication/reconcile-campaign-publication.mjs": "8b097859d7de8d419487b34e5cdb3d89d7e18d6f5534a653f55603f2b8de1d97",
     "interface/publication/reconcile-campaign-publication.test.mjs": "2a90631eec3aead24fe0a1effb205bab57f21bcfd1fc3a8f4c5f24fea3e86fd7",
+    "interface/publication/reconcile-update-channel.mjs": "a6cb0b2db58d178682f9d593d7e28c4f300c933d85d33019a02b50a2c42c6ec9",
+    "interface/publication/reconcile-update-channel.test.mjs": "9502335bb8365abacc0d4a2121aacd35ba708bb4636c86221f6e04e7a2a99b90",
     "interface/publication/release.json": "8dfef4c358587c5c7b3f89fb239e60a8c41c86638b423257191f08d51b60b08e",
     "interface/publication/resume-campaign-publication.mjs": "de02ff9ae943394b496204ae129b8aa0aba7fc70dea077892539080c52a2324b",
     "interface/publication/resume-campaign-publication.test.mjs": "a06e5b5871b0c96c6c8da7607b0faf53227a4c48d512b24c354df753d278608f",
