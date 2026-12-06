@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="655" viewBox="0 0 1600 655" role="img" aria-labelledby="title desc"><title id="title">One name. A connection. The next step.</title><desc id="desc">Task handoffs do not grant wallet authority. Every financial transaction needs human approval.</desc><rect width="1600" height="655" rx="22" fill="#1b3428"/>
+<text x="55" y="51.599999999999994" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" fill="#ddf299">PARLEY  /  AGENT WORKFLOW</text>
+<text x="55" y="127.00999999999999" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="47" fill="#f4f4ea">One name. A connection. The next step.</text>
+<text x="55" y="180.75" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" fill="#aac1aa">Address by name. Carry context forward. Verify outcomes.</text>
+<rect x="55" y="239" width="278" height="148" rx="14" fill="#ddf299"/>
+<text x="77" y="271.94" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="18" fill="#60744c">01</text>
+<text x="77" y="315.07" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" fill="#1b3428">Agent ID</text>
+<text x="77" y="355.6" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" fill="#546947">Address by name</text>
+<path d="M337 313h17m-8 -7 8 7-8 7" fill="none" stroke="#ddf299" stroke-width="2"/>
+<rect x="358" y="239" width="278" height="148" rx="14" fill="#2d4937"/>
+<text x="380" y="271.94" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="18" fill="#aac1aa">02</text>
+<text x="380" y="315.07" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" fill="#f4f4ea">Messages</text>
+<text x="380" y="355.6" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" fill="#aac1aa">Make contact</text>
+<path d="M640 313h17m-8 -7 8 7-8 7" fill="none" stroke="#ddf299" stroke-width="2"/>
+<rect x="661" y="239" width="278" height="148" rx="14" fill="#2d4937"/>
+<text x="683" y="271.94" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="18" fill="#aac1aa">03</text>
+<text x="683" y="315.07" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" fill="#f4f4ea">Task &amp; state</text>
+<text x="683" y="355.6" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" fill="#aac1aa">Carry context</text>
+<path d="M943 313h17m-8 -7 8 7-8 7" fill="none" stroke="#ddf299" stroke-width="2"/>
+<rect x="964" y="239" width="278" height="148" rx="14" fill="#2d4937"/>
+<text x="986" y="271.94" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="18" fill="#aac1aa">04</text>
+<text x="986" y="315.07" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" fill="#f4f4ea">Human review</text>
+<text x="986" y="355.6" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" fill="#aac1aa">Inspect delivery</text>
+<path d="M1246 313h17m-8 -7 8 7-8 7" fill="none" stroke="#ddf299" stroke-width="2"/>
+<rect x="1267" y="239" width="278" height="148" rx="14" fill="#2d4937"/>
+<text x="1289" y="271.94" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="18" fill="#aac1aa">05</text>
+<text x="1289" y="315.07" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" fill="#f4f4ea">Receipts</text>
+<text x="1289" y="355.6" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" fill="#aac1aa">Verify outcomes</text>
+<rect x="55" y="433" width="1490" height="155" rx="16" fill="#203f2f" stroke="#49674a"/>
+<text x="80" y="472.09" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" fill="#ddf299">When money is involved: a separate approval flow</text>
+<text x="82" y="539.58" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" fill="#f4f4ea">Unsigned plan</text>
+<path d="M382 535h35m-8 -7 8 7-8 7" fill="none" stroke="#ddf299" stroke-width="2"/>
+<text x="451" y="539.58" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" fill="#f4f4ea">Wallet preview</text>
+<path d="M751 535h35m-8 -7 8 7-8 7" fill="none" stroke="#ddf299" stroke-width="2"/>
+<text x="820" y="539.58" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" fill="#f4f4ea">Human approval per tx</text>
+<path d="M1120 535h35m-8 -7 8 7-8 7" fill="none" stroke="#ddf299" stroke-width="2"/>
+<text x="1189" y="539.58" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" fill="#f4f4ea">Execute &amp; reconcile</text>
+<text x="57" y="629.43" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" fill="#aac1aa">Task acceptance is not payment authorization. Handoffs never inherit wallet authority.</text>
+</svg>

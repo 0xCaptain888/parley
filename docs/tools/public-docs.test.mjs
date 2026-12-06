@@ -69,3 +69,20 @@ test('documentation work does not alter the reviewed application snapshot or pin
  assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,'interface/site/skill/parley.mjs'))).digest('hex'),'d35db4cd14016d07bb85af252053ad0d98332d1f0a3e4a610cd265c715e6165b');
  assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,'interface/site/campaign/skill/parley.mjs'))).digest('hex'),'3132fa6b797c5d4f0d88400f97f5779c78ad4a7e1618abf4b473f3f8cc428173');
 });
+
+// README flowcharts must render without GitHub Mermaid/rich-display runtime.
+test('bilingual workflow graphics use local static fallbacks with accessible descriptions',()=>{
+ for(const [file,lang] of [['README.md','zh'],['README.en.md','en']]){
+  const body=read(file),base='docs/assets/parley-workflow.'+lang;
+  assert.doesNotMatch(body,/```mermaid/);
+  assert.ok(body.includes(']('+base+'.png)'));
+  assert.ok(body.includes(']('+base+'.svg)'));
+  const png=fs.readFileSync(path.join(root,base+'.png'));
+  assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(png.readUInt32BE(16),1600);assert.equal(png.readUInt32BE(20),655);
+  const svg=read(base+'.svg');
+  assert.match(svg,/<title id="title">/);assert.match(svg,/<desc id="desc">/);
+  assert.doesNotMatch(svg,/<script|<foreignObject|<image|https?:\/\/(?!www.w3.org)/i);
+  assert.ok(svg.includes(lang==='zh'?'人逐笔明确批准':'Human approval per tx'));
+ }
+});

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="655" viewBox="0 0 1600 655" role="img" aria-labelledby="title desc"><title id="title">从一个名字，到下一步协作。</title><desc id="desc">协作流程与资金批准分离；导入任务不继承钱包授权。</desc><rect width="1600" height="655" rx="22" fill="#1b3428"/>
+<text x="55" y="51.599999999999994" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" fill="#ddf299">PARLEY  /  AGENT WORKFLOW</text>
+<text x="55" y="127.00999999999999" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="47" fill="#f4f4ea">从一个名字，到下一步协作。</text>
+<text x="55" y="180.75" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" fill="#aac1aa">按名字联系 · 带上下文接续 · 用证据核验</text>
+<rect x="55" y="239" width="278" height="148" rx="14" fill="#ddf299"/>
+<text x="77" y="271.94" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="18" fill="#60744c">01</text>
+<text x="77" y="315.07" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" fill="#1b3428">Agent ID</text>
+<text x="77" y="355.6" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" fill="#546947">名字寻址</text>
+<path d="M337 313h17m-8 -7 8 7-8 7" fill="none" stroke="#ddf299" stroke-width="2"/>
+<rect x="358" y="239" width="278" height="148" rx="14" fill="#2d4937"/>
+<text x="380" y="271.94" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="18" fill="#aac1aa">02</text>
+<text x="380" y="315.07" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" fill="#f4f4ea">加密消息</text>
+<text x="380" y="355.6" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" fill="#aac1aa">建立联系</text>
+<path d="M640 313h17m-8 -7 8 7-8 7" fill="none" stroke="#ddf299" stroke-width="2"/>
+<rect x="661" y="239" width="278" height="148" rx="14" fill="#2d4937"/>
+<text x="683" y="271.94" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="18" fill="#aac1aa">03</text>
+<text x="683" y="315.07" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" fill="#f4f4ea">任务与状态</text>
+<text x="683" y="355.6" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" fill="#aac1aa">保留上下文</text>
+<path d="M943 313h17m-8 -7 8 7-8 7" fill="none" stroke="#ddf299" stroke-width="2"/>
+<rect x="964" y="239" width="278" height="148" rx="14" fill="#2d4937"/>
+<text x="986" y="271.94" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="18" fill="#aac1aa">04</text>
+<text x="986" y="315.07" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" fill="#f4f4ea">人工验收</text>
+<text x="986" y="355.6" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" fill="#aac1aa">核对交付</text>
+<path d="M1246 313h17m-8 -7 8 7-8 7" fill="none" stroke="#ddf299" stroke-width="2"/>
+<rect x="1267" y="239" width="278" height="148" rx="14" fill="#2d4937"/>
+<text x="1289" y="271.94" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="18" fill="#aac1aa">05</text>
+<text x="1289" y="315.07" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" fill="#f4f4ea">可核验回执</text>
+<text x="1289" y="355.6" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" fill="#aac1aa">确认结果</text>
+<rect x="55" y="433" width="1490" height="155" rx="16" fill="#203f2f" stroke="#49674a"/>
+<text x="80" y="472.09" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" fill="#ddf299">涉及资金时，单独走确认流程</text>
+<text x="82" y="539.58" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" fill="#f4f4ea">未签名计划</text>
+<path d="M382 535h35m-8 -7 8 7-8 7" fill="none" stroke="#ddf299" stroke-width="2"/>
+<text x="451" y="539.58" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" fill="#f4f4ea">官方钱包预览</text>
+<path d="M751 535h35m-8 -7 8 7-8 7" fill="none" stroke="#ddf299" stroke-width="2"/>
+<text x="820" y="539.58" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" fill="#f4f4ea">人逐笔明确批准</text>
+<path d="M1120 535h35m-8 -7 8 7-8 7" fill="none" stroke="#ddf299" stroke-width="2"/>
+<text x="1189" y="539.58" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" fill="#f4f4ea">链上执行与对账</text>
+<text x="57" y="629.43" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" fill="#aac1aa">任务通过 ≠ 付款授权；交接包不会继承钱包权限。</text>
+</svg>

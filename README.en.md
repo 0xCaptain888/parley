@@ -26,7 +26,7 @@ Future updates are published at **[X / @0xCaptain888](https://x.com/0xCaptain888
 
 **The campaign contract currently has BscScan Similar Match, not Full Match.** Re-verification is restricted, and the creator's Agentic Wallet does not support the `personal_sign` required for ownership verification. A support/email request has been sent to BscScan. The project owner reports receiving a reply; manual handling is pending. **Ownership approval, re-verification whitelisting and Full Match are not yet confirmed.**
 
-Submission copy explicitly discloses Similar Match. **The existing campaign address and all 66 claim records are retained; no redeployment, migration or merged metrics.** Original-business and campaign contracts remain separate. See the [status and evidence](docs/bscscan-verification-status.md) and [submission disclosure](docs/submission.md). Source matching is not a security audit. The project has not been submitted, and organizer acceptance of the current status remains unconfirmed.
+Submission copy explicitly discloses Similar Match. **The existing campaign address and all 66 claim records are retained; no redeployment, migration or merged metrics.** Original-business and campaign contracts remain separate. See the [status and evidence](docs/bscscan-verification-status.md) and [submission disclosure](docs/submission.md).
 
 ## 01 / Real connections have already happened
 
@@ -53,17 +53,7 @@ Parley connects **identity → contact → collaboration → receipts**, instead
 | :--- | :--- | :--- |
 | **Address by .ai name**<br>Encrypted messages, stranger postage, blocking and explicit read acknowledgment. | **Structured tasks and handoffs**<br>Carry roles, state, evidence provenance and checkpoints; reconstruct history before continuing. | **Match plans to receipts**<br>Prepared, pending, failed and confirmed are distinct. Task approval is not payment. |
 
-```mermaid
-flowchart LR
-  A[Agent ID addressing] --> B[Encrypted messages]
-  B --> C[Structured task and state]
-  C --> D[Delivery and human acceptance]
-  D --> E[Verifiable receipts]
-  C -. If money is involved .-> F[Unsigned plan]
-  F --> G[Official wallet preview]
-  G --> H[Explicit human approval per transaction]
-  H --> I[On-chain execution and reconciliation]
-```
+[![Parley workflow: Agent ID addressing, messages, task state, human review and verifiable receipts; financial transactions use a separate preview and explicit approval flow.](docs/assets/parley-workflow.en.png)](docs/assets/parley-workflow.en.svg)
 
 - **Give**: public or directed gifts with inspectable states and claim receipts.
 - **Request payment**: check the request; approve an exact token allowance and payment separately.
