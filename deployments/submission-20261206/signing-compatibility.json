@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-06",
+  "status": "no-supported-same-address-personal-sign-route-identified",
+  "campaignContract": "0x46e70f71565e7be50f7365c92288844990a22d3a",
+  "creatorAddressObservedInExplorer": "0xb550e4cc7271bdbc722427057003410aec9fc2f4",
+  "explorerChallengeFormat": "plain UTF-8 ownership statement requiring EIP-191 personal_sign",
+  "documentedAgenticWalletMessageFormat": "EIP-712 typed data",
+  "officialSources": [
+    "https://github.com/binance/binance-skills-hub/issues/394",
+    "https://github.com/binance/binance-skills-hub/issues/400",
+    "https://info.etherscan.com/update-on-similar-match-contract-verification/"
+  ],
+  "maintainerStatementDate": "2026-11-23",
+  "maintainerStatementSummary": "EIP-191 personal_sign is unsupported with no plans to support it; EIP-712 is supported.",
+  "browserCheck": {
+    "url": "https://bscscan.com/verifyaddress",
+    "creatorRecognized": true,
+    "challengeGenerated": true,
+    "connectToWeb3Opened": true,
+    "stoppedAt": "Before You Continue warning, before Understand and Continue",
+    "warningAccepted": false,
+    "walletConnected": false,
+    "providerOptionsInspected": false,
+    "signatureAttempted": false,
+    "mustNotDescribeAsExecutedSigningFailure": true
+  },
+  "ownershipSignatureSubmitted": false,
+  "newTransactions": 0,
+  "redeploymentPerformed": false,
+  "conclusionScope": "No supported route identified, not proof that every possible official channel is impossible. Another address or EIP-712 signature cannot substitute for the required creator EIP-191 signature.",
+  "nextPath": "Support has been contacted; request an accepted alternative proof. Ownership verification, re-verification whitelist and Full Match completion are separate steps."
+}

@@ -9,7 +9,7 @@
   "explorerMatchObserved": "Similar Match",
   "explorerReverificationAvailable": false,
   "supportRequestDraftPrepared": true,
-  "supportRequestSent": false,
+  "supportRequestSent": true,
   "allActualFormFieldsReviewed": false,
   "ownerContactInformationProvided": false,
   "rewardRecipientExplicitlySpecified": false,
@@ -36,5 +36,11 @@
   "ownershipChallengeAvailable": true,
   "ownershipSignatureSubmitted": false,
   "supportFormPreparedInBrowser": true,
-  "supportContactTransmissionApproved": false
+  "supportContactTransmissionApproved": true,
+  "supportSubmissionReceipt": "support-request-receipt.json",
+  "supportReplyReceived": false,
+  "signingCompatibilityEvidence": "signing-compatibility.json",
+  "supportedSameAddressPersonalSignRouteIdentified": false,
+  "shortFieldCopyPrepared": true,
+  "shortFieldCopy": "docs/submission-fields.md"
 }

@@ -1,4 +1,6 @@
-# BscScan support request — DRAFT, NOT SENT
+# BscScan support request — long reference draft
+
+**Sending status:** A shortened 911-character version was successfully submitted on 2026-12-06; see [submission receipt](support-request-receipt.json). This longer reference draft is not the verbatim submitted message. No reply, ownership approval or whitelist approval is recorded. Do not submit a duplicate request.
 
 **Subject:** Request Similar Match re-verification access for Parley on BSC (CREATE2 deployment)
 
@@ -26,4 +28,4 @@ Please let us know the correct procedure. Thank you.
 
 ---
 
-用户发送前：本人先登录 BscScan，核对发送账号/邮箱和工单字段，确认发送此文及上述公开项目数据。不要填写未经核验的“所有权已通过”；不要发送 API key、钱包会话、配对码或私钥。此草稿不是已发送工单。
+此长稿用于后续客服追问时查阅，不是逐字发送记录。发送结果以回执为准。不要填写未经核验的“所有权已通过”；不要发送 API key、钱包会话、配对码或私钥。新增回复仍需核对接收方及内容并由本人批准。

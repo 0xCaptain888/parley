@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 const root=path.resolve(new URL('../..',import.meta.url).pathname);
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 test('submission package preserves honest blockers and public links',()=>{
@@ -25,12 +26,35 @@ test('compiler and public deployment evidence retain exact parameter/runtime bin
  assert.equal(report.patchedRuntimeKeccak256,JSON.parse(read('deployments/campaign-20261205/deployment-verification.json')).expectedRuntimeKeccak256);
 });
 test('submission and handoff local document links resolve',()=>{
- for(const file of ['docs/submission.md','docs/submission-demo.md','deployments/submission-20261206/README.md']){
+ for(const file of ['docs/submission.md','docs/submission-fields.md','docs/submission-demo.md','deployments/submission-20261206/README.md','deployments/submission-20261206/bscscan-support-draft.md']){
   for(const m of read(file).matchAll(/!?\[[^\]]*\]\(([^\s)]+)(?:\s+[^)]*)?\)/g)){
    if(/^(https?:|mailto:|#)/.test(m[1]))continue;
    assert.ok(fs.existsSync(path.resolve(root,path.dirname(file),m[1].split('#')[0])),file+': '+m[1]);
   }
  }
+});
+test('signature investigation distinguishes a checked entry from an executed signature',()=>{
+ const s=JSON.parse(read('deployments/submission-20261206/signing-compatibility.json'));
+ assert.equal(s.browserCheck.creatorRecognized,true);
+ assert.equal(s.browserCheck.walletConnected,false);
+ assert.equal(s.browserCheck.signatureAttempted,false);
+ assert.equal(s.browserCheck.warningAccepted,false);
+ assert.equal(s.ownershipSignatureSubmitted,false);
+ assert.equal(s.newTransactions,0);
+ assert.equal(s.redeploymentPerformed,false);
+ assert.ok(s.officialSources.includes('https://github.com/binance/binance-skills-hub/issues/394'));
+});
+test('short field copy preserves disclosures and leaves private owner fields unfilled',()=>{
+ const s=read('docs/submission-fields.md');
+ for(const token of ['尚未提交','Similar Match','尚未录制','逐笔','2026-12-09 16:00 UTC+8','不可代填','66 个不同领取钱包'])assert.ok(s.includes(token),token);
+ assert.doesNotMatch(s,/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+ assert.ok(read('deployments/submission-20261206/bscscan-support-draft.md').includes('not the verbatim submitted message'));
+});
+test('all submission deliverables are integrity-bound by the public manifest',()=>{
+ const manifest=JSON.parse(read('public-source-manifest.json'));
+ const files=['docs/submission.md','docs/submission-fields.md','docs/submission-demo.md','docs/tools/submission.test.mjs',
+ ...fs.readdirSync(path.join(root,'deployments/submission-20261206')).map(f=>'deployments/submission-20261206/'+f)];
+ for(const f of files)assert.equal(manifest.files[f],createHash('sha256').update(read(f)).digest('hex'),f);
 });
 test('parallel path preserves the campaign address without claiming organizer approval',()=>{
  const s=JSON.parse(read('deployments/submission-20261206/submission-status.json'));
@@ -39,6 +63,7 @@ test('parallel path preserves the campaign address without claiming organizer ap
  assert.equal(s.executionDecision.discloseSimilarMatch,true);
  assert.equal(s.executionDecision.organizerAcceptanceNotGuaranteed,true);
  assert.equal(s.executionDecision.redeploymentAuthorized,false);
- assert.equal(s.supportRequestSent,false);
+ assert.equal(s.supportRequestSent,true);
+ assert.equal(JSON.parse(read('deployments/submission-20261206/support-request-receipt.json')).confirmationText,'Thank you! Your message has been successfully sent!');
  assert.equal(s.ownershipSignatureSubmitted,false);
 });

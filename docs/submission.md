@@ -2,6 +2,8 @@
 
 **2026-12-06 · 材料已整理，尚未提交。** 登录后实际字段、负责人和奖励接收地址仍待本人确认。本文不是提交回执。
 
+[短版填答 / Short field copy](submission-fields.md) · BscScan [客服发送回执](../deployments/submission-20261206/support-request-receipt.json)已归档；等待回复，不代表完整验证已通过。
+
 [官网](https://parley-staging.pages.dev/) · [GitHub](https://github.com/0xCaptain888/parley) · [X](https://x.com/Parley_agent) · [真实统计](https://parley-staging.pages.dev/stats) · [66 笔账本](campaign-history.md)
 
 ## 项目名称与定位 / Name and tagline

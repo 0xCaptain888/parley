@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-06T07:35:15.801941+00:00",
+  "status": "support-form-submission-confirmed",
+  "method": "CUA visible page confirmation",
+  "url": "https://bscscan.com/contactus?id=1",
+  "subject": "1.a. General Inquiry",
+  "accountAlias": "0xCaptain",
+  "campaignContract": "0x46e70f71565e7be50f7365c92288844990a22d3a",
+  "userAuthorization": "Direct confirmation in current conversation: send support application first",
+  "confirmationText": "Thank you! Your message has been successfully sent!",
+  "messageCharacters": 911,
+  "ticketIdDisplayed": false,
+  "ticketId": null,
+  "contactEmailOmittedFromPublicEvidence": true,
+  "fullMatchApproved": false,
+  "ownershipVerificationCompleted": false,
+  "newTransactions": 0,
+  "notes": [
+    "Initial 1717-character draft failed form validation; final 911-character message succeeded.",
+    "Wait for the support response; submission success is not whitelist or verification approval."
+  ]
+}
